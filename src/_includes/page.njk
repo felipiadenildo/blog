@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+<main class="page" id="content">
+  <header class="page-head">
+    {% if kicker %}<p class="series">{{ kicker }}</p>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if dek %}<p>{{ dek }}</p>{% endif %}
+  </header>
+  <div class="page-body">
+    {% if noindex %}<p class="noindex-note">Style pages: reference material, kept out of search engines.</p>{% endif %}
+    {{ content | safe }}
+  </div>
+</main>

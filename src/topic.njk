@@ -1,0 +1,22 @@
+---
+layout: page.njk
+pagination:
+  data: topicList
+  size: 1
+  alias: topic
+  addAllPagesToCollections: true
+permalink: "/topics/{{ topic.slug }}/"
+eleventyComputed:
+  title: "Topic: {{ topic.slug }}"
+  dek: "{{ topic.description }}"
+---
+<ol class="entries">
+{% for post in collections.post | postsInTopic(topic.slug) %}
+  <li class="entry" data-path="{{ post.url }}">
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    <p>{{ post.data.dek }}</p>
+    <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
+  </li>
+{% endfor %}
+</ol>
+<p><a href="/">All posts</a></p>

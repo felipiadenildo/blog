@@ -1,0 +1,98 @@
+---
+layout: base.njk
+---
+{% set contents = content | toc %}
+{% set parts = collections.post | partsOf(subject) if subject else [] %}
+{% set canonical = site.url + page.url.slice(1) %}
+<main class="post" id="content" data-path="{{ page.url }}">
+  <header class="post-head">
+    {% if series %}<p class="series"><a href="/series/{{ series | slug }}/">{{ series }}</a>{% if subject %} · {{ subject }}, {% if parts | length > 1 %}<button class="parts-btn" type="button" popovertarget="parts-card">part {{ part }} of {{ parts | length }}</button>{% else %}part {{ part }}{% endif %}{% endif %}</p>
+    {% if parts | length > 1 %}
+    <div id="parts-card" class="card parts-card" popover>
+      <button class="close" type="button" popovertarget="parts-card" popovertargetaction="hide">close</button>
+      <b>{{ subject }}</b>
+      <ol>{% for p in parts %}<li data-path="{{ p.url }}">{% if p.url == page.url %}<span aria-current="page">{{ p.data.short }}</span>{% else %}<a href="{{ p.url }}">{{ p.data.short }}</a>{% endif %}</li>{% endfor %}</ol>
+    </div>
+    {% endif %}{% endif %}
+    <h1>{{ title }}</h1>
+    <p class="dek">{{ dek }}</p>
+    {% if not noindex %}<p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time> · {{ content | readingMinutes }} min read · {% for t in topics %}<a href="/topics/{{ t }}/">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if repo %} · <a href="{{ repo }}">source code</a>{% endif %}</p>
+    {% else %}<p class="meta">Reference material, kept out of search engines.</p>{% endif %}
+    {% if learn %}
+    <aside class="sticky" aria-labelledby="before">
+      <h2 id="before">Before you read</h2>
+      <strong>You will learn</strong>
+      <ul>{% for item in learn %}<li>{{ item }}</li>{% endfor %}</ul>
+      {% if prereqs %}<strong>It helps to know</strong>
+      <ul>{% for p in prereqs %}<li>{% if p.url %}<a href="{{ p.url }}">{{ p.text }}</a>{% else %}{{ p.text }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+    </aside>
+    {% endif %}
+  </header>
+
+  {% if contents | length %}
+  <nav class="toc" aria-label="On this page">
+    <details open id="toc-details"><summary>Contents</summary>
+      <ol>{% for item in contents %}<li><a href="#{{ item.id }}">{{ item.label }}</a></li>{% endfor %}</ol>
+    </details>
+  </nav>
+  {% endif %}
+
+  <article class="post-body">
+    {{ content | safe }}
+
+    {% if not noindex or endDemo %}
+    {% set citeText = site.author + '. "' + title + '." ' + site.title + ', ' + (page.date | readableDate) + '. ' + canonical %}
+    {% set bibtex = "@online{felipi-" + page.fileSlug + ",\n  author = {" + site.author + "},\n  title = {" + title + "},\n  organization = {" + site.title + "},\n  date = {" + (page.date | isoDate) + "},\n  url = {" + canonical + "}\n}" %}
+    <section class="end-matter js-only" aria-label="After reading">
+      <p class="circle-one" role="radiogroup" aria-labelledby="progress-q" data-progress><span id="progress-q">Where am I?</span>
+        <label><input type="radio" name="progress" value="read">read it<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="300" d="M10 25C4 12 32 4 58 5C84 6 99 14 95 25C91 36 55 39 32 36C12 33 3 25 16 11"/></svg></label>
+        <label><input type="radio" name="progress" value="tried">tried it<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="300" d="M10 25C4 12 32 4 58 5C84 6 99 14 95 25C91 36 55 39 32 36C12 33 3 25 16 11"/></svg></label>
+        <label><input type="radio" name="progress" value="explain">can explain it<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="300" d="M10 25C4 12 32 4 58 5C84 6 99 14 95 25C91 36 55 39 32 36C12 33 3 25 16 11"/></svg></label>
+        <span class="hint">circle one, kept in this browser</span></p>
+      {% if site.goatcounter or site.preview %}
+      <p class="circle-one" role="radiogroup" aria-labelledby="useful-q" data-feedback data-issues="{{ site.source }}/issues"><span id="useful-q">Was this useful?</span>
+        <label><input type="radio" name="useful" value="yes">yes<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="300" d="M10 25C4 12 32 4 58 5C84 6 99 14 95 25C91 36 55 39 32 36C12 33 3 25 16 11"/></svg></label>
+        <label><input type="radio" name="useful" value="no">not really<svg class="ring" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="300" d="M10 25C4 12 32 4 58 5C84 6 99 14 95 25C91 36 55 39 32 36C12 33 3 25 16 11"/></svg></label>
+        <span class="feedback-reply" aria-live="polite"></span></p>
+      {% endif %}
+      <p class="pass">Pass it on: <span class="share-item"><button type="button" data-share data-title="{{ title }}" data-url="{{ canonical }}">share</button> · </span><button type="button" data-copy-link="{{ canonical }}">copy link</button> · <button type="button" class="cite-btn" popovertarget="cite-card">cite</button></p>
+      <div id="cite-card" class="card cite-card" popover>
+        <button class="close" type="button" popovertarget="cite-card" popovertargetaction="hide">close</button>
+        <b>Cite this post</b>
+        <p class="cite-text">{{ site.author }}. "{{ title }}." <i>{{ site.title }}</i>, {{ page.date | readableDate }}. {{ canonical }}</p>
+        <button type="button" class="copy" data-copy="{{ citeText | escape }}">copy text</button>
+        <pre class="bibtex">{{ bibtex | escape }}</pre>
+        <button type="button" class="copy" data-copy="{{ bibtex | escape }}">copy BibTeX</button>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if parts | length > 1 %}
+    <nav class="series-box has-doodle" aria-labelledby="parts-h">{% doodle "notes-book" %}
+      <p class="series-kicker"><a href="/series/{{ series | slug }}/">{{ series }}</a> · in {{ parts | length | numberWord }} parts</p>
+      <h2 id="parts-h">{{ subject }}</h2>
+      <ol>{% for p in parts %}<li data-path="{{ p.url }}">{% if p.url == page.url %}<strong>{{ p.data.short }}</strong> (this post){% else %}<a href="{{ p.url }}">{{ p.data.short }}</a>{% endif %}</li>{% endfor %}</ol>
+    </nav>
+    {% endif %}
+
+    {% set giscusOn = site.giscus.repoId and site.giscus.categoryId %}
+    {% if (giscusOn or site.preview) and (not noindex or endDemo) %}
+    <section class="comments" aria-labelledby="comments-h">
+      <div class="doodle-anchor left" aria-hidden="true">{% doodle "conversation-chat", "0rem", ".7rem", "-6deg", "3.4rem" %}</div>
+      <h2 id="comments-h">Comments</h2>
+      <p class="comments-note">Comments live in the blog's GitHub Discussions; you need a GitHub account to post. To point at one part of the post, paste the link from its <b>#</b> (a heading) or its label (Figure 2, Listing 3).</p>
+      {% if giscusOn %}
+      <div class="giscus-frame" data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repoId }}" data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.categoryId }}" data-theme="{{ site.url }}assets/css/giscus.css"><p class="js-only">Loading comments...</p><noscript>Comments need JavaScript. You can also <a href="https://github.com/{{ site.giscus.repo }}/discussions">read them on GitHub</a>.</noscript></div>
+      {% else %}
+      <div class="giscus-preview">Preview: giscus loads here once <code>giscus.repoId</code> and <code>giscus.categoryId</code> are set in <code>src/_data/site.js</code>. The published build shows nothing until then.</div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    <footer class="foot">
+      {% if aiNote %}<p>{{ aiNote }}</p>{% endif %}
+      <p>Doodles: <a href="https://github.com/webalys-hq/streamline-vectors">Streamline Freehand</a>, CC BY 4.0.</p>
+      <p>Found a mistake? <a href="{{ site.source }}/issues">Open an issue</a>.</p>
+    </footer>
+  </article>
+</main>

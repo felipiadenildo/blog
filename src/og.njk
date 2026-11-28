@@ -1,0 +1,30 @@
+---
+pagination:
+  data: collections.post
+  size: 1
+  alias: post
+  addAllPagesToCollections: false
+permalink: "/og/{{ post.page.fileSlug }}/"
+eleventyExcludeFromCollections: true
+noindex: true
+---
+{# The sharing image of each post: rendered at 1200 x 630 and saved as a PNG by tools/og.mjs. #}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>{{ post.data.title }}</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=IBM+Plex+Mono:wght@500&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="/assets/css/og.css">
+</head>
+<body>
+<div class="og">
+  <p class="og-series">{{ post.data.series }}{% if post.data.subject %} · {{ post.data.subject }}, part {{ post.data.part }}{% endif %}</p>
+  <h1>{{ post.data.title }}</h1>
+  <p class="og-dek">{{ post.data.dek }}</p>
+  <p class="og-brand">{{ site.title }}</p>
+  <span class="og-doodle" style="--src: url(/blog/assets/doodles/{{ post.data.ogDoodle or 'notes-book' }}.svg)"></span>
+</div>
+</body>
+</html>

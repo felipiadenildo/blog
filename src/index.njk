@@ -1,0 +1,21 @@
+---
+layout: page.njk
+title: Felipi's Notebook
+dek: Take-home cases, class notes and side projects, explained as I learn them.
+permalink: /
+---
+<ol class="entries" reversed>
+{% for post in collections.post %}
+  <li class="entry" data-path="{{ post.url }}">
+    {% if post.data.series %}<p class="series">{{ post.data.series }}{% if post.data.subject %} · {{ post.data.subject }}, part {{ post.data.part }}{% endif %}</p>{% endif %}
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    <p>{{ post.data.dek }}</p>
+    <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time> · {% for t in post.data.topics %}<a href="/topics/{{ t }}/">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  </li>
+{% endfor %}
+</ol>
+
+<h2>Topics</h2>
+<ul class="topics-list">{% for t in topicList %}<li><a href="/topics/{{ t.slug }}/">{{ t.slug }}</a></li>{% endfor %}</ul>
+
+<p>New posts by <a href="/feed.xml">RSS</a>.</p>

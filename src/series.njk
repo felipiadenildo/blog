@@ -1,0 +1,23 @@
+---
+layout: page.njk
+pagination:
+  data: seriesList
+  size: 1
+  alias: s
+  addAllPagesToCollections: true
+permalink: "/series/{{ s.name | slug }}/"
+eleventyComputed:
+  title: "{{ s.name }}"
+  dek: "{{ s.description }}"
+---
+<ol class="entries">
+{% for post in collections.post | postsInSeries(s.name) | reverse %}
+  <li class="entry" data-path="{{ post.url }}">
+    {% if post.data.subject %}<p class="series">{{ post.data.subject }}, part {{ post.data.part }}</p>{% endif %}
+    <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+    <p>{{ post.data.dek }}</p>
+    <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
+  </li>
+{% endfor %}
+</ol>
+<p><a href="/">All posts</a></p>

@@ -37,7 +37,7 @@ The browser and the server are separate programs, often on separate machines. To
 <dt>GraphQL</dt>
 <dd>The API is one URL that accepts queries in a language of its own. The server publishes a schema of types, and the client asks for exactly the fields it wants. It is common when many different clients (web, mobile, partners) need different slices of the same data.</dd>
 <dt>RPC (remote procedure call)</dt>
-<dd>The API is a set of functions, and calling one sends its name and arguments to the server. The idea is that a call to another machine reads like a call to a local function. tRPC is RPC for TypeScript: the functions are written in TypeScript, and their types are the contract, with no separate schema file.</dd>
+<dd>The API is a set of functions, and calling one sends its name and arguments to the server. The idea is that a call to another machine reads like a call to a local function. tRPC is RPC for TypeScript: the functions are written in TypeScript, and their types are the contract, with no separate schema file. gRPC, another RPC framework, works the other way: by default the contract is a schema file in Protocol Buffers, and the client and server code is generated from it in many languages.</dd>
 </dl>
 
 {% termcard "t-openapi", "OpenAPI", "https://www.openapis.org/what-is-openapi", "openapis.org" %}A standard format (YAML or JSON) for describing a REST API: its URLs, methods, inputs and responses. Tools read it to make documentation and client code.{% endtermcard %}
@@ -327,4 +327,6 @@ $ curl -s -o /dev/null -w '%{http_code}\n' 'localhost:3000/api/trpc/tasks.byId,t
 ### Background
 
 - [MDN, REST](https://developer.mozilla.org/docs/Glossary/REST) and [graphql.org, Learn](https://graphql.org/learn/): the two other styles from the first section.
+- [Wikipedia, Remote procedure call](https://en.wikipedia.org/wiki/Remote_procedure_call): the idea behind RPC and its history.
+- [gRPC, Introduction](https://grpc.io/docs/what-is-grpc/introduction/): RPC with a schema file, to compare with tRPC.
 - [MDN, 207 Multi-Status](https://developer.mozilla.org/docs/Web/HTTP/Status/207): the status of a mixed batch.

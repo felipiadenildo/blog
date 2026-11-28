@@ -6,7 +6,7 @@
 {% set pageTitle = (title + " | " + site.title) if (title and title != site.title) else site.title %}
 {% set pageDescription = description or dek or site.subtitle %}
 {% set canonical = site.url + page.url.slice(1) %}
-{% set isPost = layout == "post.njk" and not noindex %}
+{% set isPost = layout == "post.njk" and not noindex and not reference %}
 {% set ogImage = site.url + ("assets/og/" + page.fileSlug + ".png" if isPost else "assets/og/default.png") %}
 <title>{{ pageTitle }}</title>
 <meta name="description" content="{{ pageDescription }}">
@@ -58,7 +58,7 @@
 </header>
 {{ content | safe }}
 <footer class="site-foot">
-  <p><a href="/">{{ site.title }}</a> · <a href="{{ site.home }}">About</a> · <a href="/feed.xml">RSS</a> · <a href="{{ site.source }}">Source</a></p>
+  <p><a href="/">{{ site.title }}</a> · <a href="{{ site.home }}">About</a> · <a href="/feed.xml">RSS</a> · <a href="{{ site.source }}">Source</a> · <a href="/colophon/">How this notebook is made</a></p>
   <p>Code MIT, text and images all rights reserved.{% if site.goatcounter %} Page visits are counted by <a href="https://www.goatcounter.com/">GoatCounter</a>, without cookies.{% endif %}</p>
 </footer>
 <div class="toast" role="status" aria-live="polite"></div>

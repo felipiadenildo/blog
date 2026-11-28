@@ -53,13 +53,15 @@ The pieces below appear in most posts. {% ref "tab-reading" %} says what each on
 <figcaption>The pieces of a post and how to use them.</figcaption>
 </figure>
 
+Posts come in six kinds, named in the line under the title: a **deep dive** teaches one subject with a project as the example; a **note** is one idea in a few minutes; a **guide** walks through a task step by step; an **explorable** is built around a simulation; a **hub** maps a series; **field notes** start from a story in the field.
+
 Posts that belong together form a series, and a subject in several posts is labeled "part 1 of 2" under the title. Clicking the part number lists the other parts.
 
 ## What runs in your browser
 
 <dl>
 <dt>The page itself</dt>
-<dd>Plain HTML and CSS, plus one small script for the figures, the cards and the ruled-line alignment. No framework runs in the browser.</dd>
+<dd>Plain HTML and CSS, a small script for the cards and the ruled-line alignment, and one script per interactive figure, loaded only on the pages that have it. No framework runs in the browser.</dd>
 <dt>Your progress</dt>
 <dd>"Where am I?" and "Was this useful?" are saved in your browser's local storage, so they are still there when you come back. They never leave your device, except as described next.</dd>
 <dt>Page counts</dt>
@@ -67,7 +69,7 @@ Posts that belong together form a series, and a subject in several posts is labe
 <dt>Comments</dt>
 <dd>{% term "t-giscus", "giscus" %} shows the post's GitHub Discussion. It loads only when you scroll near the end of a post, and posting needs a GitHub account.</dd>
 <dt>Fonts</dt>
-<dd>Loaded from Google Fonts.</dd>
+<dd>Served by the blog itself, with no request to a font service.</dd>
 </dl>
 
 {% termcard "t-goatcounter", "GoatCounter", "https://www.goatcounter.com/", "goatcounter.com" %}An open source web analytics service. It counts visits per page and where they came from, without cookies or personal data.{% endtermcard %}

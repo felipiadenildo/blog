@@ -18,8 +18,10 @@ Node.js 20 or later. A push to `main` builds and publishes the site with GitHub 
 
 - `src/posts/<slug>/index.md`: one folder per post, served at `/blog/<slug>/`.
 - `src/_includes/`: the page layouts.
-- `src/assets/css/blog.css` and `src/assets/js/notebook.js`: the notebook look and the interactive figures. Every
-  page works without JavaScript; the script aligns text to the ruled lines and runs the figures.
+- `src/assets/css/blog.css` and `src/assets/js/notebook.js`: the notebook look, the ruled-line alignment and the
+  shared helpers. Every page works without JavaScript.
+- `src/assets/js/islands/`: one script per interactive figure, added by the build only to the pages that use it.
+- `src/colophon/`: how the notebook is made, the design reference and the component gallery (`/blog/colophon/`).
 - `eleventy.config.js`: the shortcodes used in posts (term cards, margin notes, doodles, code excerpts, terminal).
 - `lib/figures.js`: numbers figures, tables and listings, fills `{% ref %}` links, adds section doodles.
 
@@ -35,7 +37,8 @@ Both are off until configured in `src/_data/site.js`:
 
 - Doodles: [Streamline Freehand](https://github.com/webalys-hq/streamline-vectors), CC BY 4.0.
 - Hand-drawn marks: [rough-notation](https://github.com/rough-stuff/rough-notation), MIT.
-- Fonts: Newsreader, Caveat, IBM Plex Sans and IBM Plex Mono, from Google Fonts (SIL Open Font License).
+- Fonts: Newsreader, Caveat, IBM Plex Sans and IBM Plex Mono (SIL Open Font License), served from `src/assets/fonts/`
+  with files from Fontsource.
 
 ## License
 

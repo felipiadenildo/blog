@@ -10,7 +10,7 @@ permalink: /
     {% if post.data.series %}<p class="series">{{ post.data.series }}{% if post.data.subject %} · {{ post.data.subject }}, part {{ post.data.part }}{% endif %}</p>{% endif %}
     <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
     <p>{{ post.data.dek }}</p>
-    <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time> · {% for t in post.data.topics %}<a href="/topics/{{ t }}/">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <p class="meta">{% if post.data.model and post.data.model != "deep-dive" %}{{ post.data.model | modelName }} · {% endif %}<time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time> · {% for t in post.data.topics %}<a href="/topics/{{ t }}/">{{ t }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
   </li>
 {% endfor %}
 </ol>

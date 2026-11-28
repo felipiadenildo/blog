@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
@@ -64,12 +65,19 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "node_modules/rough-notation/lib/rough-notation.iife.js": "assets/vendor/rough-notation.iife.js" });
 
   eleventyConfig.addCollection("post", (api) =>
-    api.getFilteredByGlob("src/posts/*/index.md").sort((a, b) => b.date - a.date),
+    api.getFilteredByGlob("src/posts/*/index.md").filter((p) => !p.data.unlisted).sort((a, b) => b.date - a.date),
   );
 
   eleventyConfig.addTransform("figures", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    return numberFigures(content, this.page.url, PATH_PREFIX);
+    const html = numberFigures(content, this.page.url, PATH_PREFIX);
+    // Each interactive figure's script, only on the pages that use it (src/assets/js/islands/<name>.js).
+    const islands = [...new Set([...html.matchAll(/data-island="([a-z-]+)"/g)].map((m) => m[1]))];
+    for (const name of islands) {
+      if (!existsSync(`src/assets/js/islands/${name}.js`)) throw new Error(`No script for data-island="${name}"`);
+    }
+    const tags = islands.map((name) => `<script src="${PATH_PREFIX}assets/js/islands/${name}.js" defer></script>`).join("\n");
+    return tags ? html.replace("</body>", tags + "\n</body>") : html;
   });
 
   // Dates and text
@@ -101,8 +109,15 @@ export default function (eleventyConfig) {
   // Named "slug" because Eleventy's own "slugify" filter takes precedence over one with the same name.
   eleventyConfig.addFilter("slug", (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
   // Pages for the sitemap: not the style pages, not the sharing-image pages, not the feed.
+  // Post models (docs in the colophon): the meta line names every model but the deep dive.
+  const MODELS = { "deep-dive": "Deep dive", note: "Note", guide: "Guide", explorable: "Explorable", hub: "Hub", "field-notes": "Field notes" };
+  eleventyConfig.addFilter("modelName", (model) => {
+    if (!MODELS[model]) throw new Error(`Unknown post model "${model}"`);
+    return MODELS[model];
+  });
+
   eleventyConfig.addFilter("indexable", (pages) =>
-    pages.filter((p) => !p.data.noindex && p.url && p.url.endsWith("/") && !p.url.startsWith("/og/")),
+    pages.filter((p) => !p.data.noindex && !p.data.unlisted && p.url && p.url.endsWith("/") && !p.url.startsWith("/og/")),
   );
 
   // {% term "t-bundle", "bundle" %}: a word with a card the reader can open (the card is a termcard).

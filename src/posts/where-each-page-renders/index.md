@@ -4,6 +4,7 @@ short: Where each page renders
 dek: "Client-side, server-side and static rendering, explained and checked in a real app."
 description: "What CSR, SSR and SSG do step by step, what hydration is, and how to check which mode each page of a Next.js 15 app uses."
 date: 2026-11-27
+model: deep-dive
 topics: [web, react]
 series: Case notes
 subject: Next.js task manager

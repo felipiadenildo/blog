@@ -4,6 +4,7 @@ export default {
   title: "Felipi's Notebook",
   subtitle: "Take-home cases, class notes and side projects, explained as I learn them",
   author: "Felipi",
+  authorName: "Felipi Sousa",
   url: "https://felipiadenildo.github.io/blog/",
   home: "https://felipiadenildo.github.io/",
   source: "https://github.com/felipiadenildo/blog",

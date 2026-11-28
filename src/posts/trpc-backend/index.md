@@ -4,6 +4,7 @@ short: A typed backend with tRPC
 dek: "How one TypeScript router becomes the API, what each call sends over the network, and where validation has to run."
 description: "REST, GraphQL and RPC compared on one delete, then tRPC in a Next.js 15 app: the router as contract, two ways to call it, what one delete costs and validation on the server."
 date: 2026-11-27T12:00:00Z
+model: deep-dive
 topics: [web, typescript]
 series: Case notes
 subject: Next.js task manager

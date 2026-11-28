@@ -51,7 +51,7 @@ Two colors carry meaning, and only where it matters where code runs: `server` bl
 
 ## Type
 
-Four families, one per role, never mixed inside a paragraph ({% ref "tab-type" %}). All four are from Google Fonts, under the SIL Open Font License.
+Four families, one per role, never mixed inside a paragraph ({% ref "tab-type" %}). All four are open fonts under the SIL Open Font License, served by the blog itself (files from Fontsource), so reading a post sends no request to a font service.
 
 <figure id="tab-type" data-kind="table">
 <div class="table-wrap" role="region" aria-label="Fonts and their roles" tabindex="0"><table>

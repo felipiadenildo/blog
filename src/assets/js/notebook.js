@@ -285,172 +285,9 @@
       li.classList.toggle('current', i === current);
     });
   }
+  // Each interactive figure has its own script in islands/, added by the build only where the figure is used.
+  window.Notebook = { $: $, $$: $$, figures: figures, markSteps: markSteps };
 
-  // What reaches the browser in each mode. The SSR source is the app's real HTML; the others show what the same
-  // page would send.
-  var modesFig = $('[data-island="render-modes"]');
-  if (modesFig) {
-    var modes = {
-      csr: { src: '&lt;body&gt;\n  &lt;div id="root"&gt;&lt;/div&gt;\n  &lt;script src="/app.js"&gt;&lt;/script&gt;\n&lt;/body&gt;\n\n(no tasks: JavaScript fetches and draws them later)',
-        build: null, server: [0, 8], client: [8, 62], first: 70,
-        out: 'CSR: the server sends an almost empty page. The tasks appear only after the browser downloads the JavaScript, fetches the data and draws the list.' },
-      ssr: { src: $('.src', modesFig).innerHTML, build: null, server: [0, 32], client: [33, 30], first: 33,
-        out: $('output', modesFig).textContent },
-      ssg: { src: '&lt;main&gt;\n  &lt;h1&gt;Tasks&lt;/h1&gt;\n  &lt;ul&gt;\n    <mark>&lt;li&gt;&lt;strong&gt;(the tasks as they were at build time)</mark>\n    ...\n\n(the same file for everyone until the next build)',
-        build: [0, 30], server: [0, 5], client: [6, 30], first: 6,
-        out: 'SSG: the HTML was made at build time. It arrives fastest, but a task added later would not appear until the next build, which is why the list cannot be static.' }
-    };
-    var currentMode = 'ssr';
-    var seg = function (name, v) {
-      var el = $('[data-seg="' + name + '"]', modesFig);
-      el.hidden = !v;
-      if (v) { el.style.left = v[0] + '%'; el.style.width = v[1] + '%'; }
-    };
-    var showMode = function (key) {
-      var m = modes[key];
-      $('.src', modesFig).innerHTML = m.src;
-      seg('build', m.build); seg('server', m.server); seg('client', m.client);
-      $('.first', modesFig).style.left = m.first + '%';
-      $('output', modesFig).textContent = m.out;
-      $$('[data-mode]', modesFig).forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.mode === key)); });
-    };
-    $$('[data-mode]', modesFig).forEach(function (b) {
-      b.addEventListener('click', function () { currentMode = b.dataset.mode; showMode(currentMode); });
-    });
-    figures.push({ box: modesFig, states: ['csr', 'ssr', 'ssg'], show: showMode, save: function () { return currentMode; } });
-  }
-
-  // Hydration demo: clicks before "Hydrate" have no handler to run.
-  var demo = $('[data-island="hydration-demo"]');
-  if (demo) {
-    var del = $('.mini button', demo), task = $('.mini span', demo), timers = [];
-    var h = { clicks: 0, phase: 0, deleted: false };   // phase: 0 plain HTML, 1 and 2 loading, 3 hydrated
-    var initial = $('.status', demo).textContent;
-    var showDemo = function (st) {
-      var msg = st.deleted ? 'Task deleted: the click handler ran.'
-        : st.phase === 1 ? 'Loading the JavaScript...'
-        : st.phase === 2 ? 'React renders the list and compares it with the HTML...'
-        : st.phase === 3 ? 'Hydrated: the button has its click handler now.'
-        : st.clicks ? 'Clicked ' + st.clicks + (st.clicks === 1 ? ' time' : ' times') + ': nothing ran, no handler yet.'
-        : initial;
-      $('.status', demo).textContent = msg;
-      demo.classList.toggle('hydrated', st.phase === 3);
-      task.style.textDecoration = st.deleted ? 'line-through' : '';
-      $('[data-action="reset"]', demo).disabled = !st.clicks && !st.phase;
-      $('[data-action="hydrate"]', demo).disabled = st.phase > 0;
-      var done = [st.clicks > 0, st.phase === 3, st.deleted];
-      markSteps(demo, done, done.indexOf(false));
-    };
-    var go = function () { showDemo(h); };
-    del.addEventListener('click', function () {
-      if (h.phase === 3) h.deleted = true;
-      else if (h.phase === 0) h.clicks++;
-      go();
-    });
-    $('[data-action="hydrate"]', demo).addEventListener('click', function () {
-      if (h.phase) return;
-      h.phase = 1; go();
-      timers.push(setTimeout(function () { h.phase = 2; go(); }, 700));
-      timers.push(setTimeout(function () { h.phase = 3; go(); }, 1400));
-    });
-    $('[data-action="reset"]', demo).addEventListener('click', function () {
-      timers.forEach(clearTimeout); timers = [];
-      h = { clicks: 0, phase: 0, deleted: false }; go();
-    });
-    figures.push({ box: demo, show: showDemo, save: function () { return h; },
-      states: [{ clicks: 0, phase: 0 }, { clicks: 12, phase: 0 }, { phase: 1 }, { phase: 2 }, { phase: 3 }, { phase: 3, deleted: true }] });
-    go();
-  }
-
-  // What one delete costs: step 1 sets the pages on screen, step 2 deletes a task and fills the request log. The
-  // pages can be changed afterwards to compare. The HTML holds the state after a delete with 3 pages.
-  var cost = $('[data-island="delete-cost"]');
-  if (cost) {
-    var c = { pages: 3, deleted: false };
-    var drawCost = function (st) {
-      var rows = [];
-      if (st.deleted) {
-        rows.push('<tr><td>tasks.delete</td><td>mutation</td><td class="ok">ok</td></tr>');
-        for (var i = 1; i <= st.pages; i++) rows.unshift('<tr><td>tasks.list</td><td>query</td><td class="ok">ok, page ' + i + '</td></tr>');
-      } else rows.push('<tr><td colspan="3" class="empty">no requests yet</td></tr>');
-      $('tbody', cost).innerHTML = rows.join('');
-      $$('.pages span', cost).forEach(function (p, i) { p.hidden = i >= st.pages; });
-      $('output', cost).textContent = st.deleted
-        ? (st.pages + 1) + ' requests: the delete, then ' + st.pages + ' tasks.list, one per page on screen, one after another. Change the pages to compare.'
-        : st.pages + (st.pages === 1 ? ' page is' : ' pages are') + ' on screen. Now delete a task.';
-      $$('[data-pages]', cost).forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.pages) === st.pages)); });
-      $('[data-action="delete"]', cost).disabled = st.deleted;
-      $('[data-action="reset"]', cost).disabled = !st.deleted;
-      markSteps(cost, [st.deleted, st.deleted], st.deleted ? 0 : 1);
-    };
-    $$('[data-pages]', cost).forEach(function (b) {
-      b.addEventListener('click', function () { c.pages = Number(b.dataset.pages); drawCost(c); });
-    });
-    $('[data-action="delete"]', cost).addEventListener('click', function () { c.deleted = true; drawCost(c); });
-    $('[data-action="reset"]', cost).addEventListener('click', function () { c.deleted = false; drawCost(c); });
-    var costStates = [];
-    [1, 2, 3, 4].forEach(function (n) { costStates.push({ pages: n, deleted: false }, { pages: n, deleted: true }); });
-    figures.push({ box: cost, states: costStates, show: drawCost, save: function () { return { pages: c.pages, deleted: c.deleted }; } });
-    c.deleted = false;
-    drawCost(c);
-  }
-
-  // Guess cards: a sticker covers each answer; the count says how many were checked.
-  var guess = $('[data-island="guess"]');
-  if (guess) {
-    var stickers = $$('.sticker', guess);
-    var drawGuess = function () {
-      var n = $$('.reveal.peeled', guess).length;
-      $('output', guess).textContent = n === 0 ? 'None checked yet.'
-        : n < stickers.length ? n + ' of ' + stickers.length + ' checked.'
-        : 'All checked. The build output below (Listing 2) confirms each one.';
-      $('[data-action="restick"]', guess).disabled = n === 0;
-      markSteps(guess, [n === stickers.length], n === stickers.length ? -1 : 0);
-    };
-    stickers.forEach(function (st) { st.addEventListener('click', drawGuess); });
-    $('[data-action="restick"]', guess).addEventListener('click', function () {
-      $$('.reveal', guess).forEach(function (r) { r.classList.remove('peeled'); });
-      drawGuess();
-    });
-    drawGuess();
-  }
-
-  // The ghost task: the same task deleted in two tabs. Step 2 deletes it in tab A; step 3 tries again in tab B,
-  // where the server answers NOT_FOUND. Whether tab B refetches depends on step 1, which can be changed at the end
-  // to compare.
-  var ghost = $('[data-island="ghost-task"]');
-  if (ghost) {
-    var g = { step: 0, refetch: 'success' };
-    var drawGhost = function (st) {
-      var a = $('[data-tab="a"]', ghost), bTab = $('[data-tab="b"]', ghost);
-      $('.target', a).className = 'target' + (st.step >= 1 ? ' gone' : '');
-      var stays = st.step >= 2 && st.refetch === 'success';
-      $('.target', bTab).className = 'target' + (st.step >= 2 && !stays ? ' gone' : stays ? ' ghost' : '');
-      $('.note', a).textContent = st.step >= 1 ? 'tasks.delete: ok, list refetched' : '';
-      $('.note', bTab).textContent = st.step < 2 ? (st.step === 1 ? 'still shows the task (not refetched)' : '')
-        : stays ? 'tasks.delete: NOT_FOUND, list not refetched' : 'tasks.delete: NOT_FOUND, list refetched';
-      $('output', ghost).textContent = ['Both tabs show the same list. Keep or change step I, then delete in step II.',
-        'Tab A deleted the task. Tab B was opened before, so it still shows it.',
-        (stays ? 'The server answers NOT_FOUND, and with "only on success" nothing refetches: the task stays in tab B.'
-          : 'The server answers NOT_FOUND, and "always" refetches anyway: the task disappears from tab B.') +
-          ' Switch the rule in step I to compare.'][st.step];
-      $('[data-go="1"]', ghost).disabled = st.step !== 0;
-      $('[data-go="2"]', ghost).disabled = st.step !== 1;
-      $('[data-go="0"]', ghost).disabled = st.step === 0;
-      $$('[data-refetch]', ghost).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.refetch === st.refetch)); });
-      markSteps(ghost, [st.step >= 1, st.step >= 1, st.step >= 2], st.step === 2 ? 0 : st.step + 1);
-    };
-    $$('[data-go]', ghost).forEach(function (b) {
-      b.addEventListener('click', function () { g.step = Number(b.dataset.go); drawGhost(g); });
-    });
-    $$('[data-refetch]', ghost).forEach(function (b) {
-      b.addEventListener('click', function () { g.refetch = b.dataset.refetch; drawGhost(g); });
-    });
-    var ghostStates = [];
-    [0, 1, 2].forEach(function (step) { ['success', 'settled'].forEach(function (r) { ghostStates.push({ step: step, refetch: r }); }); });
-    figures.push({ box: ghost, states: ghostStates, show: drawGhost, save: function () { return { step: g.step, refetch: g.refetch }; } });
-    drawGhost(g);
-  }
 
   // ---------- Scribbles ----------
 
@@ -541,7 +378,8 @@
     checkDoodles();
     scribble();
   }
-  document.fonts.ready.then(layout);
+  // After the island scripts (deferred, so they run before DOMContentLoaded) have registered their figures.
+  document.addEventListener('DOMContentLoaded', function () { document.fonts.ready.then(layout); });
   addEventListener('resize', function () { $$('.code.over').forEach(function (c) { setWide(c, false); }); layout(); });
   $$('img').forEach(function (img) { if (!img.complete) img.addEventListener('load', layout); });
   addEventListener('load', function () { layout(); drawMarks(); });

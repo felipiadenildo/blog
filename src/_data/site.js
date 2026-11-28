@@ -20,8 +20,8 @@ export default {
   // Values from https://giscus.app after Discussions and the giscus app are enabled.
   giscus: {
     repo: "felipiadenildo/blog",
-    repoId: "",
+    repoId: "R_kgDOV--Fzw",
     category: "Comments",
-    categoryId: "",
+    categoryId: "DIC_kwDOV--Fz84DMJ_2",
   },
 };

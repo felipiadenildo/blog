@@ -14,7 +14,7 @@ export default {
   preview: process.env.ELEVENTY_RUN_MODE === "serve",
 
   // GoatCounter: anonymous page counts, no cookies. The code is the part before .goatcounter.com.
-  goatcounter: "",
+  goatcounter: "felipiadenildo",
 
   // giscus: comments and reactions stored in the GitHub Discussions of the blog repository.
   // Values from https://giscus.app after Discussions and the giscus app are enabled.

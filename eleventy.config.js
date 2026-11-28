@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import i18n from "./src/_data/i18n.js";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
@@ -7,7 +8,7 @@ import loadLanguages from "prismjs/components/index.js";
 import { dateToRfc822 } from "@11ty/eleventy-plugin-rss";
 import { numberFigures, readingMinutes, doodleHtml, doodleStyle } from "./lib/figures.js";
 
-loadLanguages(["typescript", "jsx", "tsx", "json", "bash"]);
+loadLanguages(["typescript", "jsx", "tsx", "json", "bash", "python", "latex", "markdown"]);
 
 // The blog is served from felipiadenildo.github.io/blog/. HtmlBasePlugin adds the prefix to URLs in HTML attributes;
 // inline styles are not rewritten, so the doodle shortcodes add it themselves.
@@ -65,12 +66,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "node_modules/rough-notation/lib/rough-notation.iife.js": "assets/vendor/rough-notation.iife.js" });
 
   eleventyConfig.addCollection("post", (api) =>
-    api.getFilteredByGlob("src/posts/*/index.md").filter((p) => !p.data.unlisted).sort((a, b) => b.date - a.date),
+    api.getFilteredByGlob("src/posts/*/index.md").filter((p) => !p.data.unlisted && (p.data.lang || "en") === "en").sort((a, b) => b.date - a.date),
   );
 
   eleventyConfig.addTransform("figures", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    const html = numberFigures(content, this.page.url, PATH_PREFIX);
+    const html = numberFigures(content, this.page.url, PATH_PREFIX, i18n);
     // Each interactive figure's script, only on the pages that use it (src/assets/js/islands/<name>.js).
     const islands = [...new Set([...html.matchAll(/data-island="([a-z-]+)"/g)].map((m) => m[1]))];
     for (const name of islands) {
@@ -81,8 +82,8 @@ export default function (eleventyConfig) {
   });
 
   // Dates and text
-  eleventyConfig.addFilter("readableDate", (date) =>
-    new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+  eleventyConfig.addFilter("readableDate", (date, lang) =>
+    new Date(date).toLocaleDateString(i18n[lang || "en"].locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
   );
   eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString().slice(0, 10));
   eleventyConfig.addFilter("rfc822", dateToRfc822);
@@ -110,10 +111,18 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("slug", (text) => String(text).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""));
   // Pages for the sitemap: not the style pages, not the sharing-image pages, not the feed.
   // Post models (docs in the colophon): the meta line names every model but the deep dive.
-  const MODELS = { "deep-dive": "Deep dive", note: "Note", guide: "Guide", explorable: "Explorable", hub: "Hub", "field-notes": "Field notes" };
-  eleventyConfig.addFilter("modelName", (model) => {
-    if (!MODELS[model]) throw new Error(`Unknown post model "${model}"`);
-    return MODELS[model];
+  eleventyConfig.addFilter("modelName", (model, lang) => {
+    const name = i18n[lang || "en"].models[model];
+    if (!name) throw new Error(`Unknown post model "${model}"`);
+    return name;
+  });
+
+  // Items of a list whose field equals a value (Nunjucks' selectattr only tests truthiness).
+  eleventyConfig.addFilter("where", (list, field, value) => (list || []).filter((x) => x[field] === value));
+  // The items before and after this one in a list: the previous and next post, by date, for the page corners.
+  eleventyConfig.addFilter("neighbors", (parts, url) => {
+    const i = parts.findIndex((p) => p.url === url);
+    return { prev: parts[i - 1], next: parts[i + 1] };
   });
 
   eleventyConfig.addFilter("indexable", (pages) =>

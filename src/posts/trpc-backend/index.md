@@ -2,7 +2,7 @@
 title: "Building a task manager in Next.js with a typed backend in tRPC"
 short: A typed backend with tRPC
 dek: "How one TypeScript router becomes the API, what each call sends over the network, and where validation has to run."
-description: "REST, GraphQL and RPC compared on one delete, then tRPC in a Next.js 15 app: the router as contract, two ways to call it, what one delete costs and validation on the server."
+description: "REST, GraphQL and RPC compared on one delete, then tRPC in a Next.js 15 app: the router as contract, what a delete costs, validation on the server."
 date: 2026-11-27T12:00:00Z
 model: deep-dive
 topics: [web, typescript]
@@ -11,7 +11,6 @@ subject: Next.js task manager
 part: 2
 repo: https://github.com/felipiadenildo/nextjs-trpc-task-manager
 ogDoodle: server-2
-aiNote: "Written by Felipi from the app and its build notes; Claude helped with research and review."
 learn:
   - what RPC is, next to REST and GraphQL
   - how a tRPC router becomes typed API calls

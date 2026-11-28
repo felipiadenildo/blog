@@ -12,7 +12,6 @@ part: 1
 repo: https://github.com/felipiadenildo/nextjs-trpc-task-manager
 doodles: true
 ogDoodle: programming-language-browser-html
-aiNote: "Written by Felipi from the app and its build notes; Claude helped with research and review."
 learn:
   - what CSR, SSR and SSG do, step by step
   - what hydration is

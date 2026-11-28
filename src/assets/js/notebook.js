@@ -117,27 +117,30 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
   }
+  // The few words this script writes, in the page language (the layout's words are in src/_data/i18n.js).
+  var COPIED = 'Copied', LINK_COPIED = 'Link copied';
+
   function copyText(text, message) {
     if (!navigator.clipboard) return;
     navigator.clipboard.writeText(text).then(function () { say(message); });
   }
 
   $$('.copy').forEach(function (b) {
-    b.addEventListener('click', function () { copyText(b.dataset.copy, 'Copied'); });
+    b.addEventListener('click', function () { copyText(b.dataset.copy, COPIED); });
   });
 
   // The # of a heading and the label of a figure, table or listing copy a link to that spot, to cite it or point
   // at it in a comment. The link still jumps there as usual.
   $$('h2 .anchor, .fig-label').forEach(function (a) {
-    a.addEventListener('click', function () { copyText(location.origin + location.pathname + a.hash, 'Link copied'); });
+    a.addEventListener('click', function () { copyText(location.origin + location.pathname + a.hash, LINK_COPIED); });
   });
   $$('[data-copy-link]').forEach(function (b) {
-    b.addEventListener('click', function () { copyText(b.dataset.copyLink, 'Link copied'); });
+    b.addEventListener('click', function () { copyText(b.dataset.copyLink, LINK_COPIED); });
   });
   $$('[data-share]').forEach(function (b) {
     b.addEventListener('click', function () {
       if (navigator.share) navigator.share({ title: b.dataset.title, url: b.dataset.url }).catch(function () {});
-      else copyText(b.dataset.url, 'Link copied');
+      else copyText(b.dataset.url, LINK_COPIED);
     });
   });
 
@@ -154,7 +157,7 @@
   var progressNames = { read: 'read it', tried: 'tried it', explain: 'can explain it' };
   function markProgress() {
     var all = readMap(PROGRESS);
-    $$('li[data-path], .entry[data-path]').forEach(function (el) {
+    $$('li[data-path], .entry[data-path], td[data-path]').forEach(function (el) {
       var level = all[el.dataset.path];
       el.classList.toggle('is-studied', !!level);
       if (level) el.title = 'You marked: ' + progressNames[level]; else el.removeAttribute('title');
@@ -204,9 +207,9 @@
     }, { rootMargin: '400px' }).observe(comments);
   }
 
-  // Cards opened from a button (parts of a subject, cite this post): under the button, or above it when there is
+  // Cards opened from a button (parts of a subject, cite this post, a step's prompt): under the button, or above it when there is
   // no room below. They float over the page, so nothing moves.
-  $$('.parts-btn, .cite-btn').forEach(function (btn) {
+  $$('.parts-btn, .cite-btn, .prompt-btn').forEach(function (btn) {
     var card = document.getElementById(btn.getAttribute('popovertarget'));
     if (!card) return;
     card.addEventListener('toggle', function (e) {
@@ -383,4 +386,12 @@
   addEventListener('resize', function () { $$('.code.over').forEach(function (c) { setWide(c, false); }); layout(); });
   $$('img').forEach(function (img) { if (!img.complete) img.addEventListener('load', layout); });
   addEventListener('load', function () { layout(); drawMarks(); });
+
+  // The page corners (previous and next post) appear only when the reader reaches the end of the page.
+  var atEnd = function () {
+    var end = scrollY + innerHeight >= document.documentElement.scrollHeight - innerHeight * 0.6;
+    document.body.classList.toggle('at-end', end);
+  };
+  addEventListener('scroll', function () { requestAnimationFrame(atEnd); }, { passive: true });
+  atEnd();
 })();

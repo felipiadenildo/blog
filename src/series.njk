@@ -16,7 +16,7 @@ eleventyComputed:
     {% if post.data.subject %}<p class="series">{{ post.data.subject }}, part {{ post.data.part }}</p>{% endif %}
     <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
     <p>{{ post.data.dek }}</p>
-    <p class="meta">{% if post.data.model and post.data.model != "deep-dive" %}{{ post.data.model | modelName }} · {% endif %}<time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
+    <p class="meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time></p>
   </li>
 {% endfor %}
 </ol>

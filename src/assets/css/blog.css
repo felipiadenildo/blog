@@ -15,11 +15,16 @@
 html, body { margin: 0; }
 body {
   color: var(--ink); background-color: var(--paper); font-family: "IBM Plex Sans", system-ui, sans-serif;
+  /* Like a ruled notebook page: a blank band at the top (the top bar) and at the bottom (the footer), rules between.
+     Layers, top first: margin line, the two blank bands, the rules. */
   background-image:
-    linear-gradient(transparent calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px)),
-    linear-gradient(90deg, transparent var(--margin-x), var(--margin-line) var(--margin-x), var(--margin-line) calc(var(--margin-x) + 1px), transparent calc(var(--margin-x) + 1px));
-  background-size: 100% var(--lh), 100% 100%;
-  background-position: 0 var(--rule-shift), 0 0;
+    linear-gradient(90deg, transparent var(--margin-x), var(--margin-line) var(--margin-x), var(--margin-line) calc(var(--margin-x) + 1px), transparent calc(var(--margin-x) + 1px)),
+    linear-gradient(var(--paper), var(--paper)),
+    linear-gradient(var(--paper), var(--paper)),
+    linear-gradient(transparent calc(var(--lh) - 1px), var(--rule) calc(var(--lh) - 1px));
+  background-size: 100% 100%, 100% calc(var(--lh) * 2), 100% calc(var(--lh) * 2), 100% var(--lh);
+  background-position: 0 0, 0 0, 0 100%, 0 var(--rule-shift);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
 }
 a { color: var(--accent); text-underline-offset: .15em; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -100,6 +105,9 @@ kbd { font: .8em "IBM Plex Mono", monospace; border: 1px solid var(--line); bord
 .sticky strong { display: block; margin-top: .4rem; }
 .sticky ul { margin: .1rem 0 0; padding-left: 1.05rem; }
 .sticky a { color: inherit; }
+.sticky .status { margin: .2rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .1rem .7rem; font: .85rem/1.5 "IBM Plex Sans", sans-serif; }
+.sticky .status dt { font-weight: 600; } .sticky .status dd { margin: 0; }
+.sticky .status-date { margin: .4rem 0 0; font: 600 1.05rem "Caveat", cursive; }
 .post-head .sticky { position: absolute; top: calc(var(--lh) * 2); right: -17.2rem; width: 15rem; box-sizing: border-box; }
 
 /* Term: pencil-blue highlight, never mistaken for a link. Its card opens beside it (notebook.js). */
@@ -244,12 +252,37 @@ output { display: block; font: .95rem/1.5 "Newsreader", Georgia, serif; margin-t
 .sketch path { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* End matter: no horizontal rules, the page already has them */
+/* Page turn: the previous and next part, written at the bottom corners like a note to turn the page. */
+.page-turn { display: flex; justify-content: space-between; gap: 1.5rem; margin: 0 0 var(--lh); }
+.page-turn a { display: block; max-width: 48%; font: 700 1.35rem/var(--lh) "Caveat", cursive; color: var(--pen); text-decoration: none; }
+.page-turn a:hover { text-decoration: underline; }
+.page-turn span { display: block; font: 500 .75rem/var(--lh) "IBM Plex Mono", monospace; color: var(--ink-soft); }
+/* Previous and next posts (by date, across the blog) as the folded bottom corners of the page, fixed to the window
+   like a notebook page you can turn; they appear at the end of the page. On narrow screens the corners go back into the text flow. */
+.page-turn a { position: fixed; bottom: 0; z-index: 4; max-width: 15rem; padding: 0 1rem .55rem 4.6rem; text-align: left;
+  font-size: 1.15rem; background: none; opacity: 0; visibility: hidden; translate: 0 1rem; transition: opacity .25s, translate .25s, visibility .25s; }
+.at-end .page-turn a { opacity: 1; visibility: visible; translate: 0 0; }
+.page-turn .prev { left: 0; }
+.page-turn .next { right: 0; left: auto; margin: 0; text-align: right; padding: 0 4.6rem .55rem 1rem; }
+.page-turn a::before { content: ""; position: absolute; bottom: 0; left: 0; width: 3.6rem; height: 3.6rem;
+  background: linear-gradient(45deg, var(--paper-raised) 50%, transparent 50%); box-shadow: 2px -2px 5px rgba(0,0,0,.16);
+  transition: width .2s, height .2s; }
+.page-turn .next::before { left: auto; right: 0; background: linear-gradient(-45deg, var(--paper-raised) 50%, transparent 50%);
+  box-shadow: -2px -2px 5px rgba(0,0,0,.16); }
+.page-turn a:hover::before, .page-turn a:focus-visible::before { width: 4.4rem; height: 4.4rem; }
+@media (max-width: 62rem) {
+  .page-turn a { position: static; padding: 0 0 0 2.4rem; max-width: 48%; opacity: 1; visibility: visible; translate: none; }
+  .page-turn .next { padding: 0 2.4rem 0 0; margin-left: auto; }
+  .page-turn a::before { width: 1.8rem; height: 1.8rem; top: .2rem; bottom: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .page-turn a::before { transition: none; } }
 .series-box { border: 1.5px solid var(--pen); border-radius: 6px; background: var(--paper-raised); padding: .6rem 1rem; margin: 0 0 var(--lh); font: .9rem/1.6 "IBM Plex Sans", sans-serif; }
 .series-box .series-kicker { margin: 0; font: 500 1.1rem/1.3 "Caveat", cursive; color: var(--accent); }
 .series-box h2 { margin: 0 !important; padding: 0 !important; font: 700 1.4rem/1.3 "Caveat", cursive; color: var(--pen); }
 .series-box p { margin: 0; font: inherit !important; }
 .series-box ol { margin: 0; padding-left: 1.2rem; }
 .series-box li { font: inherit !important; }
+.comments-ask { font: 600 1.3rem/var(--lh) "Caveat", cursive !important; color: var(--pen); margin: 0 !important; }
 .foot { font: .78rem/var(--lh) "IBM Plex Mono", monospace; color: var(--ink-soft); }
 .foot p { margin: 0; font: inherit !important; } .foot a { color: inherit; }
 
@@ -307,7 +340,7 @@ output { display: block; font: .95rem/1.5 "Newsreader", Georgia, serif; margin-t
 .card.cite-card { width: min(27rem, 92vw); }
 .cite-card .cite-text { font: .95rem/1.5 "Newsreader", Georgia, serif; margin: .3rem 0 .4rem; }
 .cite-card .bibtex { font: .72rem/1.5 "IBM Plex Mono", monospace; background: var(--code-bg); border: 1px solid var(--line); padding: .4rem .6rem; margin: .7rem 0 .4rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.cite-card .copy { font: .72rem "IBM Plex Mono", monospace; padding: .15rem .45rem; }
+.card .copy { font: .72rem "IBM Plex Mono", monospace; padding: .15rem .45rem; }
 .giscus-preview { border: 1.5px dashed var(--ink-faint); background: var(--paper-raised); padding: .8rem 1rem; font: .85rem/1.5 "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
 @media (prefers-reduced-motion: no-preference) {
   .circle-one .ring { transition: stroke-dashoffset .5s ease-out; }
@@ -374,7 +407,7 @@ output { display: block; font: .95rem/1.5 "Newsreader", Georgia, serif; margin-t
 /* ---------- Added with numbering, engagement and the style pages ---------- */
 
 /* Parts of a subject: a discreet button in the series line, its card under it */
-.parts-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; border-bottom: 1.5px dashed currentColor; }
+.parts-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
 .parts-card ol { margin: .3rem 0 0; padding-left: 1.2rem; }
 .parts-card li { margin: .15rem 0; }
 .parts-card [aria-current] { font-weight: 600; }
@@ -440,3 +473,109 @@ h2 .anchor { cursor: copy; }
 }
 .pane .mini { max-width: none; margin: 0; }
 .pane .src { min-height: calc(7 * 1.6em + 1.2rem); box-sizing: border-box; }
+
+/* ---------- Pieces of the other post models (hub) ---------- */
+/* File tree: a folder listing drawn with lines, with a pen note after the files that matter. */
+/* Prompt block: what was asked and what came back, labeled, so a prompt is never mistaken for the author's text. */
+/* Plan of a series (hub): one table, a group row per module, then one row per item with its layer, its date and
+   the note's state. The figure that filters it only changes colors, so no row changes height. */
+.plan .group th { font: 700 1.2rem/1.3 "Caveat", cursive; color: var(--pen); background: var(--paper); padding-top: .7rem; }
+.plan .group span { margin-left: .8rem; font: 500 .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); }
+.plan td:nth-child(n+2) { font: .76rem/1.5 "IBM Plex Mono", monospace; color: var(--ink-soft); white-space: nowrap; }
+.plan td:first-child { width: 100%; min-width: 11rem; }
+.plan td:nth-child(3) { white-space: normal; min-width: 7.5rem; }
+.plan td.unset { color: var(--ink-faint); }
+.plan td:nth-child(n+3):not(.unset) { color: var(--ink); }
+.plan.filtered tr[data-layer] td { color: var(--ink-faint); }
+.plan.filtered tr.lit td { color: var(--ink); background: var(--mark); }
+/* Simulation controls: a slider per parameter with its value, and presets as buttons ("try these values"). */
+.sliders { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.2rem; align-items: center; gap: .3rem .8rem;
+  font: .82rem "IBM Plex Sans", sans-serif; margin: .6rem 0; }
+.sliders label { color: var(--ink); }
+.sliders input[type="range"] { width: 100%; accent-color: var(--pen); }
+.sliders output { font: 500 .8rem "IBM Plex Mono", monospace; text-align: right; color: var(--pen); }
+.presets { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+.presets button, .lab-btn { font: 500 .78rem "IBM Plex Mono", monospace; padding: .3rem .7rem; border: 1.5px solid var(--ink); border-radius: 3px;
+  background: transparent; color: var(--ink); cursor: pointer; }
+.presets button[aria-pressed="true"] { background: var(--ink); color: var(--paper-raised); }
+.sim-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; background: var(--paper); }
+/* Equations: MathML, rendered by the browser, set in the text font. Live values are in pen. */
+math { font-family: "Newsreader", serif; font-size: 1.1em; }
+math[display="block"] { margin: .5rem 0; }
+math .live { color: var(--pen); font-weight: 600; }
+/* Taped photo: a print with a handwritten caption, taped at the top. */
+.polaroid { background: #fff; padding: .7rem .7rem 0; box-shadow: 0 1px 6px rgba(0,0,0,.18); transform: rotate(-1.2deg); position: relative; margin: 0 auto var(--lh); max-width: 26rem; }
+.polaroid::before { content: ""; position: absolute; top: -11px; left: calc(50% - 45px); width: 90px; height: 22px; background: var(--tape); transform: rotate(3deg); }
+.polaroid img, .polaroid svg { display: block; width: 100%; height: auto; }
+.polaroid figcaption { font: 700 1.3rem/var(--lh) "Caveat", cursive !important; color: var(--pen); text-align: center; padding: .3rem 0 .4rem; }
+/* Pull quote: one sentence from the post, in the hand of the titles, between two short rules. */
+.pull { margin: 0 2rem var(--lh); padding: .3rem 0; border-top: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent);
+  font: 700 1.6rem/1.25 "Caveat", cursive; color: var(--pen); text-align: center; }
+/* Two numbers side by side in a figure: the estimate and the truth, for example. */
+.readout { display: flex; gap: 1.5rem; flex-wrap: wrap; font: .82rem "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
+.readout b { display: block; font: 600 1.4rem "IBM Plex Mono", monospace; color: var(--ink); }
+.readout .off b { color: var(--accent); }
+@media (max-width: 44rem) { .pull { margin: 0 0 var(--lh); } }
+@media (prefers-reduced-motion: reduce) { .polaroid { transform: none; } }
+/* Course map: the layers of a system as a stack of buttons; the chosen layer marks its subjects in the plan. */
+.layers { display: grid; gap: 0; }
+.layers button { display: grid; grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; gap: .8rem; text-align: left; cursor: pointer;
+  border: 1.5px solid var(--ink-faint); border-top-width: 0; background: var(--paper); padding: .45rem .8rem; font: .8rem "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
+.layers button:first-child { border-top-width: 1.5px; border-radius: 6px 6px 0 0; }
+.layers button:last-child { border-radius: 0 0 6px 6px; }
+.layers button b { font: 600 .85rem "IBM Plex Sans", sans-serif; color: var(--ink); }
+.layers button[aria-pressed="true"] { background: var(--pencil-bg); border-color: var(--pen); }
+.layers button[aria-pressed="true"] b { color: var(--pen); }
+@media (max-width: 44rem) { .layers button { grid-template-columns: 1fr; gap: 0; } }
+/* Dot map (hub): modules as columns, layers as rows, one dot per subject; a filled dot has a note. */
+.dot-map { display: grid; grid-template-columns: minmax(9rem, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 0; font: .78rem/1.3 "IBM Plex Sans", sans-serif; }
+.dot-map .col-head { font: 700 1.1rem "Caveat", cursive; color: var(--pen); text-align: center; padding-bottom: .2rem; }
+.dot-map .row-head { color: var(--ink-soft); padding: .35rem .5rem .35rem 0; border-top: 1px dashed var(--line); }
+.dot-map .row-head b { display: block; color: var(--ink); font-weight: 600; }
+.dot-map .cell { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .3rem; padding: .3rem; min-height: 3rem;
+  border: 0; border-top: 1px dashed var(--line); border-left: 1px dashed var(--line); background: transparent; cursor: pointer; }
+.dot-map .cell:disabled { cursor: default; }
+.dot-map .cell[aria-pressed="true"] { background: var(--pencil-bg); }
+.dot-map .dot { width: .8rem; height: .8rem; border-radius: 50%; border: 1.5px solid var(--pen); }
+.dot-map .dot.out { background: var(--pen); }
+.strip.three { grid-template-columns: repeat(3, 1fr); }
+.timeline-sketch { width: 100%; height: auto; }
+.log { padding-left: 0 !important; list-style: none; font: .85rem/var(--lh) "IBM Plex Sans", sans-serif; }
+.log time { font: 500 .75rem "IBM Plex Mono", monospace; color: var(--ink-soft); margin-right: .6rem; }
+@media (max-width: 44rem) { .dot-map { grid-template-columns: 7rem repeat(4, minmax(0, 1fr)); } .dot-map .row-head { font-size: 0; } .dot-map .row-head b { font-size: .75rem; } .strip.three { grid-template-columns: 1fr; } }
+.fig-steps li .presets { margin: 0; }
+
+/* Sticker in a doodle slot: an original colour drawing, shown as is instead of as a pencil mask. */
+.doodle.sticker-doodle { background: var(--src) center / contain no-repeat; -webkit-mask: none; mask: none; opacity: .92; }
+
+/* Chat figure: a small AI chat window. The reader's messages are bubbles on the right; the AI's replies are plain
+   text on the left, under a round mark and its name, as in most chat apps; a message box with a send button closes it. */
+.chat { background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 3px 14px rgba(0,0,0,.08); overflow: hidden;
+  font: .9rem/1.55 "IBM Plex Sans", sans-serif; color: #1f1f1f; }
+.chat-bar { display: flex; align-items: center; justify-content: center; position: relative; padding: .5rem .9rem; border-bottom: 1px solid #efefef;
+  font: 500 .72rem/1.4 "IBM Plex Mono", monospace; color: #6b6b6b; background: #fafafa; }
+.chat-bar::before { content: ""; position: absolute; left: .9rem; width: .55rem; height: .55rem; border-radius: 50%; background: #e0a39a;
+  box-shadow: .85rem 0 #e6cf8f, 1.7rem 0 #a9cfa0; }
+.chat-log { display: flex; flex-direction: column; gap: .9rem; padding: 1rem 1rem .7rem; }
+.chat p { margin: 0; }
+.chat .you { align-self: flex-end; max-width: 75%; background: var(--pencil-bg); color: var(--ink); border-radius: 18px 18px 4px 18px; padding: .5rem .9rem; }
+.chat .ai { align-self: flex-start; max-width: 90%; position: relative; padding-left: 2.1rem; }
+.chat .ai::before { content: "\2726"; position: absolute; left: 0; top: .1rem; width: 1.4rem; height: 1.4rem; border-radius: 50%;
+  background: var(--pen); color: #fff; font: .72rem/1.4rem "IBM Plex Sans", sans-serif; text-align: center; }
+.chat .chat-box { position: relative; margin: 0 1rem 1rem; border: 1px solid #dedede; border-radius: 22px; padding: .55rem 3rem .55rem 1rem;
+  color: #9a9a9a; font-size: .85rem; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.chat .chat-box::after { content: "\2191"; position: absolute; right: .4rem; top: 50%; translate: 0 -50%; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--ink); color: #fff; font: 700 .9rem/1.7rem "IBM Plex Sans", sans-serif; text-align: center; }
+/* Long post titles break after the colon on wide screens. */
+@media (max-width: 40rem) { h1 .title-break { display: none; } }
+
+/* Prompt card: the prompt of a step, opened from its button in a list, with a copy button. */
+.prompt-btn { font: .72rem "IBM Plex Mono", monospace; background: none; border: 0; padding: 0; margin-left: .5rem; color: var(--accent);
+  cursor: pointer; text-decoration: underline; text-underline-offset: .15em; vertical-align: .15em; }
+.card.prompt-card { width: min(34rem, 92vw); }
+/* Large cards (a prompt, a citation) sit straight: tilted, long text is harder to read. Small term cards keep the tilt. */
+.card[popover].placed.prompt-card, .card[popover].placed.cite-card { transform: none; }
+.prompt-card .prompt-text { max-height: 50vh; overflow: auto; font: .72rem/1.5 "IBM Plex Mono", monospace; background: var(--code-bg);
+  border: 1px solid var(--line); padding: .4rem .6rem; margin: .5rem 0 .4rem; white-space: pre-wrap; }
+/* Image slot: a reserved place for an image, GIF or video still to be added. Replaced before publishing. */
+.slot { border: 1.5px dashed var(--ink-faint); border-radius: 6px; padding: .6rem 1rem; font: .85rem/1.5 "IBM Plex Mono", monospace; color: var(--ink-soft); }

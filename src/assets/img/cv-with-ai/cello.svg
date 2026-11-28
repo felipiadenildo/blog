@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Sticker: a cello and its bow">
+  <!-- An original drawing of a cello with its bow, as a sticker. -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- white sticker border, following the outline -->
+    <g stroke="#fff" stroke-width="11" fill="#fff">
+      <path d="M60 6v34"/>
+      <path d="M60 38c-10 0-15 6-13 14 1 5-5 7-6 14-2 10 2 16-2 24-3 7 4 16 21 16s24-9 21-16c-4-8 0-14-2-24-1-7-7-9-6-14 2-8-3-14-13-14z"/>
+      <path d="M22 98l76-66"/>
+    </g>
+    <!-- neck and scroll -->
+    <path d="M60 8v32" stroke="#3b2414" stroke-width="5"/>
+    <circle cx="60" cy="8" r="4" fill="#5a3a20" stroke="#2b1a0e" stroke-width="2"/>
+    <!-- body -->
+    <path d="M60 38c-10 0-15 6-13 14 1 5-5 7-6 14-2 10 2 16-2 24-3 7 4 16 21 16s24-9 21-16c-4-8 0-14-2-24-1-7-7-9-6-14 2-8-3-14-13-14z" fill="#a8602c" stroke="#2b1a0e" stroke-width="2.5"/>
+    <!-- fingerboard, f-holes, bridge, strings -->
+    <path d="M57.5 40h5l-.5 34h-4z" fill="#2b1a0e"/>
+    <path d="M50 66c-3 4 3 7 0 12M70 66c3 4-3 7 0 12" fill="none" stroke="#2b1a0e" stroke-width="2"/>
+    <path d="M53 82h14" stroke="#e9d3a8" stroke-width="3"/>
+    <path d="M58.5 40v52M61.5 40v52" stroke="#e9d3a8" stroke-width=".9"/>
+    <path d="M60 106v7" stroke="#2b1a0e" stroke-width="3"/>
+    <!-- bow -->
+    <path d="M22 98l76-66" stroke="#4a3020" stroke-width="2.5"/>
+    <path d="M25 99l75-65" stroke="#efe6d2" stroke-width="1.2"/>
+    <path d="M20 96l6 5 3-3-6-5z" fill="#2b1a0e"/>
+  </g>
+</svg>

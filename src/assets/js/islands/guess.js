@@ -9,7 +9,7 @@
       var n = $$('.reveal.peeled', guess).length;
       $('output', guess).textContent = n === 0 ? 'None checked yet.'
         : n < stickers.length ? n + ' of ' + stickers.length + ' checked.'
-        : 'All checked. The build output below (Listing 2) confirms each one.';
+        : guess.dataset.done || 'All checked. The build output below (Listing 2) confirms each one.';
       $('[data-action="restick"]', guess).disabled = n === 0;
       N.markSteps(guess, [n === stickers.length], n === stickers.length ? -1 : 0);
     };

@@ -13,6 +13,11 @@ unlisted: true
 log:
   - { date: 2026-11-28, text: "A hub keeps a dated log of changes in its front matter." }
 doodles: true
+references:
+  - key: turing1952
+    text: "Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Phil. Trans. R. Soc. Lond. B</i> 237, 37–72."
+    doi: 10.1098/rstb.1952.0012
+    note: "An optional note in the list: what the work brought."
 learn:
   - what the layout makes from the front matter (kicker, meta line, post-it, contents, end matter, footer)
   - the order of the body (opening, sections, Try it, Go deeper)
@@ -129,6 +134,64 @@ Guess cards are the simplest interactive figure ({% ref "fig-guess" %}).
 <figcaption>Guess cards. Without JavaScript the answers are shown from the start.</figcaption>
 </figure>
 
+## A section with a formula, a citation and a simulation
+
+A formula is LaTeX turned into MathML when the site is built ({% ref "fig-formula" %}). A citation gives a number that opens the reference {% cite "turing1952" %}; the list under References is numbered by first use.
+
+<figure id="fig-formula">
+{% math %}
+\frac{\partial u}{\partial t} = \class{t-diff}{D\,\nabla^2 u} + \class{t-react}{f(u, v)}
+{% endmath %}
+<ul class="math-terms">
+<li>{% m "\\frac{\\partial u}{\\partial t}" %}<span>how fast <i>u</i> changes</span></li>
+<li class="t-diff">{% m "D\\,\\nabla^2 u" %}<span>spreading</span></li>
+<li class="t-react">{% m "f(u, v)" %}<span>reacting</span></li>
+</ul>
+<figcaption>A formula in the LaTeX font, with no box; hovering it shows "copy LaTeX". Only the terms the reader must tell apart are coloured, and the legend under it repeats each one with its meaning, one per line. In prose a term keeps its colour and underline style: <span class="t-word t-diff">diffusion</span>, <span class="t-word t-react">reaction</span>.</figcaption>
+</figure>
+
+A simulation is an interactive figure with a canvas and one or two settings ({% ref "fig-sim" %}). Its script belongs to the post that uses it.
+
+<figure id="fig-sim">
+<div class="taped lab" data-island="turing" data-fig="dish">
+<p class="question">One question per figure?</p>
+<ol class="fig-steps js-only">
+<li><span>One or two steps are plain rows, no numbers. Act on the stage when you can: click a named point on the map, or drag the marker.</span></li>
+</ol>
+{% math %}
+\frac{\partial u}{\partial t} = \dots + \class{t-feed}{F\,(1 - u)}
+{% endmath %}
+<div class="stage dish">
+<div><canvas class="sim js-only" width="160" height="160" aria-label="Simulated dish"></canvas>
+<noscript><img src="/assets/img/cat-stripes-turing/stripes.png" alt="A still of the simulation." width="400" height="400"></noscript></div>
+<div class="js-only"><canvas class="pad" width="256" height="256" tabindex="0" aria-label="Map of F and k"></canvas>
+<p class="pad-axes"><span>↑ <span class="t-word t-feed"><i>F</i></span> <span data-val="f">0.0300</span></span><span><span class="t-word t-kill"><i>k</i></span> <span data-val="k">0.0620</span> →</span></p></div>
+</div>
+<div class="fig-foot js-only"><output aria-live="polite">The output sentence: what to do, then what happened.</output><button type="button" class="restart" data-action="pause">pause</button></div>
+</div>
+<figcaption>A simulation with its formula (the values stay out of it, next to the map) and a pad, its one setting; the dish and the map are the same size. A slider is <code>&lt;label class="slider"&gt;name &lt;input type="range"&gt; &lt;output&gt;&lt;/output&gt;&lt;/label&gt;</code>. In a predict-first figure the guess is a click on the pane itself (<code>button.pane</code>), which also runs it. All rules: docs/post-manual.md, section 9, and docs/interactive-figures.md.</figcaption>
+</figure>
+
+A gallery puts photos side by side, each with its credit; never a figure inside a figure ({% ref "fig-gallery" %}). A cartoon is a period drawing or a comic, narrower than the text and centred, with a caption that makes the joke and gives the credit ({% ref "fig-cartoon" %}). While it is not chosen yet, it is an image slot with an idea ({% ref "fig-meme" %}).
+
+<figure id="fig-gallery">
+<div class="gallery">
+<div><img src="/assets/img/cat-stripes-turing/angelfish.webp" alt="A young emperor angelfish." width="800" height="533" loading="lazy"><p class="photo-cap">Credit, source, licence.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/shell.webp" alt="A textile cone shell." width="800" height="600" loading="lazy"><p class="photo-cap">Credit, source, licence.</p></div>
+</div>
+<figcaption>A gallery.</figcaption>
+</figure>
+
+<figure id="fig-cartoon" class="cartoon">
+<img src="/assets/img/cat-stripes-turing/wain-happy.webp" alt="A drawing of a grinning white cat's face." width="700" height="740" loading="lazy">
+<figcaption>The joke, then the credit: artist, title, year, source, licence.</figcaption>
+</figure>
+
+<figure id="fig-meme">
+<div class="slot">[meme or cartoon slot: the idea]</div>
+<figcaption>[caption and source]</figcaption>
+</figure>
+
 ## When each option fits
 
 A recurring "When ..." section compares options; its scale doodle comes with the heading. Usually a table.
@@ -162,6 +225,12 @@ Hubs only: a glossary as a definition list.
 ## Appendix example
 
 Optional, after Go deeper: reference the reader looks up, usually a table. A post-it prerequisite can link here with `url: "#appendix-example"`.
+
+## References
+
+A post that cites papers ends with its numbered list, after Go deeper or the Appendix.
+
+{% bibliography %}
 
 ## Official pages
 

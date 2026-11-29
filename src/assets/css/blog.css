@@ -500,7 +500,7 @@ h2 .anchor { cursor: copy; }
 .presets button[aria-pressed="true"] { background: var(--ink); color: var(--paper-raised); }
 .sim-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; background: var(--paper); }
 /* Equations: MathML, rendered by the browser, set in the text font. Live values are in pen. */
-math { font-family: "Newsreader", serif; font-size: 1.1em; }
+math { font-family: "Latin Modern Math", math; font-size: 1.1em; }
 math[display="block"] { margin: .5rem 0; }
 math .live { color: var(--pen); font-weight: 600; }
 /* Taped photo: a print with a handwritten caption, taped at the top. */
@@ -577,5 +577,107 @@ math .live { color: var(--pen); font-weight: 600; }
 .card[popover].placed.prompt-card, .card[popover].placed.cite-card { transform: none; }
 .prompt-card .prompt-text { max-height: 50vh; overflow: auto; font: .72rem/1.5 "IBM Plex Mono", monospace; background: var(--code-bg);
   border: 1px solid var(--line); padding: .4rem .6rem; margin: .5rem 0 .4rem; white-space: pre-wrap; }
+/* Two figures side by side at the same height: each one's width follows its image's aspect ratio (--ar). */
+.post-body .pair { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: var(--lh); }
+.post-body .pair > figure { flex: var(--ar) 1 0; min-width: 0; max-width: none; margin: 0; }
+.post-body .pair > figure img { display: block; width: 100%; height: auto; }
+@media (max-width: 40rem) { .post-body .pair { flex-direction: column; } }
+/* Cartoon: a period drawing or a comic, narrower than the text, centred. */
+.post-body figure.cartoon { max-width: 20rem; margin-left: auto; margin-right: auto; }
+.post-body figure.cartoon.wide { max-width: 32rem; }
 /* Image slot: a reserved place for an image, GIF or video still to be added. Replaced before publishing. */
 .slot { border: 1.5px dashed var(--ink-faint); border-radius: 6px; padding: .6rem 1rem; font: .85rem/1.5 "IBM Plex Mono", monospace; color: var(--ink-soft); }
+
+/* Formula: MathML made at build time, set in Latin Modern Math (the LaTeX font) on the page, no box. Hovering or
+   focusing it shows "copy LaTeX". A term the reader acts on or must tell apart has a fixed colour; the list under the
+   formula repeats each term with its words, so colour is never the only cue. Rules: docs/interactive-figures.md. */
+.math { position: relative; margin: 0 0 .4rem; overflow-x: auto; color: var(--ink); padding: .5rem 0; text-align: center; }
+.math math { font-size: 1.3rem; }
+.math-copy { position: absolute; top: 0; right: 0; font: 500 .7rem "IBM Plex Mono", monospace; background: var(--paper-raised);
+  border: 1px solid var(--line); border-radius: 3px; padding: .15rem .45rem; color: var(--ink-soft); cursor: pointer; opacity: 0; }
+.js .math-copy.js-only { display: block; }
+.math:hover .math-copy, .math:focus-within .math-copy { opacity: 1; }
+@media (hover: none) { .math-copy { opacity: 1; } }
+.t-diff { color: var(--server); --u: solid; } .t-react { color: var(--accent); --u: dashed; }
+.t-feed { color: var(--client); --u: dotted; } .t-kill { color: var(--tok-t); --u: double; }
+/* The legend: one term per line, the term in its colour, then what it means. */
+.post-body .math-terms { list-style: none; margin: 0 auto .8rem; padding: 0 !important; width: fit-content; max-width: 100%;
+  font: .85rem/1.45 "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
+.math-terms li { margin: 0 0 .15rem !important; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .8rem; align-items: baseline; }
+.math-terms li > math { justify-self: end; font-size: 1.05rem; }
+.math-terms li > span { color: var(--ink-soft); }
+/* A term named in prose: its colour, and its underline style under the word only. */
+.t-word { text-decoration: underline var(--u) currentColor 2px; text-underline-offset: .22em; text-decoration-skip-ink: auto; }
+
+/* Numbered citation: [1] in the text opens the reference; the list at the end is numbered in the order of first use. */
+.cite { white-space: nowrap; font: .8em "IBM Plex Mono", monospace; color: var(--ink-soft); }
+.ref-btn { font: inherit; background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+/* The card sits inside the nowrap citation, so it sets its own wrapping: number and close, the reference, its links. */
+.card.ref-card { width: min(24rem, 90vw); font: .86rem/1.45 "IBM Plex Sans", sans-serif; white-space: normal; text-align: left;
+  overflow-wrap: anywhere; color: var(--ink); }
+.ref-card .ref-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: .25rem; }
+.card.ref-card .ref-head b { display: inline; font: 600 .86rem "IBM Plex Mono", monospace; color: var(--accent); }
+.ref-card .close { float: none; }
+.ref-card .ref-text { display: block; font: .95rem/1.45 "Newsreader", Georgia, serif; }
+.ref-card .ref-links { display: block; margin-top: .4rem; font: .74rem/1.5 "IBM Plex Mono", monospace; color: var(--ink-faint); }
+.post-body ol.refs { font: .9rem/1.5 "IBM Plex Sans", sans-serif; }
+.refs li { margin-bottom: .4rem; scroll-margin-top: 4rem; }
+.refs li:target { background: var(--mark); }
+.ref-note { display: block; font: 500 1.1rem/1.3 "Caveat", cursive; color: var(--ink-soft); }
+
+/* Simulation: a canvas in a lab figure, with sliders. Pixels stay square when scaled up. */
+.sim { display: block; width: 100%; max-width: 22rem; aspect-ratio: 1; margin: 0 auto; image-rendering: pixelated; border: 1.5px solid var(--ink-faint);
+  border-radius: 4px; background: var(--paper); touch-action: none; cursor: crosshair; }
+.sim.wide { max-width: none; aspect-ratio: auto; cursor: default; }
+/* Slider: name, native range, value. The value is updated while dragging. */
+.slider { display: grid; grid-template-columns: 7.5rem minmax(8rem, 14rem) 4rem; align-items: center; gap: .6rem; font: .8rem "IBM Plex Mono", monospace; min-height: 2.2rem; }
+.slider input[type=range] { width: 100%; height: 1.6rem; margin: 0; accent-color: var(--pen); cursor: pointer; }
+.slider input:disabled { cursor: not-allowed; opacity: .4; }
+.slider output, .slider [data-val] { display: inline; margin: 0; font: inherit; color: var(--ink); }
+.slider.check { grid-template-columns: auto 1fr; }
+.slider input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--pen); }
+/* Pad: two numbers at once (the map of F and k). Focusable; arrows move it. */
+.pad { display: block; width: 100%; max-width: 16rem; aspect-ratio: 1; background: var(--paper); border: 1.5px solid var(--ink-faint); border-radius: 4px; cursor: crosshair; touch-action: none; }
+.pad:focus-visible, .sim:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pad-axes { font: .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); margin: .25rem 0 0; max-width: 16rem; display: flex; justify-content: space-between; }
+/* The dish and the map side by side, the same size. */
+.stage.dish { grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.stage.dish .sim, .stage.dish .pad { width: 100%; max-width: none; margin: 0; }
+.stage.dish .pad-axes { max-width: none; }
+.ctrl-options button { min-height: 2.2rem; }
+.fig-steps button:disabled + * { opacity: .5; }
+.panels3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+.panels3 .pane canvas { display: block; width: 100%; height: 6rem; }
+/* A model with its rule on top: the patch of skin and, over it, one cell's rule at the same scale. */
+.stage.young .pane { max-width: 26rem; margin: 0 auto; }
+.stage.young .layers { position: relative; }
+.stage.young canvas { display: block; width: 100%; aspect-ratio: 1; height: auto; }
+.stage.young .patch { image-rendering: pixelated; }
+.stage.young .rule { position: absolute; inset: 0; pointer-events: none; }
+/* A pane the reader picks as a guess: the whole pane is the button. */
+button.pane { font: inherit; color: inherit; text-align: left; padding: 0; cursor: pointer; border-style: dashed; }
+button.pane:hover:not(:disabled), button.pane:focus-visible { border-color: var(--ink); border-style: solid; }
+button.pane:disabled { cursor: default; }
+button.pane[aria-pressed="true"] { border: 2px solid var(--ink); }
+button.pane[aria-pressed="true"] .pane-name::after { content: " · your guess"; color: var(--accent); }
+.js button.pane .pane-name { display: block; }
+.legend { font: .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); margin: .5rem 0 0; }
+.legend .a { color: var(--pen); } .legend .h { color: var(--accent); }
+
+/* Gallery: photos side by side, each with one line. */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .8rem; margin-bottom: .5rem; }
+.gallery img { aspect-ratio: 4 / 3; object-fit: cover; }
+.photo-cap { font: 500 1.05rem/1.3 "Caveat", cursive; color: var(--ink-soft); margin: .3rem 0 0; }
+
+/* Cat composer: the cat beside its layers. */
+.composer { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.composer .sim { cursor: default; border: 0; background: none; image-rendering: auto; }
+.layer { border-top: 1px dashed var(--line); padding: .45rem 0; }
+.layer > p { margin: 0 0 .3rem; font: .82rem/1.4 "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
+.layer > p b { font: 700 1.15rem "Caveat", cursive; color: var(--pen); margin-right: .3rem; }
+.swatch { display: inline-block; width: .8em; height: .8em; border-radius: 50%; border: 1px solid var(--ink-faint); margin-right: .3em; vertical-align: -.05em; }
+@media (max-width: 40rem) { .composer, .panels3, .stage.dish { grid-template-columns: 1fr; } .slider { grid-template-columns: 5.5rem 1fr 3.5rem; } }
+/* A portrait sits on the right of its section's text when there is room; the section is wrapped in .beside. */
+.beside { display: flow-root; }
+figure.portrait { max-width: 12rem; }
+@media (min-width: 44rem) { .beside > figure.portrait { float: right; width: 11rem; margin: .4rem 0 .8rem 1.6rem; } }

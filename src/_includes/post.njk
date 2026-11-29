@@ -128,8 +128,9 @@ layout: base.njk
     {% endif %}
 
     <footer class="foot">
-      {% if not reference %}<p>{{ t.writtenBy }} <a href="{{ site.home }}">{{ site.author }}</a> {{ t.from }} {{ writtenFrom or "the app and its build notes" }}.</p>{% endif %}
-      <p>{{ aiHelp or "Claude helped with research and review." }}</p>
+      {# Fixed for every post; changed only when Felipi asks. #}
+      {% if not reference %}<p>{{ t.writtenBy }} <a href="{{ site.home }}">{{ site.author }}</a>.</p>{% endif %}
+      <p>AI helped with research and review.</p>
       <p>{{ t.doodles }} <a href="https://github.com/webalys-hq/streamline-vectors">Streamline Freehand</a>, CC BY 4.0.</p>
       <p>{{ t.mistake }} <a href="{{ site.source }}/issues">{{ t.openIssue }}</a>.</p>
     </footer>

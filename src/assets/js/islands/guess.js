@@ -1,9 +1,8 @@
 // Guess cards: a sticker covers each answer; the count says how many were checked.
-// Loaded only on pages with data-island="guess"; the helpers come from notebook.js.
+// Loaded only on pages with data-island="guess" (any number of figures); the helpers come from notebook.js.
 (function () {
   var N = window.Notebook, $ = N.$, $$ = N.$$;
-  var guess = $('[data-island="guess"]');
-  if (guess) {
+  $$('[data-island="guess"]').forEach(function (guess) {
     var stickers = $$('.sticker', guess);
     var drawGuess = function () {
       var n = $$('.reveal.peeled', guess).length;
@@ -19,5 +18,5 @@
       drawGuess();
     });
     drawGuess();
-  }
+  });
 })();

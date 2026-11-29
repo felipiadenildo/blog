@@ -5,4 +5,6 @@ export default [
   { slug: "typescript", description: "Types, from the editor to the API." },
   { slug: "ai", description: "Using AI tools with care, and what they cannot do." },
   { slug: "career", description: "Courses, CVs and the tools behind them." },
+  { slug: "biology", description: "How living things get their shapes and colours." },
+  { slug: "math", description: "Models and formulas you can run in the page." },
 ];

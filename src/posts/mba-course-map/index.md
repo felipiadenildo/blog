@@ -9,8 +9,6 @@ topics: [career]
 series: Class notes
 doodles: true
 ogDoodle: notes-book
-writtenFrom: "the course's public pages and his own notes"
-aiHelp: "Claude helped with research and review."
 updated: 2026-11-28
 status:
   now: "Cloud computing, part II on 3 Dec"

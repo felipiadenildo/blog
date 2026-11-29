@@ -1,4 +1,4 @@
-/* Fonts served by the blog (Fontsource, SIL Open Font License 1.1): latin and latin-ext only. */
+/* Fonts served by the blog: Fontsource (SIL Open Font License 1.1), latin and latin-ext only, and Latin Modern Math. */
 @font-face {
   font-family: 'Newsreader';
   font-style: normal;
@@ -158,4 +158,13 @@
   font-weight: 500;
   src: url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+/* Latin Modern Math (GUST Font License), the font of LaTeX, for formulas; subset to Latin, Greek and the operators
+   the posts use, with its MATH table kept. */
+@font-face {
+  font-family: 'Latin Modern Math';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/latinmodern-math.woff2) format("woff2");
 }

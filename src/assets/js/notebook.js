@@ -209,7 +209,7 @@
 
   // Cards opened from a button (parts of a subject, cite this post, a step's prompt): under the button, or above it when there is
   // no room below. They float over the page, so nothing moves.
-  $$('.parts-btn, .cite-btn, .prompt-btn').forEach(function (btn) {
+  $$('.parts-btn, .cite-btn, .prompt-btn, .ref-btn').forEach(function (btn) {
     var card = document.getElementById(btn.getAttribute('popovertarget'));
     if (!card) return;
     card.addEventListener('toggle', function (e) {
@@ -289,6 +289,15 @@
     });
   }
   // Each interactive figure has its own script in islands/, added by the build only where the figure is used.
+  // Formulas: "copy LaTeX" puts the formula's source on the clipboard (data-tex, written at build time).
+  $$('.math-copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(b.parentNode.dataset.tex).then(function () {
+        b.textContent = 'copied'; setTimeout(function () { b.textContent = 'copy LaTeX'; }, 1500);
+      });
+    });
+  });
+
   window.Notebook = { $: $, $$: $$, figures: figures, markSteps: markSteps };
 
 

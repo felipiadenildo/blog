@@ -26,7 +26,6 @@ export default {
     comments: "Comments",
     commentsNote: "Comments live in the blog's GitHub Discussions; you need a GitHub account to post. To point at one part of the post, paste the link from its <b>#</b> (a heading) or its label (Figure 2, Listing 3).",
     writtenBy: "Written by",
-    from: "from",
     doodles: "Doodles:",
     mistake: "Found a mistake?",
     openIssue: "Open an issue",

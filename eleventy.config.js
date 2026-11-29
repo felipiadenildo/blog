@@ -66,9 +66,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "node_modules/rough-notation/lib/rough-notation.iife.js": "assets/vendor/rough-notation.iife.js" });
 
-  eleventyConfig.addCollection("post", (api) =>
-    api.getFilteredByGlob("src/posts/*/index.md").filter((p) => !p.data.unlisted && (p.data.lang || "en") === "en").sort((a, b) => b.date - a.date),
-  );
+  eleventyConfig.addCollection("post", (api) => {
+    const models = Object.keys(i18n.en.models);
+    for (const p of api.getFilteredByGlob("src/posts/*/index.md")) {
+      if (!p.data.reference && !models.includes(p.data.model)) throw new Error(`${p.inputPath}: model must be one of ${models.join(", ")}`);
+    }
+    return api.getFilteredByGlob("src/posts/*/index.md").filter((p) => !p.data.unlisted && (p.data.lang || "en") === "en").sort((a, b) => b.date - a.date);
+  });
 
   eleventyConfig.addTransform("figures", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;

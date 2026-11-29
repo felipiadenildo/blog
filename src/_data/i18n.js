@@ -29,7 +29,7 @@ export default {
     doodles: "Doodles:",
     mistake: "Found a mistake?",
     openIssue: "Open an issue",
-    models: { "deep-dive": "Deep dive", note: "Note", guide: "Guide", explorable: "Explorable", hub: "Hub", "field-notes": "Field notes" },
+    models: { "deep-dive": "Deep dive", review: "Literature review", note: "Note", guide: "Guide", explorable: "Explorable", hub: "Hub", "field-notes": "Field notes" },
     labels: { figure: "Figure", table: "Table", listing: "Listing" },
   }
 };

@@ -9,8 +9,8 @@ layout: base.njk
 {% set canonical = site.url + page.url.slice(1) %}
 <main class="post" id="content" data-path="{{ page.url }}">
   <header class="post-head">
-    {% if not series and model and model != "deep-dive" and not reference %}<p class="series"><span class="model">{{ model | modelName(lang) }}</span></p>{% endif %}
-    {% if series %}<p class="series"><a href="/series/{{ series | slug }}/">{{ series }}</a>{% if subject %} · {{ subject }}, {% if parts | length > 1 %}<button class="parts-btn" type="button" popovertarget="parts-card">part {{ part }} of {{ parts | length }}</button>{% else %}part {{ part }}{% endif %}{% endif %}</p>
+    {% if not series and not reference %}<p class="series"><span class="model">{{ model | modelName(lang) }}</span></p>{% endif %}
+    {% if series %}<p class="series"><span class="model">{{ model | modelName(lang) }}</span> · <a href="/series/{{ series | slug }}/">{{ series }}</a>{% if subject %} · {{ subject }}, {% if parts | length > 1 %}<button class="parts-btn" type="button" popovertarget="parts-card">part {{ part }} of {{ parts | length }}</button>{% else %}part {{ part }}{% endif %}{% endif %}</p>
     {% if parts | length > 1 %}
     <div id="parts-card" class="card parts-card" popover>
       <button class="close" type="button" popovertarget="parts-card" popovertargetaction="hide">close</button>

@@ -4,7 +4,7 @@ short: How a cat gets its stripes
 dek: "A short review of reaction-diffusion, from Turing's 1952 paper to the genes of the tabby, with simulations to play with and a cat to paint."
 description: "Reaction-diffusion from Turing to the tabby cat: how two substances make spots and stripes, what cat genetics found, with simulations to run."
 date: 2026-11-28T18:00:00Z
-model: deep-dive
+model: review
 topics: [biology, math]
 doodles: true
 learn:

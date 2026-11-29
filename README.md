@@ -16,23 +16,40 @@ Node.js 20 or later. A push to `main` builds and publishes the site with GitHub 
 
 ## Where things are
 
-Small files, one concern each. The build joins the CSS and the scripts back into one file per page need.
+Small files, one concern each. The build joins the CSS and the scripts back into the few files a page loads
+(`lib/bundles.js`).
 
-- `src/posts/<slug>/`: one folder per post, served at `/blog/<slug>/`.
-  - `index.md`: the text and its figures.
-  - `index.11tydata.yaml`: the references, when the post cites any.
-  - `sketches/<name>.svg`: its hand-drawn diagrams, shown with `{% sketch "<name>" %}`.
-- `src/assets/img/<slug>/`: the post's images. `src/assets/`: only static files (images, fonts, doodles, downloads).
-- `src/styles/NN-<element>.css`: the notebook look, one file per kind of element (layout, text, figures, code,
-  interactive, simulations...). Joined in name order into `assets/css/blog.css`.
-- `src/scripts/notebook/NN-<part>.js`: the ruled-line alignment and the shared helpers, joined into
-  `assets/js/notebook.js`. Every page works without JavaScript.
-- `src/scripts/islands/`: the script of each interactive figure, one file or a folder of files, added by the build
-  only to the pages that use it.
-- `src/_includes/`: the page layouts. `src/colophon/`: how the notebook is made (`/blog/colophon/`).
-- `lib/`: the build. `shortcodes/` (one file per shortcode family), `filters.js`, `collections.js`, `transforms.js`,
-  `figures.js` (figure numbers, `{% ref %}`, section doodles), `bundles.js` (joins CSS and scripts), `markdown.js`.
-- `tools/`: scripts run by hand. `tools/<slug>/` holds the ones that draw a post's images or sketches.
+```
+eleventy.config.js          wires the modules in lib/ (40 lines)
+lib/                        the build
+  site.js                   the /blog/ path prefix
+  markdown.js               Markdown settings, heading anchors
+  collections.js            the list of posts, model check
+  filters.js                dates, contents list, lists of posts
+  transforms.js             figure numbers and island scripts on each built page
+  figures.js                numbering of figures, tables, listings; {% ref %}; section doodles
+  bundles.js                joins src/styles and src/scripts into the files the pages load
+  data.js                   YAML data files
+  shortcodes/               one file per family: text (term, mnote, ref), math, cite, doodle, code, sketch
+src/
+  posts/<slug>/             one folder per post, served at /blog/<slug>/
+    index.md                the text, its figures and captions
+    index.11tydata.yaml     its references and image credits, when it cites any
+    sketches/<name>.svg     its hand-drawn diagrams, shown with {% sketch "<name>" %}
+  posts/posts.11tydata.js   settings every post shares (layout, address)
+  styles/NN-<element>.css   the notebook look, one file per kind of element, joined in name order
+  scripts/notebook/NN-*.js  ruled-line alignment and shared helpers, one file per part
+  scripts/islands/          each interactive figure's script: <name>.js, or a folder <name>/NN-<figure>.js
+  _includes/                page layouts: base, page, post
+  _data/                    site settings, words of the layout (i18n), end matter, topics, series
+  colophon/                 how the notebook is made (/blog/colophon/)
+  assets/                   static files only: img/<slug>/, fonts, doodles, sharing images, downloads
+  index.njk, topic.njk, series.njk, feed.njk, sitemap.njk   the lists and feeds
+  bundles.11ty.js           writes the joined CSS and scripts
+tools/
+  og.mjs                    renders the sharing images (npm run og)
+  <slug>/                   scripts that draw one post's images or sketches, run by hand
+```
 
 ## Services
 

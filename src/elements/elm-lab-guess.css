@@ -1,0 +1,20 @@
+/* elm-lab-guess: guess cards: a kraft sticker covers each answer; peeling it moves nothing. */
+
+.reveal { position: relative; background: var(--paper-raised); border: 1px solid var(--line); padding: .7rem; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.route { font: 500 .82rem "IBM Plex Mono", monospace; margin: 0 0 .3rem; }
+.answer p { font: .86rem/1.45 "IBM Plex Sans", sans-serif; margin: .3rem 0 0; }
+.answer:focus { outline: none; }
+.stamp { display: inline-block; font: 700 1rem "IBM Plex Mono", monospace; letter-spacing: .08em; color: var(--accent);
+  border: 3px double var(--accent); padding: .1rem .5rem; transform: rotate(-8deg); margin: .5rem 0 .2rem; opacity: .9; }
+.sticker { display: none; }
+.js .reveal:not(.peeled) .answer { visibility: hidden; }
+.js .sticker { display: flex; align-items: center; justify-content: center; text-align: center; position: absolute; inset: 2.2rem .45rem .45rem;
+  font: 700 1.2rem/1.1 "Caveat", cursive; color: #4a3b1c; cursor: pointer; border: 1.5px dashed var(--kraft-dark); border-radius: 4px;
+  background: linear-gradient(225deg, var(--paper-raised) 0 14px, var(--kraft-dark) 14px 16px, var(--kraft) 16px);
+  box-shadow: 1px 2px 3px rgba(0,0,0,.15); transform: rotate(-1.5deg); transform-origin: 100% 0; }
+.js .sticker:hover { transform: rotate(-3deg) translateY(-2px); }
+.peeled .sticker { transform: rotate(-35deg) translate(15%, -60%) !important; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .js .sticker { transition: transform .5s ease-in, opacity .5s ease-in; } }
+@media (max-width: 44rem) { .reveal { min-height: 8.5rem; } }
+@media (max-width: 44rem) { .stamp { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .stamp { transform: none !important; } }

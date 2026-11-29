@@ -1,0 +1,8 @@
+/* tabby-lab-cat: a figure of ../index.md. The cat composer: the cat on top, then one row per layer. */
+@scope ([data-fig="tabby-lab-cat"]) {
+  .composer { display: grid; gap: .6rem; }
+  .composer .sim { cursor: default; border: 0; background: none; image-rendering: auto; width: min(100%, 16rem); margin: 0 auto; }
+  .layer { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .8rem; align-items: baseline; border-top: 1px dashed var(--line); padding: .5rem 0; }
+  .layer > b { font: 700 1.2rem "Caveat", cursive; color: var(--pen); }
+  .layer p { margin: .3rem 0 0; font: .8rem/1.4 "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
+}

@@ -1,5 +1,6 @@
 ---
 title: "Building a task manager in Next.js with a typed backend in tRPC"
+code: trpcb
 short: A typed backend with tRPC
 dek: "How one TypeScript router becomes the API, what each call sends over the network, and where validation has to run."
 description: "REST, GraphQL and RPC compared on one delete, then tRPC in a Next.js 15 app: the router as contract, what a delete costs, validation on the server."
@@ -42,9 +43,9 @@ The browser and the server are separate programs, often on separate machines. To
 
 {% termcard "t-openapi", "OpenAPI", "https://www.openapis.org/what-is-openapi", "openapis.org" %}A standard format (YAML or JSON) for describing a REST API: its URLs, methods, inputs and responses. Tools read it to make documentation and client code.{% endtermcard %}
 
-{% ref "tab-one-delete" %} shows the same delete in each style.
+{% ref "trpcb-tab-one-delete" %} shows the same delete in each style.
 
-<figure id="tab-one-delete" data-kind="table">
+<figure id="trpcb-tab-one-delete" data-kind="table">
 <div class="table-wrap" role="region" aria-label="One delete in REST, GraphQL and tRPC" tabindex="0"><table>
 <thead><tr><th>Style</th><th>Request</th><th>Contract lives in</th></tr></thead>
 <tbody>
@@ -60,9 +61,9 @@ In the browser, the tRPC call is written as a function call, `deleteTask.mutate(
 
 ## The router is the contract
 
-A tRPC backend is a router: an object whose entries are procedures. A procedure is a query (it reads) or a mutation (it changes something), with an input it accepts and a function that runs on the server. The task manager has five, grouped under `tasks` ({% ref "code-router" %}):
+A tRPC backend is a router: an object whose entries are procedures. A procedure is a query (it reads) or a mutation (it changes something), with an input it accepts and a function that runs on the server. The task manager has five, grouped under `tasks` ({% ref "trpcb-lst-router" %}):
 
-{% code "ts", "src/server/router.ts", "23,25", "excerpt", "The type of this object, not the object itself, is what the browser imports.", "code-router" %}
+{% code "ts", "src/server/router.ts", "23,25", "excerpt", "The type of this object, not the object itself, is what the browser imports.", "trpcb-lst-router" %}
 export const appRouter = t.router({
   tasks: t.router({
     // useInfiniteQuery fills in the cursor (and adds a "direction" field, which z.object drops).
@@ -94,9 +95,9 @@ Each input is a {% term "t-zod", "Zod" %} schema. It plays two roles. At build t
 
 {% termcard "t-zod", "Zod", "https://v3.zod.dev/", "Zod docs (v3)" %}A library for describing the shape of data (<code>z.object({ id: z.number() })</code>) that checks values at run time and gives TypeScript the matching type.{% endtermcard %}
 
-On the browser side, the app gives the router's type to tRPC's client. The `import type` line matters: only the type crosses, so none of the server's code ends up in the browser's JavaScript ({% ref "code-providers" %}). {% ref "fig-contract" %} draws the two copies of the router's shape.
+On the browser side, the app gives the router's type to tRPC's client. The `import type` line matters: only the type crosses, so none of the server's code ends up in the browser's JavaScript ({% ref "trpcb-lst-providers" %}). {% ref "trpcb-fig-contract" %} draws the two copies of the router's shape.
 
-{% code "tsx", "src/app/providers.tsx", "1,5", "excerpt", "", "code-providers" %}
+{% code "tsx", "src/app/providers.tsx", "1,5", "excerpt", "", "trpcb-lst-providers" %}
 import type { AppRouter } from "@/server/router";
 
 // useTRPC() gives client components a typed proxy of the router: trpc.tasks.list.queryOptions(...) and so on.
@@ -104,7 +105,7 @@ import type { AppRouter } from "@/server/router";
 export const { TRPCProvider, useTRPC } = createTRPCContext<AppRouter>();
 {% endcode %}
 
-<figure id="fig-contract">
+<figure id="trpcb-fig-contract">
 <div class="sketch-box"><svg class="sketch" viewBox="0 0 760 210" role="img" aria-labelledby="c-t c-d" width="100%">
 <title id="c-t">One router, two copies of its shape</title>
 <desc id="c-d">The router's code stays on the server. Its type goes to the browser at build time and is erased afterwards. At run time, requests travel over HTTP and Zod checks each one on the server.</desc>
@@ -128,12 +129,12 @@ The router is reached by two paths, and the task manager uses both.
 <dt><span class="server-word">From a server component, as a function</span></dt>
 <dd>The list page calls <code>createCaller({}).tasks.list(...)</code> while it renders on the server (the code is in part 1). There is no HTTP request: the procedure runs in the same process, like any function call.</dd>
 <dt><span class="client-word">From the browser, over HTTP</span></dt>
-<dd>Client components call the same procedures through tRPC's client, which sends HTTP requests to <code>/api/trpc</code>. A Next.js {% term "t-route-handler", "route handler" %} receives them and passes each one to the router ({% ref "code-route" %}).</dd>
+<dd>Client components call the same procedures through tRPC's client, which sends HTTP requests to <code>/api/trpc</code>. A Next.js {% term "t-route-handler", "route handler" %} receives them and passes each one to the router ({% ref "trpcb-lst-route" %}).</dd>
 </dl>
 
 {% termcard "t-route-handler", "route handler", "https://nextjs.org/docs/15/app/getting-started/route-handlers-and-middleware", "Next.js docs" %}A file named <code>route.ts</code> in the App Router that answers HTTP requests with a function per method (GET, POST...) instead of rendering a page.{% endtermcard %}
 
-{% code "ts", "src/app/api/trpc/[trpc]/route.ts", "", "the whole file", "", "code-route" %}
+{% code "ts", "src/app/api/trpc/[trpc]/route.ts", "", "the whole file", "", "trpcb-lst-route" %}
 import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { appRouter } from "@/server/router";
 
@@ -146,9 +147,9 @@ function handler(req: Request) {
 export { handler as GET, handler as POST };
 {% endcode %}
 
-The two paths do not return quite the same data. Over HTTP, the result travels as JSON, and JSON has no date type. A `Date` returned by a procedure arrives in the browser as a string, while `createCaller` returns the real `Date`. The same field would have two types depending on who called. The app avoids this by storing `createdAt` as an ISO string from the start ({% ref "code-store" %}):
+The two paths do not return quite the same data. Over HTTP, the result travels as JSON, and JSON has no date type. A `Date` returned by a procedure arrives in the browser as a string, while `createCaller` returns the real `Date`. The same field would have two types depending on who called. The app avoids this by storing `createdAt` as an ISO string from the start ({% ref "trpcb-lst-store" %}):
 
-{% code "ts", "src/server/store.ts", "7", "excerpt", "", "code-store" %}
+{% code "ts", "src/server/store.ts", "7", "excerpt", "", "trpcb-lst-store" %}
 export type Task = {
   id: number;
   title: string;
@@ -165,9 +166,9 @@ export type Task = {
 
 ### Batching: several calls, one request
 
-The browser side sends calls through `httpBatchLink`. Calls made at the same moment are grouped into a single HTTP request, and the response is an array with one entry per call. Each entry succeeds or fails on its own. When both happen in the same batch, the HTTP status is `207 Multi-Status`. {% ref "code-batch" %} is a real request to the running app, asking for task 30 (exists) and task 999 (does not).
+The browser side sends calls through `httpBatchLink`. Calls made at the same moment are grouped into a single HTTP request, and the response is an array with one entry per call. Each entry succeeds or fails on its own. When both happen in the same batch, the HTTP status is `207 Multi-Status`. {% ref "trpcb-lst-batch" %} is a real request to the running app, asking for task 30 (exists) and task 999 (does not).
 
-{% terminal "terminal, response shortened", "code-batch" %}
+{% terminal "terminal, response shortened", "trpcb-lst-batch" %}
 $ curl -s "localhost:3000/api/trpc/tasks.byId,tasks.byId?batch=1&input=..."
 [
   {"result":{"data":{"id":30,"title":"Reload the page and check the render time", ...}}},
@@ -179,10 +180,10 @@ HTTP 207
 
 ## What one delete costs
 
-The app has a request log under the list: every tRPC call the browser makes, with its time and result. In that log, deleting one task sends one `tasks.delete`, then one `tasks.list` for every page of tasks already on screen. The list loads 10 tasks at a time as you scroll (infinite scroll), so after scrolling twice there are three pages. {% ref "fig-delete-cost" %} shows the log for one to four pages.
+The app has a request log under the list: every tRPC call the browser makes, with its time and result. In that log, deleting one task sends one `tasks.delete`, then one `tasks.list` for every page of tasks already on screen. The list loads 10 tasks at a time as you scroll (infinite scroll), so after scrolling twice there are three pages. {% ref "trpcb-lab-delete-cost" %} shows the log for one to four pages.
 
-<figure id="fig-delete-cost">
-<div class="taped lab" data-island="delete-cost">
+<figure id="trpcb-lab-delete-cost">
+<div class="taped lab" data-fig="trpcb-lab-delete-cost">
 <p class="question">How many requests does one delete send?</p>
 <ol class="fig-steps js-only">
 <li><span>Choose how many pages are on screen (10 tasks each, loaded as you scroll).</span><div class="ctrl-options" role="group" aria-label="Pages on screen"><button type="button" data-pages="1" aria-pressed="false">1</button><button type="button" data-pages="2" aria-pressed="false">2</button><button type="button" data-pages="3" aria-pressed="true">3</button><button type="button" data-pages="4" aria-pressed="false">4</button></div></li>
@@ -198,9 +199,9 @@ The app has a request log under the list: every tRPC call the browser makes, wit
 <figcaption>A simulation of the request log after one delete, newest first. Without JavaScript it shows three pages.</figcaption>
 </figure>
 
-The reason is in the delete's settings ({% ref "code-delete" %}). After the server answers, the list is marked as out of date (`invalidateQueries`), and TanStack Query, the library that keeps the fetched data, fetches it again. For an infinite list that means every loaded page, one after another, each with the cursor it was first fetched with.
+The reason is in the delete's settings ({% ref "trpcb-lst-delete" %}). After the server answers, the list is marked as out of date (`invalidateQueries`), and TanStack Query, the library that keeps the fetched data, fetches it again. For an infinite list that means every loaded page, one after another, each with the cursor it was first fetched with.
 
-{% code "tsx", "src/app/task-list.tsx", "6", "excerpt", "onSettled runs after success and after failure. The first version used onSuccess.", "code-delete" %}
+{% code "tsx", "src/app/task-list.tsx", "6", "excerpt", "onSettled runs after success and after failure. The first version used onSuccess.", "trpcb-lst-delete" %}
 const deleteTask = useMutation(
   trpc.tasks.delete.mutationOptions({
     onSuccess: () => setMessage({ text: "Task deleted.", kind: "success" }),
@@ -211,10 +212,10 @@ const deleteTask = useMutation(
 );
 {% endcode %}
 
-The first version refetched the list only `onSuccess`, and that left a bug: a task deleted in another tab stayed on screen. {% ref "fig-ghost" %} replays it with both settings.
+The first version refetched the list only `onSuccess`, and that left a bug: a task deleted in another tab stayed on screen. {% ref "trpcb-lab-ghost" %} replays it with both settings.
 
-<figure id="fig-ghost">
-<div class="taped lab" data-island="ghost-task">
+<figure id="trpcb-lab-ghost">
+<div class="taped lab" data-fig="trpcb-lab-ghost">
 <p class="question">Why does the deleted task stay on screen?</p>
 <ol class="fig-steps numbered js-only">
 <li data-n="I"><span>Choose when the list refetches after a delete.</span><div class="ctrl-options" role="group" aria-label="When the list refetches"><button type="button" data-refetch="success" aria-pressed="true">only on success</button><button type="button" data-refetch="settled" aria-pressed="false">always (onSettled)</button></div></li>
@@ -230,10 +231,10 @@ The first version refetched the list only `onSuccess`, and that left a bug: a ta
 <figcaption>A simulation of the bug with two tabs. Without JavaScript it shows the end state with the first version (only on success).</figcaption>
 </figure>
 
-{% ref "fig-real-log" %} is the real log of the fixed version: the second delete fails, and the list is still refetched.
+{% ref "trpcb-fig-real-log" %} is the real log of the fixed version: the second delete fails, and the list is still refetched.
 
-<figure id="fig-real-log">
-<div class="taped"><img src="/assets/img/trpc-backend/request-log.png" alt="The app's request log with four rows, newest first: tasks.list ok, tasks.delete NOT_FOUND, tasks.list ok, tasks.delete ok. Above it, the error message: Task 27 was not found. It may have been deleted." width="700" height="490"></div>
+<figure id="trpcb-fig-real-log">
+<div class="taped"><img src="/trpc-backend/images/request-log.png" alt="The app's request log with four rows, newest first: tasks.list ok, tasks.delete NOT_FOUND, tasks.list ok, tasks.delete ok. Above it, the error message: Task 27 was not found. It may have been deleted." width="700" height="490"></div>
 <figcaption>Two deletes of task 27 in the real app, with one page on screen. The second fails with NOT_FOUND, and the list is still refetched.</figcaption>
 </figure>
 
@@ -243,9 +244,9 @@ For a list of a few pages this is fine. With many pages, the options are to remo
 
 ## Validation runs on the server
 
-The form checks that the title is not empty, and so does the server. Only the server's check protects the data: anyone can send a request without the form, with `curl` for example. So the rules live in the router, as Zod schemas ({% ref "code-task-input" %}), and the form reuses the message the server returns.
+The form checks that the title is not empty, and so does the server. Only the server's check protects the data: anyone can send a request without the form, with `curl` for example. So the rules live in the router, as Zod schemas ({% ref "trpcb-lst-task-input" %}), and the form reuses the message the server returns.
 
-{% code "ts", "src/server/router.ts", "4,6", "excerpt, the description rule left out", "", "code-task-input" %}
+{% code "ts", "src/server/router.ts", "4,6", "excerpt, the description rule left out", "", "trpcb-lst-task-input" %}
 // The same rules run in the form, but only this check counts: anyone can call the API without the form.
 const taskInput = z.object({
   title: z
@@ -258,9 +259,9 @@ const taskInput = z.object({
 
 The message is set twice because a title can be missing in two ways. `min(1)` covers a title that is empty or only spaces (`trim` runs first). A request with no `title` field at all fails earlier, at `z.string()`, and without `required_error` Zod answers with its default message, "Required". Two different requests, one rule.
 
-Sent without a title, the server answers as in {% ref "code-no-title" %}.
+Sent without a title, the server answers as in {% ref "trpcb-lst-no-title" %}.
 
-{% terminal "terminal, stack trace cut", "code-no-title" %}
+{% terminal "terminal, stack trace cut", "trpcb-lst-no-title" %}
 $ curl -s -X POST localhost:3000/api/trpc/tasks.create -H 'content-type: application/json' -d '{}'
 {"error":{
   "message":"Title is required.",
@@ -282,9 +283,9 @@ Three things in that response are worth a closer look.
 
 ## When tRPC fits
 
-tRPC removes the work of keeping a schema, a client and a server in agreement, but only when the client and the server are both TypeScript and change together. {% ref "tab-when" %} compares the three styles.
+tRPC removes the work of keeping a schema, a client and a server in agreement, but only when the client and the server are both TypeScript and change together. {% ref "trpcb-tab-when" %} compares the three styles.
 
-<figure id="tab-when" data-kind="table">
+<figure id="trpcb-tab-when" data-kind="table">
 <div class="table-wrap" role="region" aria-label="When to use tRPC, REST or GraphQL" tabindex="0"><table>
 <thead><tr><th>Style</th><th>Fits when</th><th>Costs</th></tr></thead>
 <tbody>
@@ -305,10 +306,10 @@ With the app running (`npm run dev`, see part 1), each command checks one claim 
 <ol>
 <li>Scroll until three pages are loaded, delete a task and count the rows in the request log.</li>
 <li>Open the same task's edit page in two tabs, delete it from the list in one, then save in the other: the error comes from the server.</li>
-<li>Send the requests in {% ref "code-try" %} and compare the status codes: 400, 404 and, for the mixed batch, 207.</li>
+<li>Send the requests in {% ref "trpcb-lst-try" %} and compare the status codes: 400, 404 and, for the mixed batch, 207.</li>
 </ol>
 
-{% terminal "terminal", "code-try" %}
+{% terminal "terminal", "trpcb-lst-try" %}
 $ curl -s -X POST localhost:3000/api/trpc/tasks.create -H 'content-type: application/json' -d '{"title":"  "}'
 $ curl -s -X POST localhost:3000/api/trpc/tasks.delete -H 'content-type: application/json' -d '{"id":999}'
 $ curl -s -o /dev/null -w '%{http_code}\n' 'localhost:3000/api/trpc/tasks.byId,tasks.byId?batch=1&input=%7B%220%22%3A%7B%22id%22%3A1%7D%2C%221%22%3A%7B%22id%22%3A999%7D%7D'

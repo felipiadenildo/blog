@@ -1,8 +1,0 @@
-/* The stages of a coat, one at a time in one frame that fades. */
-
-/* Stages shown one at a time: the frames sit on top of each other and fade. */
-.stage-cycle { max-width: none; }
-.stage-cycle .layers { position: relative; }
-.stage-cycle canvas { display: block; width: 100%; height: auto; transition: opacity 1.2s ease; }
-.stage-cycle canvas + canvas { position: absolute; inset: 0; }
-@media (prefers-reduced-motion: reduce) { .stage-cycle canvas { transition: none; } }

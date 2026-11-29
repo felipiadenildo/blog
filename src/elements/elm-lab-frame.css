@@ -1,0 +1,110 @@
+/* elm-lab-frame: the frame every interactive figure shares: question, steps, stage, panes, controls, legend, animation steps, foot. */
+
+.taped { position: relative; background: var(--paper-raised); padding: 1rem 1.1rem; box-shadow: 0 1px 5px rgba(0,0,0,.12); transform: rotate(-.3deg); }
+.taped::before { content: ""; position: absolute; top: -11px; left: calc(50% - 50px); width: 100px; height: 22px; background: var(--tape); transform: rotate(-2deg); }
+.question { font: 700 1.45rem/1.2 "Caveat", cursive; color: var(--pen); margin: 0 0 .5rem; }
+.ctrl-options { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ctrl-options button, .fig-steps button { font: 500 .8rem "IBM Plex Mono", monospace; padding: .3rem .75rem; border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; }
+.ctrl-options button[aria-pressed="true"] { background: var(--ink); color: var(--paper-raised); }
+.ctrl-options button:disabled, .fig-steps button:disabled { opacity: .4; cursor: default; }
+/* Mode buttons */
+.modes { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .8rem; }
+.modes button { font: 500 .8rem "IBM Plex Mono", monospace; padding: .3rem .8rem; border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; }
+.modes button[aria-pressed="true"] { background: var(--ink); color: var(--paper-raised); }
+.src { font: .76rem/1.6 "IBM Plex Mono", monospace; background: var(--code-bg); border: 1px solid var(--line); padding: .6rem .8rem; margin: 0; white-space: pre-wrap; min-height: 9.5em; }
+.src mark { background: var(--mark); color: inherit; }
+.timeline { display: grid; grid-template-columns: 4.5rem 1fr; gap: .4rem .6rem; align-items: center; margin-top: 1.2rem; font: .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); }
+output { display: block; font: .95rem/1.5 "Newsreader", Georgia, serif; margin-top: 1rem; }
+/* Guess cards: a kraft sticker covers each answer; peeling it moves nothing */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.mini { border: 1px solid var(--line); background: var(--paper); padding: .35rem .4rem; font: .72rem/1.3 "IBM Plex Sans", sans-serif; display: flex; justify-content: space-between; align-items: center; gap: .3rem; margin-bottom: .4rem; }
+.mini i { font-style: normal; border: 1.5px dashed var(--ink-faint); color: var(--ink-faint); padding: 0 .3rem; border-radius: 3px; }
+.mini i.wired { border: 1.5px solid var(--client); color: var(--client); }
+.mini.ghost { border-style: dashed; opacity: .75; }
+.status { font: .95rem/1.5 "Newsreader", Georgia, serif; margin: .4rem 0 .6rem; min-height: 1.5em; }
+.js .fig-steps.js-only { display: block; }
+.js .restart.js-only { display: inline-block; }
+/* ---------- Interactive figures: one height for every state, steps in order ---------- */
+.taped.lab { display: flex; flex-direction: column; }
+.fig-steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .35rem .8rem; min-height: 2.6rem;
+  padding: .3rem 0; border-bottom: 1px dashed var(--line); font: .88rem/1.4 "IBM Plex Sans", sans-serif !important; }
+/* Three steps or more are a sequence: red Roman numerals, as in a notebook, a tick when done. Fewer are plain rows. */
+.fig-steps.numbered li { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+/* Roman numerals in the handwriting of the titles, red, no period. */
+.fig-steps.numbered li::before { content: attr(data-n); justify-self: center; font: 700 1.45rem/1 "Caveat", cursive; color: var(--accent); }
+.fig-steps.numbered li.done::before { content: "\2713"; color: var(--pen); }
+.fig-steps li > span { justify-self: start; }
+.fig-steps.numbered li.current > span { font-weight: 600; color: var(--ink); }
+.fig-steps.numbered li.done > span { color: var(--ink-soft); }
+.fig-steps li > :not(span) { justify-self: end; }
+/* Every interactive figure has the same anatomy: the question, the numbered steps (what to do), the stage with
+   named panes (what happens), the foot with one sentence (what it means) and, for sequences, "start over". */
+.stage { display: grid; gap: .8rem; margin-top: .9rem; }
+.stage.two { grid-template-columns: 1fr 1fr; }
+.pane { border: 1.5px solid var(--ink-faint); border-radius: 6px 6px 3px 3px; background: var(--paper); min-width: 0; }
+.pane-name { font: 500 .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding: .2rem .5rem; }
+.pane-body { padding: .5rem; }
+.pane .src { border: 0; background: var(--code-bg); min-height: 0; }
+.pane .timeline { margin-top: 1.3rem; }
+.pane .log-table { border: 0; }
+.pane .log-table th, .pane .log-table td { border-width: 0 0 1px; }
+.stage .cards { margin: 0; }
+.js .fig-foot.js-only { display: flex; }
+.fig-foot { margin-top: auto; padding-top: 1rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.fig-foot output { margin: 0; flex: 1; }
+/* A foot with only buttons keeps them at the right, like a foot with a sentence. */
+.fig-foot > button:first-child { margin-left: auto; }
+.restart { font: 500 .75rem "IBM Plex Mono", monospace; background: none; border: 0; padding: .25rem 0; color: var(--accent);
+  text-decoration: underline; text-underline-offset: .2em; cursor: pointer; white-space: nowrap; }
+.restart:disabled { color: var(--ink-faint); text-decoration: none; cursor: default; }
+@media (max-width: 44rem) { .cards { grid-template-columns: 1fr; } }
+@media (max-width: 44rem) { .taped { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .taped { transform: none !important; } }
+.pane ul { list-style: none; margin: 0; padding: .4rem .5rem !important; }
+.pane li { font: .82rem/1.5 "IBM Plex Sans", sans-serif !important; border-bottom: 1px dashed var(--line); }
+.pane li.gone { text-decoration: line-through; color: var(--ink-faint); }
+.pane li.ghost { background: var(--del-bg); }
+.pane .note { font: .74rem/1.3 "IBM Plex Sans", sans-serif; color: var(--accent); padding: 0 .5rem .4rem; margin: 0; min-height: 1.3em; }
+@media (max-width: 44rem) { .fig-steps li { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 44rem) { .fig-steps.numbered li { grid-template-columns: 1.7rem minmax(0, 1fr); } }
+@media (max-width: 44rem) { .fig-steps li > :not(span) { justify-self: start; } }
+@media (max-width: 44rem) { .fig-steps.numbered li > :not(span) { grid-column: 2; } }
+@media (max-width: 44rem) { .fig-foot { flex-direction: column; gap: .3rem; } }
+@media (max-width: 44rem) { .stage.two { grid-template-columns: 1fr; } }
+.pane .mini { max-width: none; margin: 0; }
+.pane .src { min-height: calc(7 * 1.6em + 1.2rem); box-sizing: border-box; }
+/* Simulation controls: a slider per parameter with its value, and presets as buttons ("try these values"). */
+.sliders { display: grid; grid-template-columns: auto minmax(0, 1fr) 3.2rem; align-items: center; gap: .3rem .8rem;
+  font: .82rem "IBM Plex Sans", sans-serif; margin: .6rem 0; }
+.sliders label { color: var(--ink); }
+.sliders input[type="range"] { width: 100%; accent-color: var(--pen); }
+.sliders output { font: 500 .8rem "IBM Plex Mono", monospace; text-align: right; color: var(--pen); }
+.timeline-sketch { width: 100%; height: auto; }
+.fig-steps li .presets { margin: 0; }
+.js .math-copy.js-only { display: block; }
+/* Slider: name, native range, value. The value is updated while dragging. */
+.slider { display: grid; grid-template-columns: 7.5rem minmax(8rem, 14rem) 5.5rem; align-items: center; gap: .6rem; font: .8rem "IBM Plex Mono", monospace; min-height: 2.2rem; }
+.slider input[type=range] { width: 100%; height: 1.6rem; margin: 0; accent-color: var(--pen); cursor: pointer; }
+.slider input:disabled { cursor: not-allowed; opacity: .4; }
+.slider output, .slider [data-val] { display: inline; margin: 0; font: inherit; color: var(--ink); white-space: nowrap; }
+.slider.check { grid-template-columns: auto 1fr; }
+.slider input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--pen); }
+.ctrl-options button { min-height: 2.2rem; }
+.fig-steps button:disabled + * { opacity: .5; }
+/* A pane the reader picks as a guess: the whole pane is the button. */
+button.pane { font: inherit; color: inherit; text-align: left; padding: 0; cursor: pointer; border-style: dashed; }
+button.pane:hover:not(:disabled), button.pane:focus-visible { border-color: var(--ink); border-style: solid; }
+button.pane:disabled { cursor: default; }
+button.pane[aria-pressed="true"] { border: 2px solid var(--ink); }
+button.pane[aria-pressed="true"] .pane-name::after { content: " · your guess"; color: var(--accent); }
+.js button.pane .pane-name { display: block; }
+.legend { font: .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); margin: .5rem 0 0; }
+ul.legend { padding-left: 1.1rem; }
+ul.legend li { font: inherit !important; margin: 0; }
+/* The steps an animation goes through, under it; the one on screen is marked. */
+ol.anim-steps { margin: .6rem 0 0; padding-left: 1.4rem; }
+ol.anim-steps li { font: .85rem/1.5 "IBM Plex Sans", sans-serif !important; color: var(--ink-soft); }
+ol.anim-steps li.now { color: var(--ink); font-weight: 600 !important; }
+.legend .a { color: var(--pen); }
+.legend .h { color: var(--accent); }
+@media (max-width: 40rem) { .slider { grid-template-columns: 5.5rem 1fr 3.5rem; } }

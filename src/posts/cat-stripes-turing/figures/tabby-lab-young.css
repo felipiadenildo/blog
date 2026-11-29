@@ -1,0 +1,8 @@
+/* tabby-lab-young: a figure of ../index.md. Young's patch of skin, with one cell's rule on top at the same scale. */
+@scope ([data-fig="tabby-lab-young"]) {
+  .stage.young .pane { max-width: none; }
+  .stage.young .layers { position: relative; }
+  .stage.young canvas { display: block; width: 100%; aspect-ratio: 1; height: auto; }
+  .stage.young .patch { image-rendering: pixelated; }
+  .stage.young .rule { position: absolute; inset: 0; pointer-events: none; }
+}

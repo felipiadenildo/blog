@@ -16,43 +16,61 @@ Node.js 20 or later. A push to `main` builds and publishes the site with GitHub 
 
 ## Where things are
 
-Small files, one concern each. The build joins the CSS and the scripts back into the few files a page loads
-(`lib/bundles.js`).
+Small files, one concern each, found by name. Every post has a code of five letters (`code:` in its front matter),
+and everything of the post starts with it: `<code>-<type>-<name>`, as the id of a figure in the page, the `data-fig`
+of its box and the names of its files. Shared code has a scope of three letters: `elm` for the elements any post can
+use, `pag` for the page around the posts. Search a code with its hyphen (`tabby-`) to find every place it is used.
+
+| Code | Post |
+|---|---|
+| `tabby` | cat-stripes-turing |
+| `trpcb` | trpc-backend |
+| `rendr` | where-each-page-renders |
+| `mbamp` | mba-course-map |
+| `cvbot` | cv-with-ai |
+| `blupr` | blueprint |
+
+Types: `fig` still figure, `ani` animated sketch, `lab` interactive figure, `tab` table, `lst` code listing, `lib`
+shared by a post's figures. Elements: `txt` text, `fig` figures, `cod` code, `tab` tables, `mat` formulas and
+citations, `lab` interactive frame. The build stops when a name breaks the rules (`lib/codes.js`).
 
 ```
-eleventy.config.js          wires the modules in lib/ (40 lines)
+eleventy.config.js          wires the modules in lib/
 lib/                        the build
-  site.js                   the /blog/ path prefix
-  markdown.js               Markdown settings, heading anchors
-  collections.js            the list of posts, model check
-  filters.js                dates, contents list, lists of posts
-  transforms.js             figure numbers; the scripts and styles of the islands a page uses
+  codes.js                  the rules for the names, checked on every build
+  bundles.js                joins styles and scripts into the files the pages load, in two cascade layers
+  transforms.js             figure numbers, name checks, the figure bundles a page uses
+  dev.js                    only while editing: the tags on the figures and the map of the codes
   figures.js                numbering of figures, tables, listings; {% ref %}; section doodles
-  bundles.js                joins styles and scripts into the files the pages load
-  data.js                   YAML data files
+  site.js, markdown.js, collections.js, filters.js, data.js
   shortcodes/               one file per family: text (term, mnote, ref), math, cite, doodle, code, sketch
 src/
   posts/<slug>/             one folder per post, served at /blog/<slug>/
-    index.md                the text, its figures and captions
+    index.md                the text, its figures and captions (code: in the front matter)
     index.11tydata.yaml     its references and image credits, when it cites any
-    sketches/<name>.svg     its hand-drawn diagrams, shown with {% sketch "<name>" %}
+    figures/                its figures' own files: <code>-<type>-<name>.js, .css and .svg side by side
+    images/                 its photos and images, served at /blog/<slug>/images/
+    tools/                  scripts that make its images or sketches, run by hand, never published
   posts/posts.11tydata.js   settings every post shares (layout, address)
-  styles/site/              the page around the posts: base, top bar, layout, end matter, list pages
-  styles/elements/          one file per kind of element any post can use: text, figures, code, tables,
-                            math and citations, sketches, interactive frame, guess cards, simulation
-  notebook/NN-<part>.js     ruled-line alignment and shared helpers, every page
-  islands/<name>/           the figures of a post: NN-<figure>.js and NN-<figure>.css side by side,
-                            added only to the pages that use them
+  elements/                 elm-<type>-<name>.css and .js: the kinds of element any post can use
+  site/                     NN-pag-<name>.css and .js: the page around the posts, in the order of the numbers
+  dev/                      only while editing: the map page and the tags (lib/dev.js)
   _includes/                page layouts: base, page, post
   _data/                    site settings, words of the layout (i18n), end matter, topics, series
   colophon/                 how the notebook is made (/blog/colophon/)
-  assets/                   static files only: img/<slug>/, fonts, doodles, sharing images, downloads
+  assets/                   static files shared by the site: fonts, doodles, sharing images, downloads
   index.njk, topic.njk, series.njk, feed.njk, sitemap.njk   the lists and feeds
   bundles.11ty.js           writes the joined CSS and scripts
-tools/
-  og.mjs                    renders the sharing images (npm run og)
-  <slug>/                   scripts that draw one post's images or sketches, run by hand
+tools/og.mjs                renders the sharing images (npm run og)
 ```
+
+The CSS goes in two cascade layers, `base` (the page and the elements) and `post` (a post's figures). `post` wins
+whatever its selectors, so a figure's own styles always beat the shared ones. A figure's CSS file is one block,
+`@scope ([data-fig="<code>"]) { ... }`, so it reaches nothing outside that figure.
+
+While editing (`npm start`), every figure, table and listing of a post has a tag at its top right with its code. A
+click lists its files, and each opens in VS Code. The bar at the bottom left hides the tags and links to
+`/blog/dev/map/`, the list of every code with its files. The published build has neither.
 
 ## Services
 

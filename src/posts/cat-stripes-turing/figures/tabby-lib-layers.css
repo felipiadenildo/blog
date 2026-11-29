@@ -1,0 +1,4 @@
+/* tabby-lib-layers: shared by the figures of ../index.md. Stacked layers of canvases. */
+@scope ([data-fig="tabby-lab-young"], [data-fig="tabby-ani-stages"]) {
+  .layers { display: grid; gap: 0; }
+}

@@ -1,5 +1,6 @@
 ---
 title: "Building a task manager in Next.js to see where each page renders"
+code: rendr
 short: Where each page renders
 dek: "Client-side, server-side and static rendering, explained and checked in a real app."
 description: "What CSR, SSR and SSG do step by step, what hydration is, and how to check which mode each page of a Next.js 15 app uses."
@@ -42,9 +43,9 @@ Rendering is the work of turning components and data into HTML. The three modes 
 {% termcard "t-bundle", "bundle", "https://developer.mozilla.org/docs/Glossary/Bundler", "MDN: bundler" %}One or more JavaScript files made by joining the app's code and its libraries, so the browser downloads a few files instead of hundreds.{% endtermcard %}
 {% termcard "t-cdn", "CDN", "https://developer.mozilla.org/docs/Glossary/CDN", "MDN: CDN" %}Content delivery network: servers spread around the world that keep copies of files and answer from the one closest to the reader.{% endtermcard %}
 
-{% ref "tab-modes" %} puts the three side by side.
+{% ref "rendr-tab-modes" %} puts the three side by side.
 
-<figure id="tab-modes" data-kind="table">
+<figure id="rendr-tab-modes" data-kind="table">
 <div class="table-wrap" role="region" aria-label="The three rendering modes at a glance" tabindex="0"><table>
 <thead><tr><th>Mode</th><th>Where the HTML is made</th><th>When</th><th>First view</th></tr></thead>
 <tbody>
@@ -58,9 +59,9 @@ Rendering is the work of turning components and data into HTML. The three modes 
 
 ## Hydration: making server HTML interactive
 
-HTML that comes from the server can be read but not used. A delete button in it is only the picture of a button: clicking it does nothing until JavaScript attaches a click handler. Attaching handlers to HTML that is already on the page is called hydration. It runs after every SSR or SSG page arrives, in the four steps of {% ref "fig-hydration-steps" %}.
+HTML that comes from the server can be read but not used. A delete button in it is only the picture of a button: clicking it does nothing until JavaScript attaches a click handler. Attaching handlers to HTML that is already on the page is called hydration. It runs after every SSR or SSG page arrives, in the four steps of {% ref "rendr-fig-hydration-steps" %}.
 
-<figure id="fig-hydration-steps">
+<figure id="rendr-fig-hydration-steps">
 <ol class="strip" aria-label="The four steps of hydration">
 <li><b>The HTML arrives</b><span class="mini">Buy milk <i>Delete</i></span>The browser shows it at once. The button is visible but has no handler.</li>
 <li><b>The JavaScript loads</b><span class="bar" aria-hidden="true"></span>The browser downloads the code of the interactive components.</li>
@@ -70,10 +71,10 @@ HTML that comes from the server can be read but not used. A delete button in it 
 <figcaption>The page looks the same in all four panels; only the last one responds to a click.</figcaption>
 </figure>
 
-Until step 2 finishes, a click has nothing to run. The button in {% ref "fig-hydration-demo" %} is plain HTML. Click it, then hydrate it and click again.
+Until step 2 finishes, a click has nothing to run. The button in {% ref "rendr-lab-hydration-demo" %} is plain HTML. Click it, then hydrate it and click again.
 
-<figure id="fig-hydration-demo">
-<div class="taped lab demo" data-island="hydration-demo">
+<figure id="rendr-lab-hydration-demo">
+<div class="taped lab demo" data-fig="rendr-lab-hydration-demo">
 <p class="question">Click before and after hydration</p>
 <ol class="fig-steps numbered js-only">
 <li data-n="I"><span>Click <b>Delete</b> on the task below.</span></li>
@@ -88,9 +89,9 @@ Until step 2 finishes, a click has nothing to run. The button in {% ref "fig-hyd
 
 {% mnote %}View the source of the list: the empty <code>&lt;!-- --&gt;</code> comments mark where each piece of text starts, so step 3 can match it.{% endmnote %}
 
-Step 3 is where hydration can fail. If the HTML from the server differs from what React renders in the browser, React reports a hydration mismatch. A common cause is formatting a date with the reader's time zone or language, which the server does not know. The task manager avoids it by cutting the date out of the ISO string, which is the same text on both sides ({% ref "code-format-date" %}):
+Step 3 is where hydration can fail. If the HTML from the server differs from what React renders in the browser, React reports a hydration mismatch. A common cause is formatting a date with the reader's time zone or language, which the server does not know. The task manager avoids it by cutting the date out of the ISO string, which is the same text on both sides ({% ref "rendr-lst-format-date" %}):
 
-{% code "tsx", "src/app/task-list.tsx", "5", "excerpt, comment rewrapped", "", "code-format-date" %}
+{% code "tsx", "src/app/task-list.tsx", "5", "excerpt, comment rewrapped", "", "rendr-lst-format-date" %}
 // Slicing the ISO string gives the same text on the server and in
 // the browser. Intl or toLocaleString can differ between the two
 // (time zone, month names), and React would report a hydration mismatch.
@@ -101,10 +102,10 @@ function formatDate(iso: string) {
 
 ## What reaches the browser
 
-"View page source" (<kbd>Ctrl</kbd>+<kbd>U</kbd>) shows the HTML exactly as the server sent it, before any JavaScript runs. It is the quickest way to tell the modes apart: with SSR or SSG the content is in the source; with CSR the source has an empty container. {% ref "fig-render-modes" %} shows the task list as each mode would send it.
+"View page source" (<kbd>Ctrl</kbd>+<kbd>U</kbd>) shows the HTML exactly as the server sent it, before any JavaScript runs. It is the quickest way to tell the modes apart: with SSR or SSG the content is in the source; with CSR the source has an empty container. {% ref "rendr-lab-render-modes" %} shows the task list as each mode would send it.
 
-<figure id="fig-render-modes">
-<div class="taped lab" data-island="render-modes">
+<figure id="rendr-lab-render-modes">
+<div class="taped lab" data-fig="rendr-lab-render-modes">
 <p class="question">What reaches the browser in each mode?</p>
 <ol class="fig-steps js-only">
 <li><span>Choose where the HTML is made.</span><div class="ctrl-options" role="group" aria-label="Rendering mode"><button type="button" data-mode="csr" aria-pressed="false">CSR</button><button type="button" data-mode="ssr" aria-pressed="true">SSR</button><button type="button" data-mode="ssg" aria-pressed="false">SSG</button></div></li>
@@ -125,11 +126,11 @@ function formatDate(iso: string) {
 
 ## When each mode fits
 
-Two questions decide most cases: does the page change per request or per user, and how fast must the first view be? The trade-offs in {% ref "tab-tradeoffs" %} follow the [web.dev guide to rendering](https://web.dev/articles/rendering-on-the-web).
+Two questions decide most cases: does the page change per request or per user, and how fast must the first view be? The trade-offs in {% ref "rendr-tab-tradeoffs" %} follow the [web.dev guide to rendering](https://web.dev/articles/rendering-on-the-web).
 
 {% mnote %}This blog is the SSG case: one file for everyone, rebuilt when a post is added.{% endmnote %}
 
-<figure id="tab-tradeoffs" data-kind="table">
+<figure id="rendr-tab-tradeoffs" data-kind="table">
 <div class="table-wrap" role="region" aria-label="Trade-offs of each rendering mode" tabindex="0"><table>
 <thead><tr><th>Mode</th><th>Good for</th><th>Costs</th><th>Example</th></tr></thead>
 <tbody>
@@ -147,10 +148,10 @@ In the Next.js App Router a route is static by default: `next build` renders it 
 
 {% termcard "t-query", "query string" %}The part of a URL after <code>?</code>, such as <code>?saved=created</code>. The server reads it on each request, so a page that depends on it cannot be built in advance.{% endtermcard %}
 
-The build prints the result: `○` for static routes and `ƒ` for dynamic ones. Before looking at it ({% ref "code-build" %}), guess the mode of each page of the task manager in {% ref "fig-guess" %}.
+The build prints the result: `○` for static routes and `ƒ` for dynamic ones. Before looking at it ({% ref "rendr-lst-build" %}), guess the mode of each page of the task manager in {% ref "rendr-lab-guess" %}.
 
-<figure id="fig-guess">
-<div class="taped lab" data-island="guess">
+<figure id="rendr-lab-guess">
+<div class="taped lab" data-fig="elm-lab-guess">
 <p class="question">Which mode is this page?</p>
 <ol class="fig-steps js-only">
 <li><span>Guess each page's mode, SSR or SSG, then peel its sticker to check.</span></li>
@@ -166,7 +167,7 @@ The build prints the result: `○` for static routes and `ƒ` for dynamic ones. 
 <figcaption>Guess cards. Without JavaScript the answers are shown from the start.</figcaption>
 </figure>
 
-<div class="code terminal" id="code-build"><div class="code-head"><span class="code-title"> · terminal, output trimmed</span><span class="code-tools"><button class="copy" type="button" data-copy="npm run build">copy</button><button class="expand" type="button" hidden aria-expanded="false">expand</button></span></div><pre><code><span class="l cmd"><span class="token function">npm</span> run build</span><span class="l out">Route (app)</span><span class="l out">┌ <span class="sym-dyn">ƒ</span> <span class="token string">/</span></span><span class="l out">├ <span class="sym-dyn">ƒ</span> <span class="token string">/api/trpc/[trpc]</span></span><span class="l out">├ <span class="sym-dyn">ƒ</span> <span class="token string">/tasks/[id]/edit</span></span><span class="l out">└ <span data-mark="circle"><span class="sym-static">○</span> <span class="token string">/tasks/new</span></span></span><span class="l out"><span class="sym-static">○</span>  (Static)   prerendered as static content</span><span class="l out"><span class="sym-dyn">ƒ</span>  (Dynamic)  server-rendered on demand</span></code></pre><p class="side-note" role="note">← <code>/tasks/new</code> became static without any setting: nothing in it reads the request.</p></div>
+<div class="code terminal" id="rendr-lst-build"><div class="code-head"><span class="code-title"> · terminal, output trimmed</span><span class="code-tools"><button class="copy" type="button" data-copy="npm run build">copy</button><button class="expand" type="button" hidden aria-expanded="false">expand</button></span></div><pre><code><span class="l cmd"><span class="token function">npm</span> run build</span><span class="l out">Route (app)</span><span class="l out">┌ <span class="sym-dyn">ƒ</span> <span class="token string">/</span></span><span class="l out">├ <span class="sym-dyn">ƒ</span> <span class="token string">/api/trpc/[trpc]</span></span><span class="l out">├ <span class="sym-dyn">ƒ</span> <span class="token string">/tasks/[id]/edit</span></span><span class="l out">└ <span data-mark="circle"><span class="sym-static">○</span> <span class="token string">/tasks/new</span></span></span><span class="l out"><span class="sym-static">○</span>  (Static)   prerendered as static content</span><span class="l out"><span class="sym-dyn">ƒ</span>  (Dynamic)  server-rendered on demand</span></code></pre><p class="side-note" role="note">← <code>/tasks/new</code> became static without any setting: nothing in it reads the request.</p></div>
 
 ## Server components and client components
 
@@ -179,14 +180,14 @@ Rendering modes describe a whole page. Inside a page, Next.js also splits compon
 <dd>Its code is sent to the browser, so it can use state, effects and click handlers. It is still rendered to HTML on the server first, then hydrated.</dd>
 </dl>
 
-<p class="has-doodle">{% doodle "creativity-idea-bulb", "3rem", "-.2rem", "12deg", "3.4rem" %}The last point is a common confusion: a client component is not client-side rendering. In the task manager the list is a client component, and its first page of tasks is already in the HTML. The app outlines server components in blue and client components in orange ({% ref "fig-component-colors" %}).</p>
+<p class="has-doodle">{% doodle "creativity-idea-bulb", "3rem", "-.2rem", "12deg", "3.4rem" %}The last point is a common confusion: a client component is not client-side rendering. In the task manager the list is a client component, and its first page of tasks is already in the HTML. The app outlines server components in blue and client components in orange ({% ref "rendr-fig-component-colors" %}).</p>
 
-<figure id="fig-component-colors">
-<div class="taped"><img src="/assets/img/where-each-page-renders/list.png" alt="The task list page: the page heading and note inside a blue box, the list with its edit links and delete buttons inside an orange box" width="700" height="560"></div>
+<figure id="rendr-fig-component-colors">
+<div class="taped"><img src="/where-each-page-renders/images/list.png" alt="The task list page: the page heading and note inside a blue box, the list with its edit links and delete buttons inside an orange box" width="700" height="560"></div>
 <figcaption>Blue: server component. Orange: client component, which is also in the first HTML.</figcaption>
 </figure>
 
-{% code "tsx", "src/app/page.tsx", "5", "server component, excerpt", "The highlighted line calls the router as a function, with no HTTP request. Part 2 explains how.", "code-page" %}
+{% code "tsx", "src/app/page.tsx", "5", "server component, excerpt", "The highlighted line calls the router as a function, with no HTTP request. Part 2 explains how.", "rendr-lst-page" %}
 export const dynamic = "force-dynamic";
 
 export default async function Home({ searchParams }) {
@@ -196,7 +197,7 @@ export default async function Home({ searchParams }) {
 }
 {% endcode %}
 
-<figure id="fig-two-kinds">
+<figure id="rendr-fig-two-kinds">
 <div class="sketch-box"><svg class="sketch" viewBox="0 0 760 200" role="img" aria-labelledby="sk-t sk-d" width="100%">
 <title id="sk-t">One page, two kinds of components</title>
 <desc id="sk-d">The server renders the page component and the task list into HTML. The browser receives that HTML, then hydrates only the task list, which keeps running there.</desc>

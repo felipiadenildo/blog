@@ -1,5 +1,6 @@
 ---
 title: "MBA in Software Engineering: a map of the course"
+code: mbamp
 short: A map of the course
 dek: "What the USP/Esalq MBA covers, when, and which notes are out. The entry point to Class notes."
 description: "The MBA in Software Engineering at USP/Esalq: its timeline and rules, every subject on a map of a software system, and the plan for the Class notes series."
@@ -75,9 +76,9 @@ This page opens Class notes, a series that follows the MBA in Software Engineeri
 
 ## The course at a glance
 
-The class started in October 2026 and has 18 months of classes before the final project ({% ref "fig-timeline" %}). Classes are scheduled a few weeks ahead, about one a week, and most subjects take two classes (part I and part II). The dates scheduled so far, up to February 2027, are in {% ref "tab-plan" %}.
+The class started in October 2026 and has 18 months of classes before the final project ({% ref "mbamp-fig-timeline" %}). Classes are scheduled a few weeks ahead, about one a week, and most subjects take two classes (part I and part II). The dates scheduled so far, up to February 2027, are in {% ref "mbamp-tab-plan" %}.
 
-<figure id="fig-timeline">
+<figure id="mbamp-fig-timeline">
 <svg class="sketch timeline-sketch" viewBox="0 0 640 190" role="img" aria-labelledby="fig-timeline-t">
 <title id="fig-timeline-t">Timeline: classes from October 2026 to about April 2028, up to three more months for holidays, then the Business Case. The modules run in order: bootcamp, Module 1, Module 2, Module 3.</title>
 <path d="M40 92 C200 90 420 94 610 91" stroke="var(--ink)"/>
@@ -102,9 +103,9 @@ The class started in October 2026 and has 18 months of classes before the final 
 <figcaption>The course on a time line, placed by month. The gap is the year-end recess (11 December to 20 January); the dashed box is the extra time holidays can add.</figcaption>
 </figure>
 
-{% ref "tab-course" %} sums up the rules, from the [official page](https://mbauspesalq.com/en/courses/mba-in-software-engineering) and the course brochure.
+{% ref "mbamp-tab-course" %} sums up the rules, from the [official page](https://mbauspesalq.com/en/courses/mba-in-software-engineering) and the course brochure.
 
-<figure id="tab-course" data-kind="table">
+<figure id="mbamp-tab-course" data-kind="table">
 <div class="table-wrap" role="region" aria-label="The course in one table" tabindex="0"><table>
 <thead><tr><th>Item</th><th>How it works</th></tr></thead>
 <tbody>
@@ -124,9 +125,9 @@ The class started in October 2026 and has 18 months of classes before the final 
 
 ## From class to note
 
-Each subject goes through the same three steps ({% ref "fig-loop" %}). The third one happens here.
+Each subject goes through the same three steps ({% ref "mbamp-fig-loop" %}). The third one happens here.
 
-<figure id="fig-loop">
+<figure id="mbamp-fig-loop">
 <ol class="strip three" aria-label="From class to note">
 <li><b>The class</b>Recorded lectures, many with a practical part: the course page says students build software in class, from design to tests.</li>
 <li><b>The test</b>Ten questions, open for three weeks. The best of three attempts counts, and taking it counts as attendance.</li>
@@ -137,12 +138,12 @@ Each subject goes through the same three steps ({% ref "fig-loop" %}). The third
 
 ## The map
 
-A list of 31 subjects is hard to hold in mind. {% ref "fig-course-map" %} places each one by module (the columns) and by the layer of a software system it deals with (the rows), from the people who decide what to build down to the machines that run it. Each dot is a subject, and it fills in when its note is out.
+A list of 31 subjects is hard to hold in mind. {% ref "mbamp-lab-course-map" %} places each one by module (the columns) and by the layer of a software system it deals with (the rows), from the people who decide what to build down to the machines that run it. Each dot is a subject, and it fills in when its note is out.
 
 {% mnote %}Six of Module 1's ten subjects sit on the platform row.{% endmnote %}
 
-<figure id="fig-course-map">
-<div class="taped lab" data-island="course-map">
+<figure id="mbamp-lab-course-map">
+<div class="taped lab" data-fig="mbamp-lab-course-map">
 <p class="question">Where does each subject sit?</p>
 <ol class="fig-steps js-only">
 <li><span>Choose a cell to see its subjects.</span></li>
@@ -165,9 +166,9 @@ A list of 31 subjects is hard to hold in mind. {% ref "fig-course-map" %} places
 
 The weight is uneven. Module 1 is mostly platform: where software runs and what that costs. Module 3 is mostly code. AI appears in three rows: as data infrastructure (RAG, agents), as a product feature and as a way of writing code.
 
-{% ref "tab-plan" %} is the same plan as a list, with the date of each class and a link to each note once it is out. Notes you have marked "read it" or better on this browser get a tick.
+{% ref "mbamp-tab-plan" %} is the same plan as a list, with the date of each class and a link to each note once it is out. Notes you have marked "read it" or better on this browser get a tick.
 
-<figure id="tab-plan" data-kind="table">
+<figure id="mbamp-tab-plan" data-kind="table">
 <div class="table-wrap" role="region" aria-label="The plan of the course and its notes" tabindex="0"><table class="plan" id="course-plan">
 <thead><tr><th>Subject</th><th>Layer</th><th>Class</th><th>Note</th></tr></thead>
 {%- for m in modules %}

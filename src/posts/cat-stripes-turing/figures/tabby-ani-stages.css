@@ -1,0 +1,8 @@
+/* tabby-ani-stages: a figure of ../index.md. The stages of a coat, one at a time in one frame that fades. */
+@scope ([data-fig="tabby-ani-stages"]) {
+  .stage-cycle { max-width: none; }
+  .stage-cycle .layers { position: relative; }
+  .stage-cycle canvas { display: block; width: 100%; height: auto; transition: opacity 1.2s ease; }
+  .stage-cycle canvas + canvas { position: absolute; inset: 0; }
+  @media (prefers-reduced-motion: reduce) { .stage-cycle canvas { transition: none; } }
+}

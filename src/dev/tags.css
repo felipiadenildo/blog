@@ -1,0 +1,9 @@
+/* Only while editing (lib/dev.js): the tags on the figures and the bar at the bottom left. Not in a layer, so it wins. */
+.dev-tags { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 60; }
+.dev-tag { position: absolute; transform: translate(-100%, -100%); font: 11px/1.5 ui-monospace, monospace; color: #3b3200; background: #fff3b8; border: 1px solid #c9ad3c; border-radius: 3px; padding: 0 .4rem; white-space: nowrap; }
+.dev-tag summary { cursor: pointer; list-style: none; }
+.dev-tag ul { list-style: none; margin: .2rem 0; padding: 0; }
+.dev-tag li { font: inherit; margin: 0; }
+.dev-tag a, .dev-bar a { color: #1e3a6b; }
+.dev-bar { position: fixed; left: .5rem; bottom: .5rem; z-index: 61; font: 11px/1.5 ui-monospace, monospace; background: #fff3b8; border: 1px solid #c9ad3c; border-radius: 3px; padding: .15rem .4rem; }
+.dev-bar button { font: inherit; }

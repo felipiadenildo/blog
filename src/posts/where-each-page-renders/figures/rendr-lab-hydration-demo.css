@@ -1,0 +1,9 @@
+/* rendr-lab-hydration-demo: a figure of ../index.md. The task before and after its handlers are attached. */
+@scope ([data-fig="rendr-lab-hydration-demo"]) {
+  :scope .mini { font-size: .95rem; padding: .6rem .8rem; max-width: 26rem; }
+  :scope .mini button { font: inherit; font-size: .85rem; border: 1.5px dashed var(--ink-faint); background: none; color: var(--ink-soft); border-radius: 3px; padding: .1rem .5rem; }
+  :scope.hydrated .mini button { border: 1.5px solid var(--client); color: var(--client); cursor: pointer; }
+
+  /* Inside a pane the task takes the pane's width. */
+  :scope .pane .mini { max-width: none; margin: 0; }
+}

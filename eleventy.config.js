@@ -1,7 +1,9 @@
 // Eleventy setup. Each concern lives in lib/: Markdown, collections, filters, shortcodes, build passes and the joined
 // CSS and scripts. Where to change what: docs/post-blueprint.md, "Where to edit".
+import { readdirSync, existsSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { PATH_PREFIX } from "./lib/site.js";
+import { SERVE } from "./lib/dev.js";
 import markdown from "./lib/markdown.js";
 import data from "./lib/data.js";
 import collections from "./lib/collections.js";
@@ -25,6 +27,13 @@ export default function (eleventyConfig) {
   }
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  // Each post's images are served beside it, at /blog/<slug>/images/. Its tools/ (scripts that make its images and
+  // sketches) and src/dev/ (only while editing, lib/dev.js) are never published.
+  for (const slug of readdirSync("src/posts")) {
+    if (existsSync(`src/posts/${slug}/images`)) eleventyConfig.addPassthroughCopy({ [`src/posts/${slug}/images`]: `${slug}/images` });
+  }
+  eleventyConfig.ignores.add("src/posts/*/tools/**");
+  if (!SERVE) eleventyConfig.ignores.add("src/dev/**");
   eleventyConfig.addPassthroughCopy({ "node_modules/rough-notation/lib/rough-notation.iife.js": "assets/vendor/rough-notation.iife.js" });
 
   for (const part of [markdown, data, collections, transforms, filters, bundles, text, math, cite, doodle, code, sketch]) part(eleventyConfig);

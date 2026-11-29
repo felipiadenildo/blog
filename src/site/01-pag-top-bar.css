@@ -1,0 +1,16 @@
+/* pag-top-bar: the top bar and its menu. */
+
+/* Top bar: two ruled lines tall. The menu links sit on the second rule (blog.js nudges their baseline). */
+.topbar { height: calc(var(--lh) * 2); box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 0 1.5rem 0 calc(var(--margin-x) + 1.2rem); font: .8rem "IBM Plex Mono", monospace; }
+.brand { align-self: center; text-decoration: none; display: inline-block; transform: rotate(-1.5deg);
+  font: 700 1.55rem/1 "Caveat", cursive; color: var(--pen); background: var(--paper-raised);
+  border: 1.5px solid var(--pen); border-radius: 6px; padding: .2rem .7rem .25rem; box-shadow: 2px 2px 0 var(--line); }
+.topbar nav { display: flex; gap: 1.2rem; }
+.topbar nav a { color: var(--ink-soft); font: .8rem/var(--lh) "IBM Plex Mono", monospace; }
+.topics-list { list-style: none; padding: 0 !important; display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+@media (max-width: 44rem) { .brand { transform: none; } }
+@media (max-width: 44rem) { .topbar { padding-right: 1rem; } }
+@media (max-width: 44rem) { .topbar nav { gap: .7rem; } }
+@media (prefers-reduced-motion: reduce) { .brand { transform: none !important; } }
+@media print { .topbar nav { display: none; } }

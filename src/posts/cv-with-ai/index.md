@@ -1,5 +1,6 @@
 ---
 title: "Get in the CV, Shinji: five steps to a CV with AI"
+code: cvbot
 short: A CV with AI
 dek: "What goes in a CV, and how to write one with an AI chat without letting it invent anything, shown through a fictional pilot out of a job."
 description: "What a CV should include and how to write a one-page CV in five steps with an AI chat and Overleaf, or an AI assistant, shown through a fictional job seeker."
@@ -18,10 +19,10 @@ prereqs:
     url: "#ai-chats-and-assistants"
 ---
 
-<p class="has-doodle"><span class="doodle sticker-doodle" style="--src: url(/blog/assets/img/cv-with-ai/sdat.svg); --x: 1.2rem; --y: -.4rem; --rot: 8deg; --size: 4.2rem" aria-hidden="true"></span>Shinji Ikari piloted Evangelion Unit-01 for eleven years. Then the program closed, and at 25 he had never written a CV. His first draft, typed on his phone, had one line: "Saved the world, several times." He is fictional, but his problems are common: work that sounds odd outside its field, a part of it that is classified, a hobby he was not sure about, and the urge to round everything up. This guide shows what goes in a CV and how he wrote his own with an AI's help, using [cv-with-ai](https://github.com/felipiadenildo/cv-with-ai), an open {% term "t-latex", "LaTeX" %} template with instructions any AI can follow.</p>
+<p class="has-doodle"><span class="doodle sticker-doodle" style="--src: url(/blog/cv-with-ai/images/sdat.svg); --x: 1.2rem; --y: -.4rem; --rot: 8deg; --size: 4.2rem" aria-hidden="true"></span>Shinji Ikari piloted Evangelion Unit-01 for eleven years. Then the program closed, and at 25 he had never written a CV. His first draft, typed on his phone, had one line: "Saved the world, several times." He is fictional, but his problems are common: work that sounds odd outside its field, a part of it that is classified, a hobby he was not sure about, and the urge to round everything up. This guide shows what goes in a CV and how he wrote his own with an AI's help, using [cv-with-ai](https://github.com/felipiadenildo/cv-with-ai), an open {% term "t-latex", "LaTeX" %} template with instructions any AI can follow.</p>
 
-<figure id="fig-robot">
-<div class="taped"><img src="/assets/img/cv-with-ai/get-in-the-robot.jpg" alt="Fan art of the famous scene: Shinji, a boy in a school uniform, being told to get into the giant robot." width="1200" height="849" loading="lazy"></div>
+<figure id="cvbot-fig-robot">
+<div class="taped"><img src="/cv-with-ai/images/get-in-the-robot.jpg" alt="Fan art of the famous scene: Shinji, a boy in a school uniform, being told to get into the giant robot." width="1200" height="849" loading="lazy"></div>
 <figcaption>The scene behind the meme, as fan art. Art by Roni Sydänmäki, via <a href="https://cdna.artstation.com/p/assets/images/images/030/233/194/large/roni-sydanmaki-get-in-the-fcking-robot-shinji-ikari-remaster-1.jpg?1600008744">ArtStation</a>.</figcaption>
 </figure>
 
@@ -31,9 +32,9 @@ prereqs:
 
 {% mnote %}Career change or a gap? Put Skills before Experience: a hybrid CV.{% endmnote %}
 
-One page early in a career, two at most later. Sections in this order, each with a plain heading, so a recruiter and an {% term "t-ats", "ATS" %} both find them ({% ref "tab-sections" %}).
+One page early in a career, two at most later. Sections in this order, each with a plain heading, so a recruiter and an {% term "t-ats", "ATS" %} both find them ({% ref "cvbot-tab-sections" %}).
 
-<figure id="tab-sections" data-kind="table">
+<figure id="cvbot-tab-sections" data-kind="table">
 <div class="table-wrap">
 <table>
 <thead><tr><th>Section</th><th>What goes in</th></tr></thead>
@@ -113,9 +114,9 @@ This is how Shinji did it, with free accounts only.
 
 1. Open the [template in Overleaf](https://www.overleaf.com/docs?snip_uri=https://raw.githubusercontent.com/felipiadenildo/cv-with-ai/main/cv.tex) and create a free account if asked. Overleaf builds the PDF; you will not write LaTeX.
 2. Open the [prompts](https://github.com/felipiadenildo/cv-with-ai/blob/main/prompts/prompts.md) in another tab, and a chat: [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), [Claude](https://claude.ai) or [Copilot](https://copilot.microsoft.com).
-3. Paste the step 1 prompt and answer, one question at a time ({% ref "chat-interview" %}). Paste the notes it writes at the very end of the file in Overleaf, after <code>\end{document}</code>.
+3. Paste the step 1 prompt and answer, one question at a time ({% ref "cvbot-fig-chat-interview" %}). Paste the notes it writes at the very end of the file in Overleaf, after <code>\end{document}</code>.
 
-<figure id="chat-interview">
+<figure id="cvbot-fig-chat-interview">
 <div class="chat"><div class="chat-bar">new chat · step 1</div><div class="chat-log">
 <p class="you">Designated pilot, Evangelion Unit-01, at NERV, 2015 to 2026. Does that even count?</p>
 <p class="ai">Yes. It's a real role with dates and an organization. What did you do on a normal working day? If some of it is confidential, describe the kind of work and how often.</p>
@@ -131,14 +132,14 @@ This is how Shinji did it, with free accounts only.
 <figcaption>Step 1, illustrative. "Helped" became "wrote the first draft"; "saved the world" became the operations line; the cello became a teaching fact.</figcaption>
 </figure>
 
-<figure id="fig-sdat">
-<div class="taped"><img src="/assets/img/cv-with-ai/shinji-sdat.webp" alt="Shinji Ikari lying down with earphones, listening to his S-DAT player." width="768" height="432" loading="lazy"></div>
+<figure id="cvbot-fig-sdat">
+<div class="taped"><img src="/cv-with-ai/images/shinji-sdat.webp" alt="Shinji Ikari lying down with earphones, listening to his S-DAT player." width="768" height="432" loading="lazy"></div>
 <figcaption><i>Neon Genesis Evangelion</i> (Gainax, 1995), via <a href="https://criticalhits.com.br/">Critical Hits</a>.</figcaption>
 </figure>
 
-4. In a new chat, paste the step 2 prompt with your notes and the posting. The AI asks before it claims anything ({% ref "chat-target" %}).
+4. In a new chat, paste the step 2 prompt with your notes and the posting. The AI asks before it claims anything ({% ref "cvbot-fig-chat-target" %}).
 
-<figure id="chat-target">
+<figure id="cvbot-fig-chat-target">
 <div class="chat"><div class="chat-bar">new chat · step 2</div><div class="chat-log">
 <p class="ai">The posting asks for "written English good enough for test reports". Your notes say you never wrote reports in English. Is that right?</p>
 <p class="you">Right. I never wrote reports in English.</p>
@@ -151,9 +152,9 @@ This is how Shinji did it, with free accounts only.
 
 5. In a new chat, paste the step 3 prompt. Replace the part of the file from <code>\name</code> to <code>\end{document}</code> with its answer, type your name and contacts, and click Recompile.
 6. Select all the text in the PDF and paste it into a plain editor: it should read top to bottom.
-7. In a new chat, paste the step 5 prompt with your notes and that text ({% ref "chat-review" %}). Fix what it lists, then read the PDF once yourself and download it.
+7. In a new chat, paste the step 5 prompt with your notes and that text ({% ref "cvbot-fig-chat-review" %}). Fix what it lists, then read the PDF once yourself and download it.
 
-<figure id="chat-review">
+<figure id="cvbot-fig-chat-review">
 <div class="chat"><div class="chat-bar">new chat · step 5</div><div class="chat-log">
 <p class="ai">Experience: "Verified each fix." Notes say you verified fixes, and the engineers changed settings "a few times."</p>
 <p class="you">Right, only a few times. I'll change it.</p>
@@ -169,10 +170,10 @@ The same steps, with the assistant keeping the order.
 
 1. Install an assistant: [Claude Code](https://code.claude.com/docs), [Codex](https://github.com/openai/codex), [Gemini CLI](https://github.com/google-gemini/gemini-cli), [Cursor](https://cursor.com) or [GitHub Copilot](https://github.com/features/copilot).
 2. Download the [repository](https://github.com/felipiadenildo/cv-with-ai) (Code, Download ZIP) and open its folder in the assistant.
-3. Say "let's start my CV" ({% ref "chat-assistant" %}). It reads `AGENTS.md` and one skill per step, and waits for your ok after each.
+3. Say "let's start my CV" ({% ref "cvbot-fig-chat-assistant" %}). It reads `AGENTS.md` and one skill per step, and waits for your ok after each.
 4. If LaTeX is installed, it builds and checks the PDF; if not, upload `cv.tex` to Overleaf.
 
-<figure id="chat-assistant">
+<figure id="cvbot-fig-chat-assistant">
 <div class="chat"><div class="chat-bar">cv-with-ai</div><div class="chat-log">
 <p class="you">let's start my CV</p>
 <p class="ai">Hi. Let's start your CV. [...] You can stop at any point. Your notes are saved in cv.tex, so you can pick up later. I'll wait for your OK before each step. [...] First question: which of these describes you? Pick all that apply.</p>
@@ -182,15 +183,15 @@ The same steps, with the assistant keeping the order.
 
 ## Shinji's CV
 
-{% ref "fig-cv" %} is the result: one page, his facts only. A hybrid layout (skills first), the classified work described by frequency and contact, the cello as volunteering, the first aid course as a certification, no photo and no age. [PDF](/assets/files/shinji-ikari-cv.pdf) · [the real sessions of the first version](/assets/files/shinji-sessions.md).
+{% ref "cvbot-fig-cv" %} is the result: one page, his facts only. A hybrid layout (skills first), the classified work described by frequency and contact, the cello as volunteering, the first aid course as a certification, no photo and no age. [PDF](/assets/files/shinji-ikari-cv.pdf) · [the real sessions of the first version](/assets/files/shinji-sessions.md).
 
-<figure id="fig-cv">
-<div class="taped has-doodle"><span class="doodle sticker-doodle" style="--src: url(/blog/assets/img/cv-with-ai/cello.svg); --x: 1rem; --y: .2rem; --rot: -6deg; --size: 4.4rem" aria-hidden="true"></span><img src="/assets/img/cv-with-ai/shinji-cv.png" alt="Shinji Ikari's one-page CV: a profile, skills, one job at NERV with five bullets, a software testing course, and schools." width="1241" height="1754" loading="lazy"></div>
+<figure id="cvbot-fig-cv">
+<div class="taped has-doodle"><span class="doodle sticker-doodle" style="--src: url(/blog/cv-with-ai/images/cello.svg); --x: 1rem; --y: .2rem; --rot: -6deg; --size: 4.4rem" aria-hidden="true"></span><img src="/cv-with-ai/images/shinji-cv.png" alt="Shinji Ikari's one-page CV: a profile, skills, one job at NERV with five bullets, a software testing course, and schools." width="1241" height="1754" loading="lazy"></div>
 <figcaption>After the five steps and his own fixes. Volunteering and the certification were added for this post, after the real sessions. Facts fictional, contacts are example addresses.</figcaption>
 </figure>
 
-<figure id="fig-congrats">
-<div class="taped"><img src="/assets/img/cv-with-ai/congratulations.gif" alt="Animated: the cast of Neon Genesis Evangelion clapping and saying congratulations." width="320" height="240" loading="lazy"></div>
+<figure id="cvbot-fig-congrats">
+<div class="taped"><img src="/cv-with-ai/images/congratulations.gif" alt="Animated: the cast of Neon Genesis Evangelion clapping and saying congratulations." width="320" height="240" loading="lazy"></div>
 <figcaption><i>Neon Genesis Evangelion</i>, episode 26 (Gainax, 1996), via <a href="https://tenor.com/">Tenor</a>.</figcaption>
 </figure>
 
@@ -222,7 +223,7 @@ The same steps, with the assistant keeping the order.
 
 Plans and limits change; check each site before you start.
 
-<figure id="tab-ai-tools" data-kind="table">
+<figure id="cvbot-tab-ai-tools" data-kind="table">
 <div class="table-wrap">
 <table>
 <thead><tr><th>Name</th><th>Kind</th><th>Use it for</th></tr></thead>

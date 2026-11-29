@@ -1,5 +1,6 @@
 ---
 title: "Post blueprint: every standard piece, in order"
+code: blupr
 short: Post blueprint
 dek: "The skeleton every post follows. Copy blocks from here; the rules are in docs/post-blueprint.md."
 description: "Reference page with every standard element of a post on this blog, in order."
@@ -41,9 +42,9 @@ Each section answers one question and teaches with one element beyond prose.
 
 ## A section with a table and a figure
 
-The text refers to elements by number: {% ref "tab-sample" %}, {% ref "fig-sample" %}, {% ref "code-sample" %}.
+The text refers to elements by number: {% ref "blupr-tab-sample" %}, {% ref "blupr-fig-sample" %}, {% ref "blupr-lst-sample" %}.
 
-<figure id="tab-sample" data-kind="table">
+<figure id="blupr-tab-sample" data-kind="table">
 <div class="table-wrap">
 <table>
 <thead><tr><th>Option</th><th>When</th><th>Cost</th></tr></thead>
@@ -56,27 +57,27 @@ The text refers to elements by number: {% ref "tab-sample" %}, {% ref "fig-sampl
 <figcaption>Caption below, outside the box, for every kind.</figcaption>
 </figure>
 
-<figure id="fig-sample">
-<div class="taped"><img src="/assets/img/cv-with-ai/shinji-cv-top.png" alt="Sample image: the top of a CV" width="1241" height="685" loading="lazy"></div>
+<figure id="blupr-fig-sample">
+<div class="taped"><img src="/cv-with-ai/images/shinji-cv-top.png" alt="Sample image: the top of a CV" width="1241" height="685" loading="lazy"></div>
 <figcaption>An image or diagram sits on taped paper.</figcaption>
 </figure>
 
 ## A section with code and a terminal
 
-{% code "ts", "src/example.ts", "2", "excerpt", "The side note explains the highlighted line.", "code-sample" %}
+{% code "ts", "src/example.ts", "2", "excerpt", "The side note explains the highlighted line.", "blupr-lst-sample" %}
 export function add(a: number, b: number) {
   return a + b;
 }
 {% endcode %}
 
-{% terminal "a real run, shortened", "code-run" %}$ npm run build
+{% terminal "a real run, shortened", "blupr-lst-run" %}$ npm run build
 ok{% endterminal %}
 
 ## A section with a chat
 
-A conversation with an AI: the AI on the left, the reader on the right. Numbered as a figure, caption below ({% ref "chat-sample" %}).
+A conversation with an AI: the AI on the left, the reader on the right. Numbered as a figure, caption below ({% ref "blupr-fig-chat-sample" %}).
 
-<figure id="chat-sample">
+<figure id="blupr-fig-chat-sample">
 <div class="chat"><div class="chat-bar">new chat · step 1</div><div class="chat-log">
 <p class="you">A question to the AI.</p>
 <p class="ai">The answer. Say in the caption whether the exchange is real or illustrative, and mark cuts with [...].</p>
@@ -84,7 +85,7 @@ A conversation with an AI: the AI on the left, the reader on the right. Numbered
 <figcaption>Chat figure. Illustrative.</figcaption>
 </figure>
 
-<p class="has-doodle"><span class="doodle sticker-doodle" style="--src: url(/blog/assets/img/cv-with-ai/sdat.svg); --x: 1.2rem; --y: -.2rem; --rot: 8deg; --size: 4rem" aria-hidden="true"></span>A sticker can take a doodle slot: an original colour drawing, same position rules, one or two per post.</p>
+<p class="has-doodle"><span class="doodle sticker-doodle" style="--src: url(/blog/cv-with-ai/images/sdat.svg); --x: 1.2rem; --y: -.2rem; --rot: 8deg; --size: 4rem" aria-hidden="true"></span>A sticker can take a doodle slot: an original colour drawing, same position rules, one or two per post.</p>
 
 ## A section with prompt cards and an image slot
 
@@ -102,19 +103,19 @@ A list item can open a card with a long text to copy, such as a prompt.
 <button type="button" class="copy" data-copy="The text to copy.">copy the prompt</button>
 </div>
 
-An image slot reserves the place of an image or GIF still to come ({% ref "fig-slot" %}). None may remain when the post is published.
+An image slot reserves the place of an image or GIF still to come ({% ref "blupr-fig-slot" %}). None may remain when the post is published.
 
-<figure id="fig-slot">
+<figure id="blupr-fig-slot">
 <div class="slot">[image slot: what goes here]</div>
 <figcaption>[caption and source]</figcaption>
 </figure>
 
 ## A section with an interactive figure
 
-Guess cards are the simplest interactive figure ({% ref "fig-guess" %}).
+Guess cards are the simplest interactive figure ({% ref "blupr-lab-guess" %}).
 
-<figure id="fig-guess">
-<div class="taped lab" data-island="guess" data-done="All checked. This sentence comes from data-done.">
+<figure id="blupr-lab-guess">
+<div class="taped lab" data-fig="elm-lab-guess" data-done="All checked. This sentence comes from data-done.">
 <p class="question">One question per figure?</p>
 <ol class="fig-steps js-only">
 <li><span>Decide, then peel the sticker to check.</span></li>
@@ -131,9 +132,9 @@ Guess cards are the simplest interactive figure ({% ref "fig-guess" %}).
 
 ## A section with a formula, a citation and a simulation
 
-A formula is LaTeX turned into MathML when the site is built ({% ref "fig-formula" %}). A citation gives a number that opens the reference {% cite "turing1952" %}; the list under References is numbered by first use.
+A formula is LaTeX turned into MathML when the site is built ({% ref "blupr-fig-formula" %}). A citation gives a number that opens the reference {% cite "turing1952" %}; the list under References is numbered by first use.
 
-<figure id="fig-formula">
+<figure id="blupr-fig-formula">
 {% math %}
 \frac{\partial u}{\partial t} = \class{t-diff}{D\,\nabla^2 u} + \class{t-react}{f(u, v)}
 {% endmath %}
@@ -145,10 +146,10 @@ A formula is LaTeX turned into MathML when the site is built ({% ref "fig-formul
 <figcaption>A formula in the LaTeX font, with no box; hovering it shows "copy LaTeX". Only the terms the reader must tell apart are coloured, and the legend under it repeats each one with its meaning, one per line. In prose a term keeps its colour and underline style: <span class="t-word t-diff">diffusion</span>, <span class="t-word t-react">reaction</span>.</figcaption>
 </figure>
 
-A simulation is an interactive figure with a canvas and one or two settings ({% ref "fig-sim" %}). Its script belongs to the post that uses it.
+A simulation is an interactive figure with a canvas and one or two settings ({% ref "blupr-lab-sim" %}). Its script belongs to the post that uses it.
 
-<figure id="fig-sim">
-<div class="taped lab" data-island="turing" data-fig="dish">
+<figure id="blupr-lab-sim">
+<div class="taped lab" data-fig="tabby-lab-dish">
 <p class="question">One question per figure?</p>
 <ol class="fig-steps js-only">
 <li><span>One or two steps are plain rows, no numbers. Act on the stage when you can: click a named point on the map, or drag the marker.</span></li>
@@ -158,7 +159,7 @@ A simulation is an interactive figure with a canvas and one or two settings ({% 
 {% endmath %}
 <div class="stage dish">
 <div><canvas class="sim js-only" width="160" height="160" aria-label="Simulated dish"></canvas>
-<noscript><img src="/assets/img/cat-stripes-turing/stripes.png" alt="A still of the simulation." width="400" height="400"></noscript></div>
+<noscript><img src="/cat-stripes-turing/images/stripes.png" alt="A still of the simulation." width="400" height="400"></noscript></div>
 <div class="js-only"><canvas class="pad" width="256" height="256" tabindex="0" aria-label="Map of F and k"></canvas>
 <p class="pad-axes"><span>↑ <span class="t-word t-feed"><i>F</i></span> <span data-val="f">0.0300</span></span><span><span class="t-word t-kill"><i>k</i></span> <span data-val="k">0.0620</span> →</span></p></div>
 </div>
@@ -167,22 +168,22 @@ A simulation is an interactive figure with a canvas and one or two settings ({% 
 <figcaption>A simulation with its formula (the values stay out of it, next to the map) and a pad, its one setting; the dish and the map are the same size. A slider is <code>&lt;label class="slider"&gt;name &lt;input type="range"&gt; &lt;output&gt;&lt;/output&gt;&lt;/label&gt;</code>. In a predict-first figure the guess is a click on the pane itself (<code>button.pane</code>), which also runs it. All rules: docs/post-manual.md, section 9, and docs/interactive-figures.md.</figcaption>
 </figure>
 
-A gallery puts photos side by side, each with its credit; never a figure inside a figure ({% ref "fig-gallery" %}). A cartoon is a period drawing or a comic, narrower than the text and centred, with a caption that makes the joke and gives the credit ({% ref "fig-cartoon" %}). While it is not chosen yet, it is an image slot with an idea ({% ref "fig-meme" %}).
+A gallery puts photos side by side, each with its credit; never a figure inside a figure ({% ref "blupr-fig-gallery" %}). A cartoon is a period drawing or a comic, narrower than the text and centred, with a caption that makes the joke and gives the credit ({% ref "blupr-fig-cartoon" %}). While it is not chosen yet, it is an image slot with an idea ({% ref "blupr-fig-meme" %}).
 
-<figure id="fig-gallery">
+<figure id="blupr-fig-gallery">
 <div class="gallery">
-<div><img src="/assets/img/cat-stripes-turing/angelfish.webp" alt="A young emperor angelfish." width="800" height="533" loading="lazy"><p class="photo-cap">Credit, source, licence.</p></div>
-<div><img src="/assets/img/cat-stripes-turing/shell.webp" alt="A textile cone shell." width="800" height="600" loading="lazy"><p class="photo-cap">Credit, source, licence.</p></div>
+<div><img src="/cat-stripes-turing/images/angelfish.webp" alt="A young emperor angelfish." width="800" height="533" loading="lazy"><p class="photo-cap">Credit, source, licence.</p></div>
+<div><img src="/cat-stripes-turing/images/shell.webp" alt="A textile cone shell." width="800" height="600" loading="lazy"><p class="photo-cap">Credit, source, licence.</p></div>
 </div>
 <figcaption>A gallery.</figcaption>
 </figure>
 
-<figure id="fig-cartoon" class="cartoon">
-<img src="/assets/img/cat-stripes-turing/wain-happy.webp" alt="A drawing of a grinning white cat's face." width="700" height="740" loading="lazy">
+<figure id="blupr-fig-cartoon" class="cartoon">
+<img src="/cat-stripes-turing/images/wain-happy.webp" alt="A drawing of a grinning white cat's face." width="700" height="740" loading="lazy">
 <figcaption>The joke, then the credit: artist, title, year, source, licence.</figcaption>
 </figure>
 
-<figure id="fig-meme">
+<figure id="blupr-fig-meme">
 <div class="slot">[meme or cartoon slot: the idea]</div>
 <figcaption>[caption and source]</figcaption>
 </figure>

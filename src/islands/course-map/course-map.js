@@ -1,6 +1,5 @@
 // Course map: choosing a cell of the dot map names its subjects in the figure's foot.
 // Loaded only on pages with data-island="course-map"; the helpers come from notebook.js.
-(function () {
   var N = window.Notebook, $ = N.$, $$ = N.$$;
   var box = $('[data-island="course-map"]');
   if (!box) return;
@@ -23,4 +22,3 @@
   // For the one-height rule: the empty state and the cell with the longest list.
   var longest = cells.reduce(function (best, c, k) { return c.dataset.names.length > cells[best].dataset.names.length ? k : best; }, 0);
   N.figures.push({ box: box, states: [null, longest], show: show, save: function () { return current; } });
-})();

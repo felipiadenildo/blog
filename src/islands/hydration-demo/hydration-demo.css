@@ -1,0 +1,9 @@
+/* The hydration demo: the task before and after its handlers are attached. */
+
+/* Live demos */
+.demo .mini { font-size: .95rem; padding: .6rem .8rem; max-width: 26rem; }
+.demo .mini button { font: inherit; font-size: .85rem; border: 1.5px dashed var(--ink-faint); background: none; color: var(--ink-soft); border-radius: 3px; padding: .1rem .5rem; }
+.demo.hydrated .mini button { border: 1.5px solid var(--client); color: var(--client); cursor: pointer; }
+
+/* Inside a pane the task takes the pane's width. */
+.demo .pane .mini { max-width: none; margin: 0; }

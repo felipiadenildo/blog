@@ -1,7 +1,7 @@
 """The hand-drawn diagrams of "How a cat gets its stripes" that are computed: the time line, ink against reaction,
 the size rule, the growing fish and activate near, inhibit far. Writes src/posts/cat-stripes-turing/sketches/<name>.svg,
 one element per line; the post shows them with {% sketch "<name>" %}. The two animated ones (ink, activate) are moved
-by src/scripts/islands/turing/05-sketches.js; the SVG holds the still shown before the script runs.
+by src/islands/turing/05-sketches.js; the SVG holds the still shown before the script runs.
 
 Usage, from the repository root: python3 tools/cat-stripes-turing/sketches.py
 """

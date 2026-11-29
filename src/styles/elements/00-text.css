@@ -1,0 +1,52 @@
+/* Body text, headings, section years, terms and their cards, pull quotes, the dated log. */
+
+.series { font: 500 1.25rem/var(--lh) "Caveat", cursive; color: var(--accent); margin: 0; }
+.series a { color: inherit; }
+h1 { font: 700 clamp(2.3rem, 5vw, 3.1rem)/calc(var(--lh) * 2) "Caveat", cursive; color: var(--pen); margin: 0; }
+.dek { font: italic 1.2rem/var(--lh) "Newsreader", Georgia, serif; color: var(--ink-soft); margin: 0; }
+.meta { font: .78rem/var(--lh) "IBM Plex Mono", monospace; color: var(--ink-soft); margin: 0 0 var(--lh); }
+.meta a { color: var(--ink-soft); }
+/* Body text on the rules. Every block is a whole number of lines; notebook.js rounds up the rest. */
+.page-body { display: flow-root; }
+.page-body p, .page-body li {
+  font: 1.12rem/var(--lh) "Newsreader", Georgia, serif; }
+.page-body p { margin: 0 0 var(--lh); }
+.page-body ul, .page-body ol { margin: 0 0 var(--lh); padding-left: 1.4rem; }
+/* A heading takes one rule, after two empty lines. Padding, not margin, so it never collapses with the block above. */
+.page-body h2 { font: 700 1.9rem/var(--lh) "Caveat", cursive; color: var(--pen); margin: 0; padding-top: var(--lh); position: relative; }
+.page-body h3 { font: 700 1.4rem/var(--lh) "Caveat", cursive; color: var(--pen); margin: 0; }
+h2 .anchor { position: absolute; left: -1.6rem; font: 500 1rem/var(--lh) "IBM Plex Mono", monospace; color: var(--ink-faint); text-decoration: none; opacity: 0; }
+h2:hover .anchor, h2 .anchor:focus { opacity: 1; }
+kbd { font: .8em "IBM Plex Mono", monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 .3em; background: var(--paper-raised); }
+.server-word { color: var(--server); font-weight: 600; }
+.client-word { color: var(--client); font-weight: 600; }
+/* Term: pencil-blue highlight, never mistaken for a link. Its card opens beside it (notebook.js). */
+.term { font: inherit; line-height: 1; color: inherit; border: 0; padding: 0 .12em; cursor: pointer; border-radius: 2px;
+  background: var(--pencil-bg); border-bottom: 1.5px dashed var(--pen); }
+.term::after { content: "?"; font: 700 .65em/0 "IBM Plex Mono", monospace; color: var(--pen); position: relative; top: -.55em; margin-left: .1em; }
+.term[aria-expanded="true"] { background: var(--mark); }
+.card[popover] { box-sizing: border-box; margin: 0; inset: auto; position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+  width: min(15rem, 88vw); background: var(--paper-raised); color: var(--ink); border: 1px solid var(--line);
+  border-top: 5px solid var(--margin-line); box-shadow: 0 6px 16px rgba(0,0,0,.16); padding: .6rem .8rem .7rem; font: .88rem/1.45 "IBM Plex Sans", sans-serif; }
+.card[popover].placed { position: absolute; bottom: auto; transform: rotate(-1deg); }
+.card b { font: 700 1.3rem/1.1 "Caveat", cursive; color: var(--pen); display: block; }
+.card .close { float: right; font: .72rem "IBM Plex Mono", monospace; background: none; border: 1px solid var(--line); color: var(--ink-soft); cursor: pointer; }
+.sym-dyn { color: var(--server); font-weight: 700; }
+.sym-static { color: var(--tok-s); font-weight: 700; }
+.card.cite-card { width: min(27rem, 92vw); }
+.card .copy { font: .72rem "IBM Plex Mono", monospace; padding: .15rem .45rem; }
+@media (prefers-reduced-motion: reduce) { .card[popover].placed { transform: none !important; } }
+.page-body .series { font: 500 1.15rem/var(--lh) "Caveat", cursive; color: var(--accent); }
+.page-body .meta { font: .78rem/var(--lh) "IBM Plex Mono", monospace; color: var(--ink-soft); }
+h2 .anchor { cursor: copy; }
+/* Pull quote: one sentence from the post, in the hand of the titles, between two short rules. */
+.pull { margin: 0 2rem var(--lh); padding: .3rem 0; border-top: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent);
+  font: 700 1.6rem/1.25 "Caveat", cursive; color: var(--pen); text-align: center; }
+@media (max-width: 44rem) { .pull { margin: 0 0 var(--lh); } }
+.log { padding-left: 0 !important; list-style: none; font: .85rem/var(--lh) "IBM Plex Sans", sans-serif; }
+.log time { font: 500 .75rem "IBM Plex Mono", monospace; color: var(--ink-soft); margin-right: .6rem; }
+/* Long post titles break after the colon on wide screens. */
+@media (max-width: 40rem) { h1 .title-break { display: none; } }
+.card.prompt-card { width: min(34rem, 92vw); }
+/* Large cards (a prompt, a citation) sit straight: tilted, long text is harder to read. Small term cards keep the tilt. */
+.card[popover].placed.prompt-card, .card[popover].placed.cite-card { transform: none; }

@@ -1,0 +1,7 @@
+/* The dish and Pearson's map side by side, the same size. */
+
+/* The dish and the map side by side, the same size. */
+.stage.dish { grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.stage.dish .sim, .stage.dish .pad { width: 100%; max-width: none; margin: 0; }
+.stage.dish .pad-axes { max-width: none; }
+@media (max-width: 40rem) { .stage.dish { grid-template-columns: 1fr; } }

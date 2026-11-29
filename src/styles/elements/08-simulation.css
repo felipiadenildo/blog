@@ -1,0 +1,18 @@
+/* Simulation pieces: the canvas, the pad of two numbers, presets, a readout of two numbers. */
+
+.presets { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0; }
+.presets button, .lab-btn { font: 500 .78rem "IBM Plex Mono", monospace; padding: .3rem .7rem; border: 1.5px solid var(--ink); border-radius: 3px;
+  background: transparent; color: var(--ink); cursor: pointer; }
+.presets button[aria-pressed="true"] { background: var(--ink); color: var(--paper-raised); }
+/* Two numbers side by side in a figure: the estimate and the truth, for example. */
+.readout { display: flex; gap: 1.5rem; flex-wrap: wrap; font: .82rem "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
+.readout b { display: block; font: 600 1.4rem "IBM Plex Mono", monospace; color: var(--ink); }
+.readout .off b { color: var(--accent); }
+/* Simulation: a canvas in a lab figure, with sliders. Pixels stay square when scaled up. */
+.sim { display: block; width: 100%; max-width: 22rem; aspect-ratio: 1; margin: 0 auto; image-rendering: pixelated; border: 1.5px solid var(--ink-faint);
+  border-radius: 4px; background: var(--paper); touch-action: none; cursor: crosshair; }
+.sim.wide { max-width: none; aspect-ratio: auto; cursor: default; }
+/* Pad: two numbers at once (the map of F and k). Focusable; arrows move it. */
+.pad { display: block; width: 100%; max-width: 16rem; aspect-ratio: 1; background: var(--paper); border: 1.5px solid var(--ink-faint); border-radius: 4px; cursor: crosshair; touch-action: none; }
+.pad:focus-visible, .sim:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+.pad-axes { font: .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); margin: .25rem 0 0; max-width: 16rem; display: flex; justify-content: space-between; }

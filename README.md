@@ -26,9 +26,9 @@ lib/                        the build
   markdown.js               Markdown settings, heading anchors
   collections.js            the list of posts, model check
   filters.js                dates, contents list, lists of posts
-  transforms.js             figure numbers and island scripts on each built page
+  transforms.js             figure numbers; the scripts and styles of the islands a page uses
   figures.js                numbering of figures, tables, listings; {% ref %}; section doodles
-  bundles.js                joins src/styles and src/scripts into the files the pages load
+  bundles.js                joins styles and scripts into the files the pages load
   data.js                   YAML data files
   shortcodes/               one file per family: text (term, mnote, ref), math, cite, doodle, code, sketch
 src/
@@ -37,9 +37,12 @@ src/
     index.11tydata.yaml     its references and image credits, when it cites any
     sketches/<name>.svg     its hand-drawn diagrams, shown with {% sketch "<name>" %}
   posts/posts.11tydata.js   settings every post shares (layout, address)
-  styles/NN-<element>.css   the notebook look, one file per kind of element, joined in name order
-  scripts/notebook/NN-*.js  ruled-line alignment and shared helpers, one file per part
-  scripts/islands/          each interactive figure's script: <name>.js, or a folder <name>/NN-<figure>.js
+  styles/site/              the page around the posts: base, top bar, layout, end matter, list pages
+  styles/elements/          one file per kind of element any post can use: text, figures, code, tables,
+                            math and citations, sketches, interactive frame, guess cards, simulation
+  notebook/NN-<part>.js     ruled-line alignment and shared helpers, every page
+  islands/<name>/           the figures of a post: NN-<figure>.js and NN-<figure>.css side by side,
+                            added only to the pages that use them
   _includes/                page layouts: base, page, post
   _data/                    site settings, words of the layout (i18n), end matter, topics, series
   colophon/                 how the notebook is made (/blog/colophon/)

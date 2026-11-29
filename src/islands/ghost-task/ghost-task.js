@@ -2,7 +2,6 @@
 // where the server answers NOT_FOUND. Whether tab B refetches depends on step 1, which can be changed at the end
 // to compare.
 // Loaded only on pages with data-island="ghost-task"; the helpers come from notebook.js.
-(function () {
   var N = window.Notebook, $ = N.$, $$ = N.$$;
   var ghost = $('[data-island="ghost-task"]');
   if (ghost) {
@@ -37,4 +36,3 @@
     N.figures.push({ box: ghost, states: ghostStates, show: drawGhost, save: function () { return { step: g.step, refetch: g.refetch }; } });
     drawGhost(g);
   }
-})();

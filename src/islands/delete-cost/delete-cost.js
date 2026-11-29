@@ -1,7 +1,6 @@
 // What one delete costs: step 1 sets the pages on screen, step 2 deletes a task and fills the request log. The
 // pages can be changed afterwards to compare. The HTML holds the state after a delete with 3 pages.
 // Loaded only on pages with data-island="delete-cost"; the helpers come from notebook.js.
-(function () {
   var N = window.Notebook, $ = N.$, $$ = N.$$;
   var cost = $('[data-island="delete-cost"]');
   if (cost) {
@@ -33,4 +32,3 @@
     c.deleted = false;
     drawCost(c);
   }
-})();

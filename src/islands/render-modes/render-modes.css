@@ -1,0 +1,10 @@
+/* The time line of a render mode: segments and the moment the tasks show. */
+
+.track { position: relative; height: 1.3rem; border-bottom: 1.5px dashed var(--line); }
+.seg { position: absolute; top: .1rem; height: 1rem; border: 1.5px solid; border-radius: 2px; }
+.seg.server { border-color: var(--server); }
+.seg.client { border-color: var(--client); }
+.seg[hidden] { display: none; }
+.first { position: absolute; top: -.4rem; bottom: -.4rem; border-left: 2.5px solid var(--accent); }
+.first::after { content: "tasks visible"; position: absolute; top: -1.3rem; left: .3rem; font: 700 1rem "Caveat", cursive; color: var(--accent); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .seg, .first { transition: left .35s, width .35s; } }

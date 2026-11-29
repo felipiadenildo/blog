@@ -1,0 +1,4 @@
+/* Stacked layers of canvases, shared by Young's patch and the stages. */
+
+/* Course map: the layers of a system as a stack of buttons; the chosen layer marks its subjects in the plan. */
+.layers { display: grid; gap: 0; }

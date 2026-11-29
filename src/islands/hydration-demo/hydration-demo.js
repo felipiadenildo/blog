@@ -1,6 +1,5 @@
 // Hydration demo: clicks before "Hydrate" have no handler to run.
 // Loaded only on pages with data-island="hydration-demo"; the helpers come from notebook.js.
-(function () {
   var N = window.Notebook, $ = N.$, $$ = N.$$;
   var demo = $('[data-island="hydration-demo"]');
   if (demo) {
@@ -42,4 +41,3 @@
       states: [{ clicks: 0, phase: 0 }, { clicks: 12, phase: 0 }, { phase: 1 }, { phase: 2 }, { phase: 3 }, { phase: 3, deleted: true }] });
     go();
   }
-})();

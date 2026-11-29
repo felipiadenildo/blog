@@ -1,4 +1,4 @@
-/* pag-end-matter: the end of a post: end matter, feedback, comments, page turn and corners, footer, toast. */
+/* elm-txt-end-matter: the end of a post, under its text: end matter, feedback, comments, the page turn and its corners, the licence line. */
 
 /* End matter: no horizontal rules, the page already has them */
 /* Page turn: the previous and next part, written at the bottom corners like a note to turn the page. */
@@ -46,23 +46,11 @@
 .giscus-preview { border: 1.5px dashed var(--ink-faint); background: var(--paper-raised); padding: .8rem 1rem; font: .85rem/1.5 "IBM Plex Sans", sans-serif; color: var(--ink-soft); }
 @media (prefers-reduced-motion: no-preference) { .circle-one .ring { transition: stroke-dashoffset .5s ease-out; } }
 @media print { .end-matter { display: none; } }
-/* ---------- Added with numbering, engagement and the style pages ---------- */
-/* Parts of a subject: a discreet button in the series line, its card under it */
-.parts-btn { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
-.parts-card ol { margin: .3rem 0 0; padding-left: 1.2rem; }
-.parts-card li { margin: .15rem 0; }
-.parts-card [aria-current] { font-weight: 600; }
 /* End of a post */
 .comments { margin: 0 0 var(--lh); }
 .comments-note { font: .85rem/1.5 "IBM Plex Sans", sans-serif !important; color: var(--ink-soft); margin: 0 0 1rem !important; }
 .giscus-frame { min-height: 8rem; }
 .giscus-frame p { font: .85rem "IBM Plex Sans", sans-serif !important; color: var(--ink-soft); }
-/* Site footer and the copy-link toast */
-.site-foot { padding: calc(var(--lh) * 2) 1.5rem var(--lh) calc(var(--margin-x) + 1.2rem); text-align: center; font: .75rem/var(--lh) "IBM Plex Mono", monospace; color: var(--ink-soft); }
-.site-foot p { margin: 0; }
-.site-foot a { color: inherit; }
-.toast { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); background: var(--ink); color: var(--paper-raised); font: .8rem "IBM Plex Mono", monospace; padding: .4rem .8rem; border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
-.toast.show { opacity: 1; }
 @media (max-width: 62rem) { .feedback-reply { position: static; display: block; width: auto; min-height: 0; } }
 @media (max-width: 44rem) { .end-matter > p:last-of-type { margin-bottom: 0; } }
 @media (max-width: 44rem) { .end-matter .hint { display: none; } }

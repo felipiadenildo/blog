@@ -1,4 +1,18 @@
-/* elm-txt-text: body text, headings, section years, terms and their cards, pull quotes, the dated log. */
+/* elm-txt-body: body text, headings, section years, terms and their cards, pull quotes, the dated log. */
+
+/* Body text on the rules. Every block is a whole number of lines; blog.js rounds up the rest. */
+.post-body > p, .post-body .beside > p, .post-body li, .post-body dd, .post-body dt {
+  font: 1.12rem/var(--lh) "Newsreader", Georgia, serif; }
+.post-body > p, .post-body .beside > p { margin: 0 0 var(--lh); }
+.post-body ul, .post-body ol { margin: 0 0 var(--lh); padding-left: 1.4rem; }
+.post-body dl { margin: 0 0 var(--lh); }
+.post-body dt { font-weight: 600; }
+.post-body dd { margin: 0 0 var(--lh) 1.2rem; }
+/* A heading takes one rule, after two empty lines. Padding, not margin, so it never collapses with the block above. */
+.post-body h2 { font: 700 1.9rem/var(--lh) "Caveat", cursive; color: var(--pen); margin: 0; padding-top: var(--lh); position: relative; }
+.post-body h3 { font: 700 1.4rem/var(--lh) "Caveat", cursive; color: var(--pen); margin: 0; }
+/* The years of a section, at the right end of its heading, for posts told in time order. Not in the contents. */
+.post-body h2 .when { float: right; font: 500 .8rem/var(--lh) "IBM Plex Mono", monospace; color: var(--accent); margin-top: .35rem; }
 
 .series { font: 500 1.25rem/var(--lh) "Caveat", cursive; color: var(--accent); margin: 0; }
 .series a { color: inherit; }
@@ -50,3 +64,4 @@ h2 .anchor { cursor: copy; }
 .card.prompt-card { width: min(34rem, 92vw); }
 /* Large cards (a prompt, a citation) sit straight: tilted, long text is harder to read. Small term cards keep the tilt. */
 .card[popover].placed.prompt-card, .card[popover].placed.cite-card { transform: none; }
+

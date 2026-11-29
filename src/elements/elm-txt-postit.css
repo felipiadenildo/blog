@@ -1,0 +1,16 @@
+/* elm-txt-postit: the post-it beside the title: what the post teaches, what it needs first, its state. */
+
+.sticky { background: var(--sticky); color: var(--sticky-ink); padding: .8rem 1rem; box-shadow: 2px 3px 6px rgba(0,0,0,.12);
+  transform: rotate(1.5deg); font: .88rem/1.45 "IBM Plex Sans", sans-serif; }
+.sticky h2 { font: 700 1.45rem/1.1 "Caveat", cursive; color: inherit; margin: 0 0 .3rem; padding: 0; }
+.sticky strong { display: block; margin-top: .4rem; }
+.sticky ul { margin: .1rem 0 0; padding-left: 1.05rem; }
+.sticky a { color: inherit; }
+.sticky .status { margin: .2rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: .1rem .7rem; font: .85rem/1.5 "IBM Plex Sans", sans-serif; }
+.sticky .status dt { font-weight: 600; }
+.sticky .status dd { margin: 0; }
+.sticky .status-date { margin: .4rem 0 0; font: 600 1.05rem "Caveat", cursive; }
+.post-head .sticky { position: absolute; top: calc(var(--lh) * 2); right: -17.2rem; width: 15rem; box-sizing: border-box; }
+@media (max-width: 62rem) { .post-head .sticky { position: static; width: auto; margin: 0 0 var(--lh); } }
+@media (max-width: 44rem) { .sticky { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sticky { transform: none !important; } }

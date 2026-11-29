@@ -1,0 +1,13 @@
+/* elm-tab-plan: the plan of a series (hub): one table, a group row per module, one row per item. */
+
+/* Plan of a series (hub): one table, a group row per module, then one row per item with its layer, its date and
+   the note's state. The figure that filters it only changes colors, so no row changes height. */
+.plan .group th { font: 700 1.2rem/1.3 "Caveat", cursive; color: var(--pen); background: var(--paper); padding-top: .7rem; }
+.plan .group span { margin-left: .8rem; font: 500 .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); }
+.plan td:nth-child(n+2) { font: .76rem/1.5 "IBM Plex Mono", monospace; color: var(--ink-soft); white-space: nowrap; }
+.plan td:first-child { width: 100%; min-width: 11rem; }
+.plan td:nth-child(3) { white-space: normal; min-width: 7.5rem; }
+.plan td.unset { color: var(--ink-faint); }
+.plan td:nth-child(n+3):not(.unset) { color: var(--ink); }
+.plan.filtered tr[data-layer] td { color: var(--ink-faint); }
+.plan.filtered tr.lit td { color: var(--ink); background: var(--mark); }

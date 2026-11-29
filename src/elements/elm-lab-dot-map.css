@@ -1,0 +1,16 @@
+/* elm-lab-dot-map: the dot map of a hub: modules as columns, layers as rows, one dot per subject. */
+
+/* Dot map (hub): modules as columns, layers as rows, one dot per subject; a filled dot has a note. */
+.dot-map { display: grid; grid-template-columns: minmax(9rem, 1.6fr) repeat(4, minmax(0, 1fr)); gap: 0; font: .78rem/1.3 "IBM Plex Sans", sans-serif; }
+.dot-map .col-head { font: 700 1.1rem "Caveat", cursive; color: var(--pen); text-align: center; padding-bottom: .2rem; }
+.dot-map .row-head { color: var(--ink-soft); padding: .35rem .5rem .35rem 0; border-top: 1px dashed var(--line); }
+.dot-map .row-head b { display: block; color: var(--ink); font-weight: 600; }
+.dot-map .cell { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: .3rem; padding: .3rem; min-height: 3rem;
+  border: 0; border-top: 1px dashed var(--line); border-left: 1px dashed var(--line); background: transparent; cursor: pointer; }
+.dot-map .cell:disabled { cursor: default; }
+.dot-map .cell[aria-pressed="true"] { background: var(--pencil-bg); }
+.dot-map .dot { width: .8rem; height: .8rem; border-radius: 50%; border: 1.5px solid var(--pen); }
+.dot-map .dot.out { background: var(--pen); }
+@media (max-width: 44rem) { .dot-map { grid-template-columns: 7rem repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 44rem) { .dot-map .row-head { font-size: 0; } }
+@media (max-width: 44rem) { .dot-map .row-head b { font-size: .75rem; } }

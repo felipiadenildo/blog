@@ -1,0 +1,23 @@
+/* elm-txt-margin: the margin column of a post: margin notes, and doodles in the margin and beside headings. */
+
+/* Margin column: notes, term cards and doodles only; the post-it is the page's (pag-layout) */
+.post-body .to-margin { float: right; clear: right; width: 15rem; margin: 0 -17.2rem 0 0; }
+.post-body p.mnote { font: 500 1.25rem/var(--lh) "Caveat", cursive; color: var(--accent); margin-bottom: 0; }
+.mnote code { font-size: .75em; }
+.mnote::before { content: "\2190 "; }
+.has-doodle, .doodle-anchor { position: relative; }
+.doodle-anchor { height: 0; }
+.doodle { position: absolute; top: var(--y, 0); right: calc(-17.2rem + var(--x, 1rem)); width: var(--size, 4rem); height: var(--size, 4rem);
+  background: var(--pencil); opacity: .5; rotate: var(--rot, 0deg); pointer-events: none;
+  -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.doodle.collides { display: none; }
+.doodle-anchor.left .doodle { right: auto; left: calc(-1 * var(--size) - 2rem); }
+.doodle.under { opacity: .05 !important; }
+@media (prefers-reduced-motion: no-preference) { .doodle { transition: opacity .2s; } }
+@media (max-width: 62rem) { .post-body .to-margin { float: none; width: auto; margin: 0 0 var(--lh); } }
+@media (max-width: 62rem) { .post-body p.mnote { border-left: 2px solid var(--accent); padding-left: .6rem; margin-bottom: var(--lh); } }
+@media (max-width: 62rem) { .mnote::before { content: ""; } }
+@media (max-width: 62rem) { .doodle { display: none; } }
+@media print { .doodle { display: none; } }
+/* Sticker in a doodle slot: an original colour drawing, shown as is instead of as a pencil mask. */
+.doodle.sticker-doodle { background: var(--src) center / contain no-repeat; -webkit-mask: none; mask: none; opacity: .92; }

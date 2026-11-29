@@ -1,0 +1,13 @@
+/* elm-fig-specimens: the style pages: colour swatches and type specimens. */
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .6rem; margin: 0 0 var(--lh); }
+.swatch { border: 1px solid var(--line); background: var(--paper-raised); font: .75rem/1.4 "IBM Plex Mono", monospace; }
+.swatch span { display: block; height: 2.5rem; }
+.swatch div { padding: .3rem .4rem; }
+/* Style pages: type specimens and token tables */
+.specimen { border: 1px solid var(--line); background: var(--paper-raised); padding: .6rem .9rem; margin: 0 0 .5rem; }
+.specimen .name { display: block; font: .72rem "IBM Plex Mono", monospace; color: var(--ink-soft); margin-bottom: .2rem; }
+.sp-body { font: 1.12rem/1.6 "Newsreader", Georgia, serif; }
+.sp-hand { font: 700 1.9rem/1.2 "Caveat", cursive; color: var(--pen); }
+.sp-ui { font: .9rem/1.5 "IBM Plex Sans", sans-serif; }
+.sp-mono { font: .85rem/1.5 "IBM Plex Mono", monospace; }

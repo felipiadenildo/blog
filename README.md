@@ -38,7 +38,7 @@ citations, `lab` interactive frame. The build stops when a name breaks the rules
 eleventy.config.js          wires the modules in lib/
 lib/                        the build
   codes.js                  the rules for the names, checked on every build
-  bundles.js                joins styles and scripts into the files the pages load, in two cascade layers
+  bundles.js                joins styles and scripts into the files the pages load, in three cascade layers
   transforms.js             figure numbers, name checks, the figure bundles a page uses
   dev.js                    only while editing: the tags on the figures and the map of the codes
   figures.js                numbering of figures, tables, listings; {% ref %}; section doodles
@@ -64,8 +64,10 @@ src/
 tools/og.mjs                renders the sharing images (npm run og)
 ```
 
-The CSS goes in two cascade layers, `base` (the page and the elements) and `post` (a post's figures). `post` wins
-whatever its selectors, so a figure's own styles always beat the shared ones. A figure's CSS file is one block,
+The CSS goes in three cascade layers, `pag` < `elm` < `post`: a later layer wins whatever its selectors, so a
+figure's own styles beat an element's, and an element's beat the page's. `src/site/` holds only the frame (grid, contents, top
+bar, site footer, lists of posts); anything that shows a post's content, from the post-it to the end matter, is an
+element. A figure's CSS file is one block,
 `@scope ([data-fig="<code>"]) { ... }`, so it reaches nothing outside that figure.
 
 While editing (`npm start`), every figure, table and listing of a post has a tag at its top right with its code. A

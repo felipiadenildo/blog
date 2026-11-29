@@ -1,125 +1,68 @@
 ---
 title: "How a cat gets its stripes: Turing patterns and tabbies"
 short: How a cat gets its stripes
-dek: "A short review of reaction-diffusion, from Turing's 1952 paper to the genes of the tabby, with simulations to play with and a cat to paint."
+dek: "A short review of reaction-diffusion, from Turing's 1952 paper to the genes of the tabby cat."
 description: "Reaction-diffusion from Turing to the tabby cat: how two substances make spots and stripes, what cat genetics found, with simulations to run."
 date: 2026-11-28T18:00:00Z
 model: review
 topics: [biology, math]
 doodles: true
 learn:
-  - what Turing proposed in 1952, and how diffusion can make a pattern
-  - activation near, inhibition far
-  - how one simple model makes spots, stripes and mazes
-  - what genetics found in cat coats, and what is not a Turing pattern
+  - what Turing guessed in 1952, and how spreading can make a pattern
+  - the rule of activation near and inhibition far, and what it predicts for tails
+  - how the idea was tested in fish, mice and lizards
+  - which genes make a tabby, and what in a cat's coat is not a Turing pattern
 prereqs:
   - text: a derivative as a rate of change
     url: https://www.khanacademy.org/math/calculus-1/cs1-derivatives-definition-and-basic-rules
-references:
-  - key: turing1952
-    text: "Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Phil. Trans. R. Soc. Lond. B</i> 237, 37–72."
-    doi: 10.1098/rstb.1952.0012
-    note: "The founding paper: two substances that react and spread can turn a uniform tissue into a pattern."
-  - key: gierer1972
-    text: "Gierer, A., Meinhardt, H. (1972). A theory of biological pattern formation. <i>Kybernetik</i> 12, 30–39."
-    doi: 10.1007/BF00289234
-    note: "Local activation and long-range inhibition, the rule most biologists use."
-  - key: pearson1993
-    text: "Pearson, J. E. (1993). Complex patterns in a simple system. <i>Science</i> 261, 189–192."
-    doi: 10.1126/science.261.5118.189
-    note: "The map of Gray-Scott patterns by F and k, the source of the presets."
-  - key: kondo1995
-    text: "Kondo, S., Asai, R. (1995). A reaction–diffusion wave on the skin of the marine angelfish <i>Pomacanthus</i>. <i>Nature</i> 376, 765–768."
-    doi: 10.1038/376765a0
-    note: "Stripes added as the fish grows."
-  - key: meinhardt1995
-    text: "Meinhardt, H. (1995). <i>The Algorithmic Beauty of Sea Shells</i>. Springer."
-    doi: 10.1007/978-3-662-13135-0
-    note: "Shell pigment patterns as reaction-diffusion."
-  - key: sick2006
-    text: "Sick, S., Reinker, S., Timmer, J., Schlake, T. (2006). WNT and DKK determine hair follicle spacing through a reaction-diffusion mechanism. <i>Science</i> 314, 1447–1450."
-    doi: 10.1126/science.1130088
-    note: "Hair follicle spacing in mice, with named molecules."
-  - key: raspopovic2014
-    text: "Raspopovic, J., Marcon, L., Russo, L., Sharpe, J. (2014). Digit patterning is controlled by a Bmp-Sox9-Wnt Turing network modulated by morphogen gradients. <i>Science</i> 345, 566–570."
-    doi: 10.1126/science.1252960
-    note: "Fingers."
-  - key: kondo2010
-    text: "Kondo, S., Miura, T. (2010). Reaction-diffusion model as a framework for understanding biological pattern formation. <i>Science</i> 329, 1616–1620."
-    doi: 10.1126/science.1179047
-    note: "A review of the evidence, and of why the idea took long to be accepted."
-  - key: murray1988
-    text: "Murray, J. D. (1988). How the leopard gets its spots. <i>Scientific American</i> 258(3), 80–87."
-    doi: 10.1038/scientificamerican0388-80
-    note: "Size and shape of the body decide the pattern; written for a general reader."
-  - key: murray1981
-    text: "Murray, J. D. (1981). A pre-pattern formation mechanism for animal coat markings. <i>J. Theor. Biol.</i> 88, 161–199."
-    doi: 10.1016/0022-5193(81)90334-9
-    note: "The technical paper behind the 1988 article."
-  - key: kaelin2012
-    text: "Kaelin, C. B., Xu, X., Hong, L. Z., et al. (2012). Specifying and sustaining pigmentation patterns in domestic and wild cats. <i>Science</i> 337, 1536–1541."
-    doi: 10.1126/science.1220893
-    note: "Taqpep (mackerel and blotched, the king cheetah) and Edn3."
-  - key: kaelin2021
-    text: "Kaelin, C. B., McGowan, K. A., Barsh, G. S. (2021). Developmental genetics of color pattern establishment in cats. <i>Nat. Commun.</i> 12."
-    doi: 10.1038/s41467-021-25348-2
-    note: "Dkk4, ticked coats, and the pre-pattern in fetal skin."
-  - key: toh2025
-    text: "Toh, H., Au Yeung, W. K., Unoki, M., et al. (2025). A deletion at the X-linked ARHGAP36 gene locus is associated with the orange coloration of tortoiseshell and calico cats. <i>Curr. Biol.</i> 35, 2816–2825."
-    doi: 10.1016/j.cub.2025.03.075
-    note: "Orange, found in Japan."
-  - key: kaelin2025
-    text: "Kaelin, C. B., McGowan, K. A., Hutcherson, J. C., Barsh, G. S. (2025). Molecular and genetic characterization of sex-linked orange coat color in the domestic cat. <i>Curr. Biol.</i> 35, 2826–2836."
-    doi: 10.1016/j.cub.2025.04.055
-    note: "Orange, found independently in the United States."
-  - key: young1984
-    text: "Young, D. A. (1984). A local activator-inhibitor model of vertebrate skin patterns. <i>Math. Biosci.</i> 72, 51–58."
-    doi: 10.1016/0025-5564(84)90060-9
-  - key: wain
-    text: "Louis Wain. <i>Wikipedia</i>, read on 29 November 2026."
-    url: https://en.wikipedia.org/wiki/Louis_Wain
-  - key: lyon1961
-    text: "Lyon, M. F. (1961). Gene action in the X-chromosome of the mouse (<i>Mus musculus</i> L.). <i>Nature</i> 190, 372–373."
-    doi: 10.1038/190372a0
-    note: "X inactivation, the reason for calico patches."
-  - key: david2014
-    text: "David, V. A., Menotti-Raymond, M., Wallace, A. C., et al. (2014). Endogenous retrovirus insertion in the KIT oncogene determines White and White spotting in domestic cats. <i>G3</i> 4, 1881–1891."
-    doi: 10.1534/g3.114.013425
-    note: "White spotting."
 ---
-
-<p class="has-doodle">{% doodle "color-palette" %}A tabby kitten is not born with a drawing on it. Before there is any fur, the skin of the embryo looks the same everywhere, and yet the stripes are decided there: where they run, how wide they are, how far apart. Something turns a uniform sheet of cells into a pattern. In 1952 Alan Turing proposed how {% cite "turing1952" %}.</p>
+<p class="has-doodle">{% doodle "color-palette" %}A tabby kitten is not born with a drawing on it. Before there is any fur, the skin of the embryo looks the same everywhere, and yet the stripes are decided there: where they run, how wide they are, how far apart. Something turns a uniform sheet of cells into a pattern.</p>
 
 <div class="pair">
 <figure id="fig-mackerel" style="--ar: 1.5">
 <img src="/assets/img/cat-stripes-turing/mackerel.webp" alt="A mackerel tabby walking on snow, looking back: narrow dark stripes on its sides and legs, and dark rings on its tail." width="1000" height="666" loading="lazy">
-<figcaption>A mackerel tabby: narrow stripes, evenly spaced, and rings on the tail. Photo by Von.grzanka, <a href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg">Wikimedia Commons</a>, CC BY-SA 3.0.</figcaption>
+<figcaption>A mackerel tabby: narrow stripes, evenly spaced, and rings on the tail {% cite "img-mackerel" %}.</figcaption>
 </figure>
 <figure id="fig-wain-cigar" style="--ar: 0.675">
 <img src="/assets/img/cat-stripes-turing/wain-cigar.webp" alt="A painted tabby cat in a collar and monocle, smoking a cigarette and looking pleased with itself." width="390" height="578" loading="lazy">
-<figcaption>A tabby who has never asked where his stripes came from. Louis Wain, 1879, <a href="https://commons.wikimedia.org/wiki/File:Catwithacigar.jpg">Wikimedia Commons</a>, public domain.</figcaption>
+<figcaption>A tabby who has never asked where his stripes came from. Louis Wain, 1879 {% cite "img-wain-cigar" %}.</figcaption>
 </figure>
 </div>
 
-This post goes from Turing's idea to what geneticists have found in cats, with simulations along the way and a cat you can paint near the end.
+In 1902 Rudyard Kipling gave the leopard a story: a man pressed his fingertips all over its coat, and if you look closely at any leopard, the tale says, the spots still come in fives {% cite "kipling1902" %}. Like every Just So Story, it sounds right and cannot be checked. Fifty years later a mathematician proposed an answer that could be checked: a recipe that, with the right chemistry, paints a coat without anyone holding the brush. Testing it took about seventy years and led, among other places, to the genes of the tabby. {% ref "fig-timeline" %} maps the road, and the sections below follow it in order.
 
-## Turing's question
+<figure id="fig-timeline">
+{% sketch "timeline" %}
+<figcaption>From Turing's guess to the cat's genes. Each line links to its section.</figcaption>
+</figure>
+
+## A mathematician's guess <span class="when">1952</span>
 
 <div class="beside">
 <figure id="fig-turing" class="portrait">
 <img src="/assets/img/cat-stripes-turing/turing.webp" alt="Black and white portrait of Alan Turing in a suit and tie." width="600" height="800" loading="lazy">
-<figcaption>Alan Turing in 1951. Photo by Elliott &amp; Fry, <a href="https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg">Wikimedia Commons</a>, public domain.</figcaption>
+<figcaption>Alan Turing in 1951 {% cite "img-turing" %}.</figcaption>
 </figure>
 
-Turing asked how an embryo that starts out nearly uniform can end up with spots, stripes or fingers. His answer needs two substances that react with each other and spread through the tissue, which he called {% term "t-morphogen", "morphogens" %}. Spreading alone evens things out, like a drop of ink in water. Turing showed that two substances that spread at different speeds and affect each other can do the opposite: a tiny random bump grows, and the tissue settles into a regular pattern of high and low concentration {% cite "turing1952" %}.
+Alan Turing is remembered for helping to break German codes in the Second World War and for the ideas behind the modern computer {% cite "turingwiki" %}. In 1952, two years before he died, he published a paper on a question from biology {% cite "turing1952" %}: how does an embryo that starts out nearly uniform end up with spots, stripes or fingers?
+
+Think of a drop of ink in a glass of water. It spreads until the colour is the same everywhere. Spreading, which chemists call diffusion, wipes patterns out. Turing showed that it can also help make one. He imagined two substances, which he called {% term "t-morphogen", "morphogens" %}, that react with each other and spread through the tissue at different speeds. Under the right conditions a tiny random bump in one of them does not fade: it grows, and the tissue settles into a regular pattern of high and low concentration {% cite "turing1952" %}. {% ref "fig-ink" %} sets the two cases side by side.
 
 {% termcard "t-morphogen", "morphogen", "https://doi.org/10.1098/rstb.1952.0012", "Turing (1952)" %}A substance whose concentration tells cells what to become. Turing's paper uses the word for the two reacting substances.{% endtermcard %}
 
 </div>
 
-## Reaction plus diffusion
+<figure id="fig-ink">
+<div data-island="turing" data-fig="ink">
+{% sketch "ink" %}
+<div class="fig-foot js-only"><button type="button" class="restart" data-action="pause">pause</button></div>
+</div>
+<figcaption>Left, one substance that only spreads: a bump flattens out. Right, two substances that react and spread at different speeds: small random bumps grow into a regular row. An illustration, not a simulation.</figcaption>
+</figure>
 
-The model writes down two things for each substance: how fast it is made or destroyed where it is, the <span class="t-word t-react">reaction</span>, and how fast it spreads to its neighbours, the <span class="t-word t-diff">diffusion</span>. For a substance <i>u</i> that reacts with a second one, <i>v</i>:
+In an animal, this would mean that two substances in the skin of the embryo lay down the marks before any hair or scale grows. Turing could not say which substances they might be, and in 1952 nobody could look for them.
+
+What he could do was write the idea down. Each substance gets two terms: how fast it is made or destroyed where it is, the <span class="t-word t-react">reaction</span>, and how fast it spreads to its neighbours, the <span class="t-word t-diff">diffusion</span>. For a substance <i>u</i> that reacts with a second one, <i>v</i>:
 
 <figure id="fig-rd">
 {% math %}
@@ -133,13 +76,15 @@ The model writes down two things for each substance: how fast it is made or dest
 <figcaption>The reaction-diffusion equation for one substance, with what each term means.</figcaption>
 </figure>
 
-The spreading term uses the {% term "t-laplacian", "Laplacian" %}, ∇²<i>u</i>. In a dip it is positive and fills the dip; on a peak it is negative and flattens the peak. Spreading on its own only evens things out, so a pattern also needs the reaction.
+The spreading term uses the {% term "t-laplacian", "Laplacian" %}, ∇²<i>u</i>. In a dip it is positive and fills the dip; on a peak it is negative and flattens the peak. Left alone, it would only smooth the skin out, which is why the reaction term has to push back.
 
 {% termcard "t-laplacian", "Laplacian", "https://www.khanacademy.org/math/multivariable-calculus/multivariable-derivatives/laplacian/v/laplacian-intuition", "Khan Academy" %}The difference between the average of a point's neighbours and the point itself. Diffusion moves each point toward that average.{% endtermcard %}
 
-## Activate near, inhibit far
+The equations allowed patterns, but they did not say what kind of chemistry would make one, and whether any of this happened in real embryos was debated for decades {% cite "kondo2010" %}. The first step toward a test was a rule simple enough to look for.
 
-In 1972 Alfred Gierer and Hans Meinhardt turned Turing's mathematics into a rule biologists could test. A pattern appears when one substance, the activator, boosts its own production and that of a second substance, the inhibitor, which suppresses the activator and spreads farther {% cite "gierer1972" %}.
+## Activate near, inhibit far <span class="when">1972</span>
+
+Twenty years later Alfred Gierer and Hans Meinhardt turned Turing's mathematics into such a rule. A pattern appears when one substance, the activator, boosts its own production and that of a second substance, the inhibitor, which suppresses the activator and spreads farther {% cite "gierer1972" %}.
 
 <dl>
 <dt class="has-doodle">{% doodle "creativity-idea-bulb" %}Activator</dt>
@@ -148,38 +93,41 @@ In 1972 Alfred Gierer and Hans Meinhardt turned Turing's mathematics into a rule
 <dd>Stops the activator. It spreads fast, so it reaches far.</dd>
 </dl>
 
-Picture a few fires in a dry forest, and firefighters who drive faster than the fire spreads. Each fire grows where it started, but the firefighters it calls arrive ahead of it and stop new fires nearby. The forest ends up with burned patches and gaps between them, at a distance set by how far the firefighters drive.
-
-{% ref "fig-activate" %} draws the same story for one line of tissue.
+Picture a few fires in a dry forest, and firefighters who drive faster than the fire spreads. Each fire grows where it started, but the firefighters it calls arrive ahead of it and stop new fires nearby. The forest ends up with burned patches and gaps between them, at a distance set by how far the firefighters drive. {% ref "fig-activate" %} draws the same story for one line of tissue.
 
 <figure id="fig-activate">
-<div class="sketch-box"><svg class="sketch" viewBox="0 0 760 196" role="img" aria-labelledby="ai-t ai-d" width="100%"><title id="ai-t">Activate near, inhibit far, in three steps</title><desc id="ai-d">Three panels: a small bump of activator; the bump grows tall and narrow while the inhibitor it makes spreads into a low, wide hump; beside the bump the inhibitor holds the activator down, and new bumps grow just beyond its reach.</desc><g><line x1="0" y1="156" x2="240" y2="156" stroke="var(--ink-faint)" stroke-width="1"/><polyline points="0.0,132.6 2.4,132.6 4.8,132.6 7.2,132.6 9.6,132.6 12.0,132.6 14.4,132.6 16.8,132.6 19.2,132.6 21.6,132.6 24.0,132.6 26.4,132.6 28.8,132.6 31.2,132.6 33.6,132.6 36.0,132.6 38.4,132.6 40.8,132.6 43.2,132.6 45.6,132.6 48.0,132.6 50.4,132.6 52.8,132.6 55.2,132.6 57.6,132.6 60.0,132.6 62.4,132.6 64.8,132.6 67.2,132.6 69.6,132.6 72.0,132.6 74.4,132.6 76.8,132.6 79.2,132.6 81.6,132.6 84.0,132.6 86.4,132.6 88.8,132.6 91.2,132.6 93.6,132.6 96.0,132.6 98.4,132.6 100.8,132.6 103.2,132.6 105.6,132.6 108.0,132.6 110.4,132.6 112.8,132.6 115.2,132.6 117.6,132.6 120.0,132.6 122.4,132.6 124.8,132.6 127.2,132.6 129.6,132.6 132.0,132.6 134.4,132.6 136.8,132.6 139.2,132.6 141.6,132.6 144.0,132.6 146.4,132.6 148.8,132.6 151.2,132.6 153.6,132.6 156.0,132.6 158.4,132.6 160.8,132.6 163.2,132.6 165.6,132.6 168.0,132.6 170.4,132.6 172.8,132.6 175.2,132.6 177.6,132.6 180.0,132.6 182.4,132.6 184.8,132.6 187.2,132.6 189.6,132.6 192.0,132.6 194.4,132.6 196.8,132.6 199.2,132.6 201.6,132.6 204.0,132.6 206.4,132.6 208.8,132.6 211.2,132.6 213.6,132.6 216.0,132.6 218.4,132.6 220.8,132.6 223.2,132.6 225.6,132.6 228.0,132.6 230.4,132.6 232.8,132.6 235.2,132.6 237.6,132.6 240.0,132.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="0.0,127.4 2.4,127.4 4.8,127.4 7.2,127.4 9.6,127.4 12.0,127.4 14.4,127.4 16.8,127.4 19.2,127.4 21.6,127.4 24.0,127.4 26.4,127.4 28.8,127.4 31.2,127.4 33.6,127.4 36.0,127.4 38.4,127.4 40.8,127.4 43.2,127.4 45.6,127.4 48.0,127.4 50.4,127.4 52.8,127.4 55.2,127.4 57.6,127.4 60.0,127.4 62.4,127.4 64.8,127.4 67.2,127.4 69.6,127.4 72.0,127.4 74.4,127.4 76.8,127.4 79.2,127.4 81.6,127.4 84.0,127.4 86.4,127.4 88.8,127.4 91.2,127.4 93.6,127.4 96.0,127.4 98.4,127.3 100.8,127.0 103.2,126.3 105.6,124.9 108.0,122.5 110.4,118.8 112.8,114.1 115.2,109.2 117.6,105.4 120.0,104.0 122.4,105.4 124.8,109.2 127.2,114.1 129.6,118.8 132.0,122.5 134.4,124.9 136.8,126.3 139.2,127.0 141.6,127.3 144.0,127.4 146.4,127.4 148.8,127.4 151.2,127.4 153.6,127.4 156.0,127.4 158.4,127.4 160.8,127.4 163.2,127.4 165.6,127.4 168.0,127.4 170.4,127.4 172.8,127.4 175.2,127.4 177.6,127.4 180.0,127.4 182.4,127.4 184.8,127.4 187.2,127.4 189.6,127.4 192.0,127.4 194.4,127.4 196.8,127.4 199.2,127.4 201.6,127.4 204.0,127.4 206.4,127.4 208.8,127.4 211.2,127.4 213.6,127.4 216.0,127.4 218.4,127.4 220.8,127.4 223.2,127.4 225.6,127.4 228.0,127.4 230.4,127.4 232.8,127.4 235.2,127.4 237.6,127.4 240.0,127.4" fill="none" stroke="var(--pen)" stroke-width="2.6"/><text x="120.0" y="180" text-anchor="middle">a bump starts</text></g><g><line x1="260" y1="156" x2="500" y2="156" stroke="var(--ink-faint)" stroke-width="1"/><polyline points="260.0,137.8 262.4,137.8 264.8,137.8 267.2,137.8 269.6,137.8 272.0,137.8 274.4,137.8 276.8,137.8 279.2,137.8 281.6,137.7 284.0,137.7 286.4,137.7 288.8,137.6 291.2,137.6 293.6,137.5 296.0,137.4 298.4,137.3 300.8,137.1 303.2,136.9 305.6,136.7 308.0,136.4 310.4,136.0 312.8,135.6 315.2,135.1 317.6,134.5 320.0,133.7 322.4,132.9 324.8,131.9 327.2,130.7 329.6,129.4 332.0,128.0 334.4,126.4 336.8,124.6 339.2,122.7 341.6,120.6 344.0,118.4 346.4,116.0 348.8,113.6 351.2,111.1 353.6,108.6 356.0,106.1 358.4,103.7 360.8,101.4 363.2,99.2 365.6,97.1 368.0,95.4 370.4,93.8 372.8,92.6 375.2,91.7 377.6,91.2 380.0,91.0 382.4,91.2 384.8,91.7 387.2,92.6 389.6,93.8 392.0,95.4 394.4,97.1 396.8,99.2 399.2,101.4 401.6,103.7 404.0,106.1 406.4,108.6 408.8,111.1 411.2,113.6 413.6,116.0 416.0,118.4 418.4,120.6 420.8,122.7 423.2,124.6 425.6,126.4 428.0,128.0 430.4,129.4 432.8,130.7 435.2,131.9 437.6,132.9 440.0,133.7 442.4,134.5 444.8,135.1 447.2,135.6 449.6,136.0 452.0,136.4 454.4,136.7 456.8,136.9 459.2,137.1 461.6,137.3 464.0,137.4 466.4,137.5 468.8,137.6 471.2,137.6 473.6,137.7 476.0,137.7 478.4,137.7 480.8,137.8 483.2,137.8 485.6,137.8 488.0,137.8 490.4,137.8 492.8,137.8 495.2,137.8 497.6,137.8 500.0,137.8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="260.0,140.4 262.4,140.4 264.8,140.4 267.2,140.4 269.6,140.4 272.0,140.4 274.4,140.4 276.8,140.4 279.2,140.4 281.6,140.4 284.0,140.4 286.4,140.4 288.8,140.4 291.2,140.4 293.6,140.4 296.0,140.4 298.4,140.4 300.8,140.4 303.2,140.4 305.6,140.4 308.0,140.4 310.4,140.4 312.8,140.4 315.2,140.4 317.6,140.4 320.0,140.4 322.4,140.4 324.8,140.4 327.2,140.4 329.6,140.4 332.0,140.4 334.4,140.4 336.8,140.4 339.2,140.4 341.6,140.4 344.0,140.4 346.4,140.4 348.8,140.4 351.2,140.4 353.6,140.4 356.0,140.4 358.4,140.3 360.8,139.9 363.2,138.5 365.6,135.0 368.0,127.2 370.4,112.9 372.8,91.8 375.2,67.2 377.6,46.9 380.0,39.0 382.4,46.9 384.8,67.2 387.2,91.8 389.6,112.9 392.0,127.2 394.4,135.0 396.8,138.5 399.2,139.9 401.6,140.3 404.0,140.4 406.4,140.4 408.8,140.4 411.2,140.4 413.6,140.4 416.0,140.4 418.4,140.4 420.8,140.4 423.2,140.4 425.6,140.4 428.0,140.4 430.4,140.4 432.8,140.4 435.2,140.4 437.6,140.4 440.0,140.4 442.4,140.4 444.8,140.4 447.2,140.4 449.6,140.4 452.0,140.4 454.4,140.4 456.8,140.4 459.2,140.4 461.6,140.4 464.0,140.4 466.4,140.4 468.8,140.4 471.2,140.4 473.6,140.4 476.0,140.4 478.4,140.4 480.8,140.4 483.2,140.4 485.6,140.4 488.0,140.4 490.4,140.4 492.8,140.4 495.2,140.4 497.6,140.4 500.0,140.4" fill="none" stroke="var(--pen)" stroke-width="2.6"/><text x="380.0" y="180" text-anchor="middle">it grows, the inhibitor spreads</text></g><g><line x1="520" y1="156" x2="760" y2="156" stroke="var(--ink-faint)" stroke-width="1"/><polyline points="520.0,123.7 522.4,122.1 524.8,120.4 527.2,118.9 529.6,117.4 532.0,116.0 534.4,114.8 536.8,113.7 539.2,112.9 541.6,112.2 544.0,111.8 546.4,111.7 548.8,111.8 551.2,112.1 553.6,112.6 556.0,113.4 558.4,114.3 560.8,115.4 563.2,116.5 565.6,117.8 568.0,119.1 570.4,120.3 572.8,121.5 575.2,122.6 577.6,123.6 580.0,124.4 582.4,124.9 584.8,125.3 587.2,125.4 589.6,125.3 592.0,124.8 594.4,124.1 596.8,123.2 599.2,121.9 601.6,120.5 604.0,118.8 606.4,116.9 608.8,114.8 611.2,112.6 613.6,110.3 616.0,108.1 618.4,105.8 620.8,103.6 623.2,101.4 625.6,99.5 628.0,97.8 630.4,96.3 632.8,95.1 635.2,94.2 637.6,93.7 640.0,93.5 642.4,93.7 644.8,94.2 647.2,95.1 649.6,96.3 652.0,97.8 654.4,99.5 656.8,101.4 659.2,103.6 661.6,105.8 664.0,108.1 666.4,110.3 668.8,112.6 671.2,114.8 673.6,116.9 676.0,118.8 678.4,120.5 680.8,121.9 683.2,123.2 685.6,124.1 688.0,124.8 690.4,125.3 692.8,125.4 695.2,125.3 697.6,124.9 700.0,124.4 702.4,123.6 704.8,122.6 707.2,121.5 709.6,120.3 712.0,119.1 714.4,117.8 716.8,116.5 719.2,115.4 721.6,114.3 724.0,113.4 726.4,112.6 728.8,112.1 731.2,111.8 733.6,111.7 736.0,111.8 738.4,112.2 740.8,112.9 743.2,113.7 745.6,114.8 748.0,116.0 750.4,117.4 752.8,118.9 755.2,120.4 757.6,122.1 760.0,123.7" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 4"/><polyline points="520.0,143.0 522.4,143.0 524.8,142.9 527.2,142.7 529.6,141.8 532.0,139.6 534.4,134.6 536.8,125.4 539.2,111.8 541.6,96.1 544.0,83.1 546.4,78.0 548.8,83.1 551.2,96.1 553.6,111.8 556.0,125.4 558.4,134.6 560.8,139.6 563.2,141.8 565.6,142.7 568.0,142.9 570.4,143.0 572.8,143.0 575.2,143.0 577.6,143.0 580.0,143.0 582.4,143.0 584.8,143.0 587.2,143.0 589.6,143.0 592.0,143.0 594.4,143.0 596.8,143.0 599.2,143.0 601.6,143.0 604.0,143.0 606.4,143.0 608.8,143.0 611.2,143.0 613.6,143.0 616.0,143.0 618.4,142.9 620.8,142.5 623.2,141.1 625.6,137.6 628.0,129.8 630.4,115.5 632.8,94.4 635.2,69.8 637.6,49.5 640.0,41.6 642.4,49.5 644.8,69.8 647.2,94.4 649.6,115.5 652.0,129.8 654.4,137.6 656.8,141.1 659.2,142.5 661.6,142.9 664.0,143.0 666.4,143.0 668.8,143.0 671.2,143.0 673.6,143.0 676.0,143.0 678.4,143.0 680.8,143.0 683.2,143.0 685.6,143.0 688.0,143.0 690.4,143.0 692.8,143.0 695.2,143.0 697.6,143.0 700.0,143.0 702.4,143.0 704.8,143.0 707.2,143.0 709.6,143.0 712.0,142.9 714.4,142.7 716.8,141.8 719.2,139.6 721.6,134.6 724.0,125.4 726.4,111.8 728.8,96.1 731.2,83.1 733.6,78.0 736.0,83.1 738.4,96.1 740.8,111.8 743.2,125.4 745.6,134.6 748.0,139.6 750.4,141.8 752.8,142.7 755.2,142.9 757.6,143.0 760.0,143.0" fill="none" stroke="var(--pen)" stroke-width="2.6"/><path d="M640.0 22 H733.6 M640.0 18 V26 M733.6 18 V26" stroke="var(--ink)" stroke-width="1.3" fill="none"/><text x="686.8" y="16" text-anchor="middle" class="hand">reach</text><text x="640.0" y="180" text-anchor="middle">new bumps, one reach away</text></g></svg></div>
-<figcaption>Activate near, inhibit far: the activator (solid) makes a bump and the inhibitor (dashed), which spreads wider. Beside the bump the inhibitor wins; just beyond its reach the activator can start again, so the bumps end up evenly spaced. A sketch, not a simulation.</figcaption>
+<div data-island="turing" data-fig="activate">
+{% sketch "activate" %}
+<ol class="anim-steps"><li>A small bump of activator starts.</li><li>It grows, and the inhibitor it makes spreads wider.</li><li>New bumps grow one reach away, where the inhibitor fades.</li></ol>
+<div class="fig-foot js-only"><button type="button" class="restart" data-action="pause">pause</button></div>
+</div>
+<figcaption>Activate near, inhibit far on one line of tissue: the activator (solid) and the inhibitor it makes (dashed), which spreads wider. An illustration, not a simulation.</figcaption>
 </figure>
 
-In 1984 D. A. Young reduced the rule to a grid of pigment cells, each either on or off. An "on" cell helps the cells close to it and holds back the cells in a ring farther out; the model has no explicit diffusion, only the two distances {% cite "young1984" %}. Changing how strong the hold-back is moves the pattern from mostly dark, through stripes, to spots {% cite "young1984" %}. In {% ref "fig-young" %} one cell's disc and ring are drawn over the skin at the same scale.
+In this picture a stripe is a burned patch, and the distance from one stripe to the next tells you how far the inhibitor reaches. A rule like this is easy to state and hard to imagine on a whole body, and the quickest way to see what it does is to run it.
+
+## Trying it on a computer <span class="when">1984 to 1993</span>
+
+In 1984 D. A. Young cut the rule down to a grid of pigment cells, each either on or off. An "on" cell helps the cells close to it and holds back the cells in a ring farther out; the model has no explicit diffusion, only the two distances {% cite "young1984" %}. Changing how strong the hold-back is moves the pattern from mostly dark, through stripes, to spots {% cite "young1984" %}. Each square of the grid is a pigment cell, and {% ref "fig-young" %} draws one cell's disc and ring over the skin at the same scale.
 
 <figure id="fig-young">
 <div class="taped lab" data-island="turing" data-fig="young">
 <p class="question">What do the inhibitor's reach and strength do?</p>
 <ol class="fig-steps js-only">
-<li><span>Set how far the inhibitor reaches.</span><label class="slider">reach<input type="range" data-p="reach" min="3" max="10" step="0.5" value="6"><output data-val="reach">6 cells</output></label></li>
-<li><span>Set how strong it is.</span><label class="slider">strength<input type="range" data-p="strength" min="0.6" max="2" step="0.05" value="1"><output data-val="strength">1.00</output></label></li>
+<li><label class="slider">reach<input type="range" data-p="reach" min="3" max="10" step="0.5" value="6"><output data-val="reach">6 cells</output></label></li>
+<li><label class="slider">strength<input type="range" data-p="strength" min="0.6" max="2" step="0.05" value="1"><output data-val="strength">1.00</output></label></li>
 </ol>
 <div class="stage young">
-<div class="pane"><div class="pane-name">a patch of skin, with one cell's rule on top</div><div class="layers"><canvas class="patch" width="96" height="96" aria-label="A patch of skin: dark cells are on, light cells are off"></canvas><canvas class="rule" width="576" height="576" aria-hidden="true"></canvas></div></div>
+<div class="pane"><div class="layers"><canvas class="patch" width="96" height="96" aria-label="A patch of skin: dark cells are on, light cells are off"></canvas><canvas class="rule" width="576" height="576" aria-hidden="true"></canvas></div></div>
 </div>
-<p class="legend">white square: one cell · blue disc: the cells it helps · red ring: the cells it holds back · point at the skin to move it</p>
-<div class="fig-foot js-only"><output aria-live="polite">Move a slider.</output></div>
+<ul class="legend"><li>white square: one cell</li><li>blue disc: the cells it helps</li><li>red ring: the cells it holds back</li><li>point at the skin to move it</li></ul>
 </div>
-<figcaption>Young's model on a patch of 96 by 96 cells whose edges wrap around, twelve rounds from the same random start each time. Without JavaScript the figure does not run.</figcaption>
+<figcaption>Young's model on a patch of 96 by 96 cells whose edges wrap around, twelve rounds from the same random start each time.</figcaption>
 </figure>
 
 {% mnote %}Strength here is the ring's total hold-back against the disc's total help, so moving the reach changes the spacing and leaves the shape alone.{% endmnote %}
 
-## A model you can run
-
-The Gray-Scott model is a small chemical caricature with two substances, <i>u</i> and <i>v</i>, that John Pearson explored on a computer in 1993 {% cite "pearson1993" %}. <i>u</i> is fed into the dish at a rate <span class="t-word t-feed"><i>F</i></span>; <i>v</i> turns <i>u</i> into more <i>v</i>, and is removed at a rate <i>F</i> + <span class="t-word t-kill"><i>k</i></span>. Two numbers, <i>F</i> and <i>k</i>, decide almost everything: Pearson mapped them and found spots that divide, stripes, mazes, waves and spirals {% cite "pearson1993" %}. In {% ref "fig-dish" %} you move <i>F</i> and <i>k</i> on his map.
+Young's rule draws marks. A chemical model shows how many kinds of mark two substances can draw. In the Gray-Scott model, which John Pearson explored on a computer in 1993, <i>u</i> is fed into the dish at a rate <span class="t-word t-feed"><i>F</i></span>; <i>v</i> turns <i>u</i> into more <i>v</i>, and is removed at a rate <i>F</i> + <span class="t-word t-kill"><i>k</i></span> {% cite "pearson1993" %}. Two numbers, <i>F</i> and <i>k</i>, decide almost everything: Pearson mapped them and found spots that divide, stripes, mazes, waves and spirals {% cite "pearson1993" %}. In {% ref "fig-dish" %} you move <i>F</i> and <i>k</i> on his map.
 
 <figure id="fig-dish">
 <div class="taped lab" data-island="turing" data-fig="dish">
@@ -209,56 +157,109 @@ The Gray-Scott model is a small chemical caricature with two substances, <i>u</i
 </div>
 <div class="fig-foot js-only"><output aria-live="polite">This is "spots". Click another named point on the map, or drag the marker.</output><button type="button" class="restart" data-action="pause">pause</button></div>
 </div>
-<figcaption>Gray-Scott in the browser, 160 by 160 cells, with Karl Sims' settings. The named points on the map are from Pearson's map. The simulation stops when the figure leaves the screen.</figcaption>
+<figcaption>Gray-Scott in the browser, 160 by 160 cells, with Karl Sims' settings. The named points on the map are from Pearson's map.</figcaption>
 </figure>
 
 {% mnote %}Strictly, many Gray-Scott patterns are not Turing patterns: Pearson notes that, with the spreading speeds he used, the model has no stable ones, though the ingredients are the same.{% endmnote %}
 
 <figure id="fig-wain-play" class="cartoon wide">
 <img src="/assets/img/cat-stripes-turing/wain-at-the-play.webp" alt="A theatre box full of cats in bows and frills, all staring wide-eyed at the stage." width="900" height="563" loading="lazy">
-<figcaption>The audience after ten minutes in front of the dish. Louis Wain, "At the Play. An exciting moment", Raphael Tuck postcard, 1906, <a href="https://commons.wikimedia.org/wiki/File:Louis_Wain_Cats_at_the_play.jpg">Wikimedia Commons</a>, public domain.</figcaption>
+<figcaption>The audience after ten minutes in front of the dish. Louis Wain, "At the Play. An exciting moment", 1906 {% cite "img-wain-play" %}.</figcaption>
 </figure>
 
-## Turing patterns in nature
+A screen full of stripes shows that the rule can draw them. It does not show that animals use it. For that, the model has to predict something about real animals that could turn out to be wrong.
 
-Reaction-diffusion has been proposed, and in some cases tested, for patterns well beyond coats.
+## Predictions on animals <span class="when">1981 to 1988</span>
 
-<figure id="fig-nature">
+James Murray made such predictions. In 1981 he proposed that one reaction-diffusion system could lay down the coat markings of many mammals {% cite "murray1981" %}, and in 1988 he explained the idea to a general audience, in an article whose title echoes Kipling's: "How the leopard gets its spots" {% cite "murray1988" %}. In his model the same chemistry gives different patterns on bodies of different size and shape.
+
+The first prediction is about size. On a very small body the pattern has no room to form. Small animals such as the mouse are uniform, mid-sized ones such as the leopard are patterned, and very large ones such as the elephant are uniform again {% cite "murray1988" %} ({% ref "fig-size" %}).
+
+<figure id="fig-size">
+{% sketch "size" %}
+<figcaption>Murray's size rule: the same chemistry leaves a small body plain, covers a middle-sized one in marks and leaves a very large one even again. A sketch after Murray (1988).</figcaption>
+</figure>
+
+The second is about shape, and it is the one you can check on a cat. When a spotted surface gets thin enough, the spots turn into stripes running around it. So a spotted animal can have a striped tail, but a striped animal cannot have a spotted tail {% cite "murray1988" %}. The leopard's spots reach almost to the tip of its tail, the cheetah has rings at the end of its tail, and the genet's tail is ringed all along {% cite "murray1988" %} ({% ref "fig-tails" %}).
+
+<figure id="fig-tails">
 <div class="gallery">
-<div><img src="/assets/img/cat-stripes-turing/angelfish.webp" alt="A young emperor angelfish, dark blue with white curved rings." width="800" height="533" loading="lazy"><p class="photo-cap">Young emperor angelfish. Vic Brincat, <a href="https://commons.wikimedia.org/wiki/File:Pomacanthus_imperator_juvenile.jpg">Wikimedia Commons</a>, CC BY 2.0.</p></div>
-<div><img src="/assets/img/cat-stripes-turing/shell.webp" alt="A textile cone shell covered in white triangles on a brown net." width="800" height="600" loading="lazy"><p class="photo-cap">Textile cone shell. Jan Delsing, <a href="https://commons.wikimedia.org/wiki/File:Conus_textile_010.jpg">Wikimedia Commons</a>, public domain.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/leopard.webp" alt="A leopard walking on a rock, its tail curled up, spotted almost to the tip." width="960" height="640" loading="lazy"><p class="photo-cap">Leopard {% cite "img-leopard" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/cheetah.webp" alt="A cheetah stretching on dry ground; its spotted tail ends in dark rings." width="960" height="640" loading="lazy"><p class="photo-cap">Cheetah {% cite "img-cheetah" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/genet.webp" alt="A spotted genet on a branch, its long tail hanging down in black and white rings." width="960" height="1280" loading="lazy"><p class="photo-cap">Common genet {% cite "img-genet" %}.</p></div>
 </div>
-<figcaption>Two patterns studied as reaction-diffusion.</figcaption>
+<figcaption>Murray's tail rule on three animals: spots almost to the tip on the leopard, rings at the end on the cheetah, rings all along on the genet.</figcaption>
 </figure>
 
-<dl>
-<dt>Angelfish</dt>
-<dd>In <i>Pomacanthus</i>, new stripes appear between the old ones as the fish grows, as a model on a growing body predicts {% cite "kondo1995" %}.</dd>
-<dt>Sea shells</dt>
-<dd>A shell grows at its edge, so its pattern is a record in time of a reaction along that edge {% cite "meinhardt1995" %}.</dd>
-<dt>Hair follicles</dt>
-<dd>In mice, the molecules WNT and DKK, an activator and its inhibitor, set how far apart follicles grow {% cite "sick2006" %}.</dd>
-<dt>Fingers</dt>
-<dd>A network of three signals, Bmp, Sox9 and Wnt, patterns the digits {% cite "raspopovic2014" %}.</dd>
-</dl>
-
-In a review in 2010, Shigeru Kondo and Takashi Miura called reaction-diffusion a standard among theories of biological pattern, and noted that many experimental biologists still did not accept it {% cite "kondo2010" %}.
-
-## Size and shape matter
-
-In 1981 James Murray proposed that one reaction-diffusion system could lay down the coat markings of many mammals {% cite "murray1981" %}, and in 1988 he explained the idea to a general audience {% cite "murray1988" %}. In his model the same chemistry gives different patterns on bodies of different size and shape:
-
-- On a very small body no pattern forms. Small animals such as the mouse are uniform, mid-sized ones such as the leopard are patterned, and very large ones such as the elephant are uniform again {% cite "murray1988" %}.
-- When a spotted surface gets thin enough, the spots turn into stripes. So a spotted animal can have a striped tail, but a striped animal cannot have a spotted tail. The leopard's spots reach almost to the tip of its tail, the cheetah and the jaguar have striped tail ends, and the genet's tail is striped all along {% cite "murray1988" %}. The cat in {% ref "fig-mackerel" %} has rings on its tail too.
+The tabby in {% ref "fig-mackerel" %} follows the rule too: stripes on the body and rings toward the end of the tail. {% ref "fig-tail" %} runs Young's rule from {% ref "fig-young" %} on a tail that narrows, and the rings appear where the tail gets thin.
 
 <figure id="fig-tail">
 <div class="taped"><img src="/assets/img/cat-stripes-turing/tail-young.png" alt="A tail drawn from the side, wide at the base on the left and narrowing to a tip on the right: round dark spots on the wide part, then bands across the tail toward the tip." width="908" height="130" loading="lazy"></div>
-<figcaption>Young's rule from {% ref "fig-young" %} on a tail that narrows, base on the left: spots where the tail is wide, rings once it is only a few spots around. The tail is computed as a tube whose cells wrap around, and seen from one side; <code>tools/tail-young.py</code> makes the image.</figcaption>
+<figcaption>Young's rule from {% ref "fig-young" %} on a tail that narrows, base on the left: spots where the tail is wide, rings once it is only a few spots around. The tail is computed as a tube whose cells wrap around, and seen from one side.</figcaption>
 </figure>
 
-## What the cat's genes say
+These predictions fit, but fitting is not proof: another mechanism might draw the same tails. What was still missing was a pattern caught while it formed.
 
-Cat genetics now gives the model real molecules to point at.
+## Caught in living things <span class="when">1995 to 2017</span>
+
+In 1995 Shigeru Kondo and Asai began their paper by saying that biology still had "no conclusive experimental evidence" for a reaction-diffusion system {% cite "kondo1995" %}. They found a way to look for one in an animal whose pattern keeps moving.
+
+A mammal's coat pattern is laid down early and then simply grows with the animal, the way a drawing on a balloon grows as you blow it up {% cite "kondo1995" %}. The stripes of the angelfish <i>Pomacanthus</i> do not. As the fish grows, they rearrange, and the gaps between them stay the same {% cite "kondo1995" %}. A fixed drawing cannot do that; a pattern that is being drawn all the time can ({% ref "fig-fish" %}).
+
+<figure id="fig-fish">
+{% sketch "fish" %}
+<figcaption>What growth does to a pattern. A mammal's marks enlarge with the body; an angelfish keeps the spacing between its stripes by adding and rearranging them. A sketch after Kondo and Asai (1995).</figcaption>
+</figure>
+
+Kondo and Asai ran a Turing model on a growing fish and compared it with real ones. The simulation predicted how the stripes would rearrange next, and the fish did the same, which, they wrote, strongly suggests a reaction-diffusion wave behind the pattern {% cite "kondo1995" %}. The emperor angelfish, one of the species in the genus, changes so much as it grows that an 1873 plate gives the young and the adult two different names ({% ref "fig-angelfish" %}).
+
+<figure id="fig-angelfish" class="cartoon">
+<img src="/assets/img/cat-stripes-turing/angelfish-1873.webp" alt="A colour plate of two angelfish: above, a small dark fish with white curved rings; below, a large yellow fish with many thin blue stripes." width="960" height="1084" loading="lazy">
+<figcaption>The young (above) and the adult (below) emperor angelfish look so different that this plate from 1873 gives them two names, <i>Holacanthus nicobariensis</i> and <i>H. imperator</i>. Both are <i>Pomacanthus imperator</i> {% cite "img-angelfish" %}.</figcaption>
+</figure>
+
+Over the next two decades the same kind of test was run on other animals. Each one starts from something the model predicts and checks it in the living tissue ({% ref "tab-tests" %}).
+
+<figure id="tab-tests" data-kind="table">
+<div class="table-wrap"><table>
+<thead><tr><th>Animal</th><th>What the model said</th><th>What was done</th><th>What was seen</th></tr></thead>
+<tbody>
+<tr><td>Angelfish, 1995</td><td>stripes keep their spacing as the body grows</td><td>growing fish compared with a simulation</td><td>the simulation predicted the next rearrangements {% cite "kondo1995" %}</td></tr>
+<tr><td>Mouse hair, 2006</td><td>more inhibitor, fewer follicles</td><td>mice made extra DKK, an inhibitor of WNT</td><td>follicles more widely spaced, as the WNT and DKK model predicted {% cite "sick2006" %}</td></tr>
+<tr><td>Zebrafish, 2009</td><td>near and far effects of opposite sign</td><td>pigment cells killed by laser in one small area</td><td>the stripes grew back; black and yellow cells push each other away up close, but black cells need yellow ones farther off {% cite "nakamasu2009" %}</td></tr>
+<tr><td>Mouse fingers, 2014</td><td>a network of three signals spaces the digits</td><td>experiments combined with a computer model</td><td>the model reproduced the activity of the gene <i>Sox9</i> in normal and in altered limbs {% cite "raspopovic2014" %}</td></tr>
+<tr><td>Lizard scales, 2017</td><td>reaction-diffusion on scaly skin acts like an on-off grid</td><td>scale colours followed for four years</td><td>each scale switches between green and black by a rule on its neighbours {% cite "manukyan2017" %}</td></tr>
+</tbody>
+</table></div>
+<figcaption>Tests of the reaction-diffusion idea in living animals. The cat comes in the next section.</figcaption>
+</figure>
+
+Two of these rows changed what "substance" means. In zebrafish there was no pair of molecules to find: the activator and the inhibitor are the pigment cells themselves, which help or block each other depending on distance, and that network has the properties a Turing pattern needs {% cite "nakamasu2009" %}. In the ocellated lizard the working unit is a whole scale. Each one is green or black and changes colour according to its neighbours, the same kind of on-off grid that Young had drawn in 1984, and the authors showed how such a grid comes out of a reaction-diffusion system when skin thickness varies from scale to scale {% cite "manukyan2017" %}. {% ref "fig-living" %} shows the lizard young and grown, beside the zebrafish.
+
+<figure id="fig-living">
+<div class="gallery" style="grid-template-columns: repeat(2, 1fr)">
+<div><img src="/assets/img/cat-stripes-turing/lizard-young.webp" alt="A young ocellated lizard on gravel, brown with rows of pale spots." width="960" height="638" loading="lazy"><p class="photo-cap">Young ocellated lizard {% cite "img-lizard-young" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/lizard-adult.webp" alt="An adult ocellated lizard on white, green with a maze of black scales." width="960" height="640" loading="lazy"><p class="photo-cap">Adult ocellated lizard {% cite "img-lizard-adult" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/zebrafish.webp" alt="A zebrafish from the side, with dark blue and pale gold stripes along its body." width="960" height="375" loading="lazy"><p class="photo-cap">Zebrafish {% cite "img-zebrafish" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/shell.webp" alt="A textile cone shell covered in white triangles on a brown net." width="800" height="600" loading="lazy"><p class="photo-cap">Textile cone shell {% cite "img-shell" %}.</p></div>
+</div>
+<figcaption>More patterns studied as reaction-diffusion: the lizard as a young animal and as an adult, the zebrafish, and a cone shell, the subject of a whole book of models by Meinhardt {% cite "meinhardt1995" %}.</figcaption>
+</figure>
+
+By 2010 Kondo and Takashi Miura could write that a number of compelling examples had "gradually alleviated much of the skepticism" {% cite "kondo2010" %}. Each example had found its own activator and inhibitor: molecules in a mouse's skin, cells in a fish, scales in a lizard. For the cat, that left a concrete question: which molecules?
+
+## The cat's genes <span class="when">2012 to 2025</span>
+
+A cat is a hard animal to catch in the act, because its stripes are decided in the fetus. Kaelin, Barsh and their colleagues came at it from two sides: cats whose patterns differ, and the skin of cat fetuses.
+
+In 2012 they found the gene behind the difference between a mackerel tabby, with narrow stripes, and a blotched tabby, with wide swirls: <i>Taqpep</i> {% cite "kaelin2012" %}. Looking across 31 other species of cat, they found that the same gene causes the king cheetah, a rare cheetah whose spots run together into blotches and stripes {% cite "kaelin2012" %} ({% ref "fig-king" %}). A second gene, <i>Edn3</i>, is made where the dark marks will be. They proposed two stages: <i>Taqpep</i> helps set a periodic pre-pattern while the skin develops, and <i>Edn3</i> later turns it into dark hair {% cite "kaelin2012" %}.
+
+<figure id="fig-king" class="cartoon wide">
+<img src="/assets/img/cat-stripes-turing/king-cheetah.webp" alt="A king cheetah walking on red earth: instead of round spots, its coat has thick black blotches and three stripes down the back." width="960" height="618" loading="lazy">
+<figcaption>A king cheetah: the same species as the cheetah in {% ref "fig-tails" %}, with a change in <i>Taqpep</i> {% cite "img-king" %}.</figcaption>
+</figure>
+
+In 2021 they looked at the pre-pattern itself. In the skin of cat fetuses, before any hair, they saw stripe-like changes in the thickness of the skin, and before those, a pattern of gene activity {% cite "kaelin2021" %}. At its centre is <i>Dkk4</i>, which makes an inhibitor of WNT signalling; cats with a broken copy have ticked coats, with no stripes on the body {% cite "kaelin2021" %}. They found molecules there that act together as activators and inhibitors, as Turing's theory expects, and suggest that a similar mechanism spaces hair follicles, the system tested in mice in 2006 {% cite "kaelin2021, sick2006" %}. In their words, the results bring "molecular understanding to how the leopard got its spots" {% cite "kaelin2021" %}.
 
 <figure id="tab-genes" data-kind="table">
 <div class="table-wrap"><table>
@@ -274,26 +275,28 @@ Cat genetics now gives the model real molecules to point at.
 
 <figure id="fig-coats">
 <div class="gallery">
-<div><img src="/assets/img/cat-stripes-turing/blotched.webp" alt="Close-up of a blotched tabby's side: a dark round blotch circled by a wide dark ring, like a target." width="1000" height="691" loading="lazy"><p class="photo-cap">Blotched: the "bullseye" on the side. ContraCircuit, <a href="https://commons.wikimedia.org/wiki/File:Blotched_tabby_bullseye.jpg">Wikimedia Commons</a>, CC0.</p></div>
-<div><img src="/assets/img/cat-stripes-turing/ticked.webp" alt="Two Abyssinian kittens in a green blanket, their coats an even ticked brown with no stripes on the body." width="1000" height="627" loading="lazy"><p class="photo-cap">Ticked: Abyssinian kittens. Aleksandr Markin, <a href="https://commons.wikimedia.org/wiki/File:Abyssinian_cat_(8435140773).jpg">Wikimedia Commons</a>, CC BY-SA 2.0.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/blotched.webp" alt="Close-up of a blotched tabby's side: a dark round blotch circled by a wide dark ring, like a target." width="1000" height="691" loading="lazy"><p class="photo-cap">Blotched: the "bullseye" on the side {% cite "img-blotched" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/ticked.webp" alt="Two Abyssinian kittens in a green blanket, their coats an even ticked brown with no stripes on the body." width="1000" height="627" loading="lazy"><p class="photo-cap">Ticked: Abyssinian kittens {% cite "img-ticked" %}.</p></div>
 </div>
 <figcaption>Taqpep changed in the first cat, Dkk4 in the second. Compare both with the mackerel in {% ref "fig-mackerel" %}.</figcaption>
 </figure>
 
-The pattern forms in two stages {% cite "kaelin2012, kaelin2021" %}. First, in the fetal skin, before there is hair, a periodic pre-pattern appears: regions of thicker skin where certain genes are active. Kaelin and colleagues found molecules there that act together as activators and inhibitors, as Turing's theory expects, with Dkk4 among them {% cite "kaelin2021" %}. Later, the hair follicles in the marked regions make dark pigment, through Edn3 {% cite "kaelin2012" %}. {% ref "fig-stages" %} draws them in three panels from one run of the dish's model.
+## So how does a cat get its stripes?
+
+Early in the fetus, before there is any fur, signals in the skin, among them WNT and its inhibitor Dkk4, settle into a periodic pre-pattern, the way an activator and an inhibitor do in Turing's and Gierer and Meinhardt's models {% cite "kaelin2021" %}. <i>Taqpep</i> shapes that pre-pattern; change it and narrow stripes become blotches {% cite "kaelin2012" %}. Later the hair follicles in the marked regions switch on <i>Edn3</i> and grow dark hair {% cite "kaelin2012" %}. Then the kitten grows, and its stripes grow with it, enlarged rather than redrawn, unlike the angelfish's {% cite "kondo1995" %}. {% ref "fig-stages" %} draws the two stages.
 
 <figure id="fig-stages">
-<div class="taped" data-island="turing" data-fig="stages">
-<div class="panels3">
-<div class="pane"><div class="pane-name">fetal skin: the pre-pattern</div><canvas width="240" height="160" aria-label="Skin with darker bands where the pre-pattern is high"></canvas></div>
-<div class="pane"><div class="pane-name">follicles: Edn3 on or off</div><canvas width="240" height="160" aria-label="A grid of follicles; the ones on the dark bands are filled"></canvas></div>
-<div class="pane"><div class="pane-name">fur: dark or light hair</div><canvas width="240" height="160" aria-label="Short hair strokes, dark on the bands and light elsewhere"></canvas></div>
+<div class="taped" data-island="turing" data-fig="stages" data-cycle>
+<div class="pane stage-cycle"><div class="layers"><canvas width="240" height="160" aria-label="Fetal skin with darker bands where the pre-pattern is high"></canvas><canvas width="240" height="160" aria-label="A grid of follicles; the ones on the dark bands are filled"></canvas><canvas width="240" height="160" aria-label="Short hair strokes, dark on the bands and light elsewhere"></canvas></div></div>
+<ol class="anim-steps"><li>Fetal skin, before any hair: signals leave a periodic pre-pattern.</li><li>The follicles on the marked regions switch on Edn3.</li><li>Those follicles grow dark hair, the others light.</li></ol>
+<div class="fig-foot js-only"><button type="button" class="restart" data-action="pause">pause</button></div>
 </div>
-</div>
-<figcaption>The two stages of a tabby coat, after Kaelin and colleagues: in the fetal skin, signals such as WNT and its inhibitor Dkk4 leave a periodic pre-pattern; later the follicles in the marked regions switch on Edn3 and make dark hair. The pre-pattern is drawn from the dish's model with stripes stretched one way. Without JavaScript the panels are empty.</figcaption>
+<figcaption>The two stages of a tabby coat, after Kaelin and colleagues: in the fetal skin, signals such as WNT and its inhibitor Dkk4 leave a periodic pre-pattern; later the follicles in the marked regions switch on Edn3 and make dark hair. The pre-pattern is drawn from the dish's model with stripes stretched one way.</figcaption>
 </figure>
 
-## The rest of the coat
+That covers the tabby pattern. The rest of a cat's coat comes from mechanisms that have nothing to do with Turing.
+
+## Not Turing: the rest of the coat
 
 Three other features of a cat's coat come from mechanisms unrelated to Turing's:
 
@@ -308,8 +311,8 @@ Three other features of a cat's coat come from mechanisms unrelated to Turing's:
 
 <figure id="fig-rest">
 <div class="gallery">
-<div><img src="/assets/img/cat-stripes-turing/orange-and-tabby.webp" alt="An orange tabby and a brown tabby walking side by side on a paved path." width="1000" height="613" loading="lazy"><p class="photo-cap">Orange and brown, both tabby. Laitche, <a href="https://commons.wikimedia.org/wiki/File:Tabby_cats_of_%C5%8Cizumi_Ryokuchi_Park,_January_2019_-_8816.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.</p></div>
-<div><img src="/assets/img/cat-stripes-turing/calico.webp" alt="A calico cat in tall grass, with patches of black, orange and white." width="722" height="1000" loading="lazy"><p class="photo-cap">Calico. Serena, <a href="https://commons.wikimedia.org/wiki/File:Calico_cat_named_Iris-zenera-04.jpg">Wikimedia Commons</a>, CC BY-SA 2.0.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/orange-and-tabby.webp" alt="An orange tabby and a brown tabby walking side by side on a paved path." width="1000" height="613" loading="lazy"><p class="photo-cap">Orange and brown, both tabby {% cite "img-orange" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/calico.webp" alt="A calico cat in tall grass, with patches of black, orange and white." width="722" height="1000" loading="lazy"><p class="photo-cap">Calico {% cite "img-calico" %}.</p></div>
 </div>
 <figcaption>Orange comes from one gene; calico patches from X inactivation, the white from KIT.</figcaption>
 </figure>
@@ -326,23 +329,25 @@ Each of the three settings below matches one mechanism from this post. The strip
 <div class="composer">
 <canvas class="sim cat" width="480" height="480" aria-label="Your cat"></canvas>
 <div>
-<div class="layer"><p><b>Colour</b>black or orange pigment; grey is a diluted black; tortoiseshell is the X mosaic, not Turing</p><div class="ctrl-options" role="group" aria-label="Colour"><button type="button" data-color="black" aria-pressed="true"><span class="swatch" style="background:#1f1b18"></span>black</button><button type="button" data-color="grey" aria-pressed="false"><span class="swatch" style="background:#545c66"></span>grey</button><button type="button" data-color="orange" aria-pressed="false"><span class="swatch" style="background:#b4561e"></span>orange</button><button type="button" data-color="tortie" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#1f1b18 50%,#b4561e 50%)"></span>tortoiseshell</button></div></div>
-<div class="layer"><p><b>Tabby</b>reaction-diffusion; Taqpep and Dkk4 change it</p><div class="ctrl-options" role="group" aria-label="Tabby pattern"><button type="button" data-pattern="mackerel" aria-pressed="true">mackerel</button><button type="button" data-pattern="blotched" aria-pressed="false">blotched</button><button type="button" data-pattern="spotted" aria-pressed="false">spotted</button><button type="button" data-pattern="ticked" aria-pressed="false">ticked</button></div></div>
-<div class="layer"><p><b>White</b>KIT; not Turing</p><label class="slider">white<input type="range" data-p="white" min="0" max="1" step="0.05" value="0"><output>0%</output></label></div>
+<div class="layer"><b>Colour</b><div><div class="ctrl-options" role="group" aria-label="Colour"><button type="button" data-color="black" aria-pressed="true"><span class="swatch" style="background:#1f1b18"></span>black</button><button type="button" data-color="grey" aria-pressed="false"><span class="swatch" style="background:#545c66"></span>grey</button><button type="button" data-color="orange" aria-pressed="false"><span class="swatch" style="background:#b4561e"></span>orange</button><button type="button" data-color="tortie" aria-pressed="false"><span class="swatch" style="background:linear-gradient(90deg,#1f1b18 50%,#b4561e 50%)"></span>tortoiseshell</button></div><p>black or orange pigment; grey is a diluted black; tortoiseshell is the X mosaic, not Turing</p></div></div>
+<div class="layer"><b>Tabby</b><div><div class="ctrl-options" role="group" aria-label="Tabby pattern"><button type="button" data-pattern="mackerel" aria-pressed="true">mackerel</button><button type="button" data-pattern="blotched" aria-pressed="false">blotched</button><button type="button" data-pattern="spotted" aria-pressed="false">spotted</button><button type="button" data-pattern="ticked" aria-pressed="false">ticked</button></div><p>reaction-diffusion; Taqpep and Dkk4 change it</p></div></div>
+<div class="layer"><b>White</b><div><label class="slider">white<input type="range" data-p="white" min="0" max="1" step="0.05" value="0"><output>0%</output></label><p>KIT; not Turing</p></div></div>
 </div>
 </div>
 <div class="fig-foot js-only"><output aria-live="polite">Your cat: black, mackerel tabby.</output><button type="button" class="restart" data-action="random">surprise me</button><button type="button" class="restart" data-action="save">save as image</button></div>
 </div>
-<figcaption>The cat composer. The address bar keeps your settings, so a link brings the same cat back; the image is made in your browser. Without JavaScript the composer does not run.</figcaption>
+<figcaption>The cat composer. A link to the page keeps your settings.</figcaption>
 </figure>
 
-## Limits
+## What is still open
 
-The model in this post is a caricature. Real skin has many interacting molecules, cells that move, and a body that grows and curves while the pattern forms; <i>u</i> and <i>v</i> stand for none of them in particular. Simple two-substance models are hard to match to real molecules, which is part of why the idea took decades to be accepted {% cite "kondo2010" %}. What it keeps is the logic: activation near, inhibition far, and a spacing set by the chemistry alone.
+The models in this post are caricatures. Real skin has many interacting molecules, cells that move, and a body that grows and curves while the pattern forms; <i>u</i> and <i>v</i> stand for none of them in particular. Simple two-substance models are hard to match to real molecules, which is part of why the idea took decades to be accepted {% cite "kondo2010" %}.
+
+The picture has also grown more complicated since. A review in 2020 by Landge, Müller and colleagues explains that real tissues use networks of several molecules, and that models of such networks have overturned rules drawn from the two-substance case: some make patterns even when the inhibitor spreads no faster than the activator {% cite "landge2020" %}. They also list what still shapes the result and is hard to model, such as noise, delays in the cell's response and the geometry of the tissue {% cite "landge2020" %}. For the cat, the main pieces now have names.
 
 <figure id="fig-wain-phrenology" class="cartoon">
 <img src="/assets/img/cat-stripes-turing/wain-phrenology.webp" alt="A pen drawing of a cat in a smock feeling the bumps on the head of a worried cat, under signs advertising consulting hours." width="560" height="855" loading="lazy">
-<figcaption>Seeing a pattern is easy; a model of it still has to be tested on the animal. Louis Wain, "Phrenology", 1911, <a href="https://commons.wikimedia.org/wiki/File:Phrenology_1911.jpg">Wikimedia Commons</a>, public domain.</figcaption>
+<figcaption>Seeing a pattern is easy; a model of it still has to be tested on the animal. Louis Wain, "Phrenology", 1911 {% cite "img-wain-phrenology" %}.</figcaption>
 </figure>
 
 ## A curiosity: Louis Wain's cats
@@ -353,17 +358,18 @@ He kept painting cats there, and some of them dissolve into symmetric, brightly 
 
 <figure id="fig-wain">
 <div class="gallery">
-<div><img src="/assets/img/cat-stripes-turing/wain-happy.webp" alt="A drawing of a grinning white cat's face, with the words I am happy because every one loves me." width="700" height="740" loading="lazy"><p class="photo-cap">"I Am Happy Because Everybody Loves Me", about 1928. <a href="https://commons.wikimedia.org/wiki/File:I_Am_Happy_Because_Everybody_Loves_Me_by_Louis_Wain,_c._1928.jpg">Wikimedia Commons</a>, public domain.</p></div>
-<div><img src="/assets/img/cat-stripes-turing/wain-six-cats.webp" alt="Six cat paintings in a grid, from a realistic cat face to cats made of ever more intricate, colourful, symmetric patterns." width="500" height="426" loading="lazy"><p class="photo-cap">Six cats by Wain, arranged from realistic to abstract. <a href="https://commons.wikimedia.org/wiki/File:Wain_cats_6.jpg">Wikimedia Commons</a>, public domain.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/wain-happy.webp" alt="A drawing of a grinning white cat's face, with the words I am happy because every one loves me." width="700" height="740" loading="lazy"><p class="photo-cap">"I Am Happy Because Everybody Loves Me", about 1928 {% cite "img-wain-happy" %}.</p></div>
+<div><img src="/assets/img/cat-stripes-turing/wain-six-cats.webp" alt="Six cat paintings in a grid, from a realistic cat face to cats made of ever more intricate, colourful, symmetric patterns." width="500" height="426" loading="lazy"><p class="photo-cap">Six cats by Wain, arranged from realistic to abstract {% cite "img-wain-six" %}.</p></div>
 </div>
 <figcaption>Two late Louis Wains: a grinning cat, and cats turning into patterns. The order of the six is someone's arrangement, not a dated sequence.</figcaption>
 </figure>
 
 ## Try it
 
-1. In {% ref "fig-dish" %}, click "spots" on the map, then drag the marker slowly upward (more <i>F</i>) and watch the spots change shape.
-2. On "stripes", draw a line across the pattern. The stripes grow back around it at the same spacing: the spacing belongs to the chemistry.
-3. In {% ref "fig-cat" %}, make a mackerel tabby, then switch to blotched. That is the change a broken Taqpep makes {% cite "kaelin2012" %}.
+1. In {% ref "fig-young" %}, slowly raise the strength and watch the stripes break into spots.
+2. In {% ref "fig-dish" %}, click "spots" on the map, then drag the marker slowly upward (more <i>F</i>) and watch the spots change shape.
+3. On "stripes", draw a line across the pattern. The stripes grow back around it at the same spacing, because <i>F</i> and <i>k</i> set the spacing, not where you drew.
+4. In {% ref "fig-cat" %}, make a mackerel tabby, then switch to blotched. That is the change a broken <i>Taqpep</i> makes {% cite "kaelin2012" %}.
 
 ## Go deeper
 
@@ -380,8 +386,10 @@ He kept painting cats there, and some of them dissolve into symmetric, brightly 
 
 - [Murray's 1988 article](https://doi.org/10.1038/scientificamerican0388-80): short and full of animals; the easiest way into the tail argument.
 - [Kondo and Miura's review](https://doi.org/10.1126/science.1179047): the evidence up to 2010, for readers who want the biology.
+- [Landge and colleagues' review](https://doi.org/10.1016/j.ydbio.2019.10.031): what changed when models moved from two molecules to real networks; open access.
 - [Hohman and colleagues, Communicating with interactive articles](https://distill.pub/2020/communicating-with-interactive-articles/): why predicting before seeing helps you remember.
 
 ## References
 
 {% bibliography %}
+

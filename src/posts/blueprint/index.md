@@ -13,11 +13,6 @@ unlisted: true
 log:
   - { date: 2026-11-28, text: "A hub keeps a dated log of changes in its front matter." }
 doodles: true
-references:
-  - key: turing1952
-    text: "Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Phil. Trans. R. Soc. Lond. B</i> 237, 37–72."
-    doi: 10.1098/rstb.1952.0012
-    note: "An optional note in the list: what the work brought."
 learn:
   - what the layout makes from the front matter (kicker, meta line, post-it, contents, end matter, footer)
   - the order of the body (opening, sections, Try it, Go deeper)

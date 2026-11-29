@@ -1,0 +1,346 @@
+/* The live demos of the software posts: tracks, guess cards, request logs, cost grids, course map, tabs. */
+
+.track {
+  position: relative;
+  height: 1.3rem;
+  border-bottom: 1.5px dashed var(--line);
+}
+
+.seg {
+  position: absolute;
+  top: .1rem;
+  height: 1rem;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+
+.seg.server {
+  border-color: var(--server);
+}
+
+.seg.client {
+  border-color: var(--client);
+}
+
+.seg[hidden] {
+  display: none;
+}
+
+.first {
+  position: absolute;
+  top: -.4rem;
+  bottom: -.4rem;
+  border-left: 2.5px solid var(--accent);
+}
+
+.first::after {
+  content: "tasks visible";
+  position: absolute;
+  top: -1.3rem;
+  left: .3rem;
+  font: 700 1rem "Caveat", cursive;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .seg,
+  .first {
+    transition: left .35s, width .35s;
+  }
+}
+
+.reveal {
+  position: relative;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  padding: .7rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+}
+
+.route {
+  font: 500 .82rem "IBM Plex Mono", monospace;
+  margin: 0 0 .3rem;
+}
+
+.answer p {
+  font: .86rem/1.45 "IBM Plex Sans", sans-serif;
+  margin: .3rem 0 0;
+}
+
+.answer:focus {
+  outline: none;
+}
+
+.stamp {
+  display: inline-block;
+  font: 700 1rem "IBM Plex Mono", monospace;
+  letter-spacing: .08em;
+  color: var(--accent);
+  border: 3px double var(--accent);
+  padding: .1rem .5rem;
+  transform: rotate(-8deg);
+  margin: .5rem 0 .2rem;
+  opacity: .9;
+}
+
+.sticker {
+  display: none;
+}
+
+.js .reveal:not(.peeled) .answer {
+  visibility: hidden;
+}
+
+.js .sticker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: absolute;
+  inset: 2.2rem .45rem .45rem;
+  font: 700 1.2rem/1.1 "Caveat", cursive;
+  color: #4a3b1c;
+  cursor: pointer;
+  border: 1.5px dashed var(--kraft-dark);
+  border-radius: 4px;
+  background: linear-gradient(225deg, var(--paper-raised) 0 14px, var(--kraft-dark) 14px 16px, var(--kraft) 16px);
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, .15);
+  transform: rotate(-1.5deg);
+  transform-origin: 100% 0;
+}
+
+.js .sticker:hover {
+  transform: rotate(-3deg) translateY(-2px);
+}
+
+.peeled .sticker {
+  transform: rotate(-35deg) translate(15%, -60%) !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .sticker {
+    transition: transform .5s ease-in, opacity .5s ease-in;
+  }
+}
+
+/* Strip of panels (a process in steps) */
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .7rem;
+  counter-reset: step;
+}
+
+.strip li {
+  counter-increment: step;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  padding: .55rem .6rem .7rem;
+  font: .82rem/1.4 "IBM Plex Sans", sans-serif !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+.strip li::before {
+  content: counter(step);
+  display: block;
+  font: 700 1.5rem/1 "Caveat", cursive;
+  color: var(--accent);
+}
+
+.strip b {
+  display: block;
+  font: 700 1.1rem/1.15 "Caveat", cursive;
+  color: var(--pen);
+  margin-bottom: .45rem;
+}
+
+.bar {
+  display: block;
+  height: .55rem;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, var(--client) 0 60%, transparent 60%);
+  margin: .5rem 0 .55rem;
+}
+
+/* Live demos */
+.demo .mini {
+  font-size: .95rem;
+  padding: .6rem .8rem;
+  max-width: 26rem;
+}
+
+.demo .mini button {
+  font: inherit;
+  font-size: .85rem;
+  border: 1.5px dashed var(--ink-faint);
+  background: none;
+  color: var(--ink-soft);
+  border-radius: 3px;
+  padding: .1rem .5rem;
+}
+
+.demo.hydrated .mini button {
+  border: 1.5px solid var(--client);
+  color: var(--client);
+  cursor: pointer;
+}
+
+.status {
+  font: .95rem/1.5 "Newsreader", Georgia, serif;
+  margin: .4rem 0 .6rem;
+  min-height: 1.5em;
+}
+
+.controls button {
+  font: 500 .8rem "IBM Plex Mono", monospace;
+  padding: .3rem .8rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  margin-right: .3rem;
+}
+
+.log-table {
+  min-width: 0;
+  font: .8rem/1.4 "IBM Plex Mono", monospace;
+}
+
+.log-table th {
+  font: 600 .75rem "IBM Plex Sans", sans-serif;
+  color: var(--ink-soft);
+}
+
+.log-table .ok {
+  color: #2f6a2f;
+}
+
+.log-table .err {
+  color: var(--accent);
+}
+
+.log-table tr.new {
+  background: var(--mark);
+}
+
+.stage.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.stage.cost-grid {
+  grid-template-columns: 12rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.pane .src {
+  border: 0;
+  background: var(--code-bg);
+  min-height: 0;
+}
+
+.log-table .empty {
+  color: var(--ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+
+.end-matter label:has(input:focus-visible),
+.pass button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.pass button {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline 1.5px;
+  text-underline-offset: .18em;
+}
+
+@media (max-width: 44rem) {
+  .reveal {
+    min-height: 8.5rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  .strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Delete figures in part 2: a stack of pages, and two browser tabs */
+.pages {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.pages span {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font: .75rem/1.3 "IBM Plex Sans", sans-serif;
+  padding: .3rem .5rem;
+}
+
+.pages span[hidden] {
+  display: none;
+}
+
+@media (max-width: 44rem) {
+  .cost-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 44rem) {
+
+  .stage.two,
+  .stage.cost-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pane .mini {
+  max-width: none;
+  margin: 0;
+}
+
+.pane .src {
+  min-height: calc(7 * 1.6em + 1.2rem);
+  box-sizing: border-box;
+}
+
+.strip.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.log {
+  padding-left: 0 !important;
+  list-style: none;
+  font: .85rem/var(--lh) "IBM Plex Sans", sans-serif;
+}
+
+.log time {
+  font: 500 .75rem "IBM Plex Mono", monospace;
+  color: var(--ink-soft);
+  margin-right: .6rem;
+}
+
+@media (max-width: 44rem) {
+  .strip.three {
+    grid-template-columns: 1fr;
+  }
+}

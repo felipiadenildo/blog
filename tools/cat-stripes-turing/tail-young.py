@@ -4,7 +4,7 @@ x runs along the tail; around the tail the circumference c(x) shrinks from C0 at
 Each column has c(x) cells that wrap around. A neighbour in another column is found by its angle, so the
 neighbourhood is the same physical distance everywhere. Renders the tail as seen from one side.
 
-Usage: python3 tools/tail-young.py src/assets/img/cat-stripes-turing/tail-young.png 0.33
+Usage: python3 tools/cat-stripes-turing/tail-young.py src/assets/img/cat-stripes-turing/tail-young.png 0.33
 """
 import sys, math
 import numpy as np

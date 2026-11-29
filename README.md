@@ -16,14 +16,23 @@ Node.js 20 or later. A push to `main` builds and publishes the site with GitHub 
 
 ## Where things are
 
-- `src/posts/<slug>/index.md`: one folder per post, served at `/blog/<slug>/`.
-- `src/_includes/`: the page layouts.
-- `src/assets/css/blog.css` and `src/assets/js/notebook.js`: the notebook look, the ruled-line alignment and the
-  shared helpers. Every page works without JavaScript.
-- `src/assets/js/islands/`: one script per interactive figure, added by the build only to the pages that use it.
-- `src/colophon/`: how the notebook is made, the design reference and the component gallery (`/blog/colophon/`).
-- `eleventy.config.js`: the shortcodes used in posts (term cards, margin notes, doodles, code excerpts, terminal).
-- `lib/figures.js`: numbers figures, tables and listings, fills `{% ref %}` links, adds section doodles.
+Small files, one concern each. The build joins the CSS and the scripts back into one file per page need.
+
+- `src/posts/<slug>/`: one folder per post, served at `/blog/<slug>/`.
+  - `index.md`: the text and its figures.
+  - `index.11tydata.yaml`: the references, when the post cites any.
+  - `sketches/<name>.svg`: its hand-drawn diagrams, shown with `{% sketch "<name>" %}`.
+- `src/assets/img/<slug>/`: the post's images. `src/assets/`: only static files (images, fonts, doodles, downloads).
+- `src/styles/NN-<element>.css`: the notebook look, one file per kind of element (layout, text, figures, code,
+  interactive, simulations...). Joined in name order into `assets/css/blog.css`.
+- `src/scripts/notebook/NN-<part>.js`: the ruled-line alignment and the shared helpers, joined into
+  `assets/js/notebook.js`. Every page works without JavaScript.
+- `src/scripts/islands/`: the script of each interactive figure, one file or a folder of files, added by the build
+  only to the pages that use it.
+- `src/_includes/`: the page layouts. `src/colophon/`: how the notebook is made (`/blog/colophon/`).
+- `lib/`: the build. `shortcodes/` (one file per shortcode family), `filters.js`, `collections.js`, `transforms.js`,
+  `figures.js` (figure numbers, `{% ref %}`, section doodles), `bundles.js` (joins CSS and scripts), `markdown.js`.
+- `tools/`: scripts run by hand. `tools/<slug>/` holds the ones that draw a post's images or sketches.
 
 ## Services
 

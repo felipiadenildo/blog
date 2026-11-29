@@ -1,0 +1,32 @@
+/* Tables. */
+
+/* Tables */
+.table-wrap {
+    overflow-x: auto;
+    margin: 0 0 var(--lh);
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 30rem;
+    background: var(--paper-raised);
+    font: .9rem/1.45 "IBM Plex Sans", sans-serif;
+}
+
+th,
+td {
+    border: 1px solid var(--line);
+    padding: .45rem .6rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    font: 700 1.15rem "Caveat", cursive;
+    color: var(--pen);
+}
+
+td code {
+    font-size: .8rem;
+}

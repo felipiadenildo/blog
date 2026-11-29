@@ -1,0 +1,70 @@
+<svg class="sketch" viewBox="0 0 760 404" role="img" aria-labelledby="tl-t tl-d" width="100%">
+<title id="tl-t">From Turing's guess to the cat's genes, 1952 to 2025</title>
+<desc id="tl-d">A time line from top to bottom. Ideas and models: Turing 1952, Gierer and Meinhardt 1972, Murray 1981, Young 1984, Pearson 1993. Then patterns tested in living animals: angelfish 1995, mouse hair follicles 2006, zebrafish 2009, the cat gene Taqpep 2012, mouse fingers 2014, lizard scales 2017, the cat gene Dkk4 2021, and the orange gene of cats 2025, which is not a Turing mechanism. Each line links to its section.</desc>
+<line x1="118" y1="20" x2="118" y2="380" stroke="var(--ink)" stroke-width="1.6"/>
+<text x="100" y="25" text-anchor="end" class="code">1952</text>
+<circle cx="118" cy="20" r="4.5" fill="var(--pen)"/>
+<a href="#a-mathematician's-guess-1952">
+<text x="136" y="27" style="fill:var(--pen)">Turing's guess: two substances that react and spread</text>
+</a>
+<text x="100" y="55" text-anchor="end" class="code">1972</text>
+<circle cx="118" cy="50" r="4.5" fill="var(--pen)"/>
+<a href="#activate-near%2C-inhibit-far-1972">
+<text x="136" y="57" style="fill:var(--pen)">Gierer and Meinhardt: activate near, inhibit far</text>
+</a>
+<text x="100" y="85" text-anchor="end" class="code">1981</text>
+<circle cx="118" cy="80" r="4.5" fill="var(--pen)"/>
+<a href="#predictions-on-animals-1981-to-1988">
+<text x="136" y="87" style="fill:var(--pen)">Murray: one mechanism for many coats</text>
+</a>
+<text x="100" y="115" text-anchor="end" class="code">1984</text>
+<circle cx="118" cy="110" r="4.5" fill="var(--pen)"/>
+<a href="#trying-it-on-a-computer-1984-to-1993">
+<text x="136" y="117" style="fill:var(--pen)">Young: the rule on a grid of cells</text>
+</a>
+<text x="100" y="145" text-anchor="end" class="code">1993</text>
+<circle cx="118" cy="140" r="4.5" fill="var(--pen)"/>
+<a href="#trying-it-on-a-computer-1984-to-1993">
+<text x="136" y="147" style="fill:var(--pen)">Pearson: a zoo of patterns on the computer</text>
+</a>
+<text x="100" y="175" text-anchor="end" class="code">1995</text>
+<circle cx="118" cy="170" r="4.5" fill="var(--pen)"/>
+<a href="#caught-in-living-things-1995-to-2017">
+<text x="136" y="177" style="fill:var(--pen)">angelfish stripes that keep their spacing</text>
+</a>
+<text x="100" y="205" text-anchor="end" class="code">2006</text>
+<circle cx="118" cy="200" r="4.5" fill="var(--pen)"/>
+<a href="#caught-in-living-things-1995-to-2017">
+<text x="136" y="207" style="fill:var(--pen)">mouse hair follicles: WNT and DKK</text>
+</a>
+<text x="100" y="235" text-anchor="end" class="code">2009</text>
+<circle cx="118" cy="230" r="4.5" fill="var(--pen)"/>
+<a href="#caught-in-living-things-1995-to-2017">
+<text x="136" y="237" style="fill:var(--pen)">zebrafish: the players are cells</text>
+</a>
+<text x="100" y="265" text-anchor="end" class="code">2012</text>
+<circle cx="118" cy="260" r="4.5" fill="var(--pen)"/>
+<a href="#the-cat's-genes-2012-to-2025">
+<text x="136" y="267" style="fill:var(--pen)">cat: Taqpep, mackerel or blotched</text>
+</a>
+<text x="100" y="295" text-anchor="end" class="code">2014</text>
+<circle cx="118" cy="290" r="4.5" fill="var(--pen)"/>
+<a href="#caught-in-living-things-1995-to-2017">
+<text x="136" y="297" style="fill:var(--pen)">mouse fingers: Bmp, Sox9, Wnt</text>
+</a>
+<text x="100" y="325" text-anchor="end" class="code">2017</text>
+<circle cx="118" cy="320" r="4.5" fill="var(--pen)"/>
+<a href="#caught-in-living-things-1995-to-2017">
+<text x="136" y="327" style="fill:var(--pen)">lizard scales: a living grid</text>
+</a>
+<text x="100" y="355" text-anchor="end" class="code">2021</text>
+<circle cx="118" cy="350" r="4.5" fill="var(--pen)"/>
+<a href="#the-cat's-genes-2012-to-2025">
+<text x="136" y="357" style="fill:var(--pen)">cat: Dkk4 and the pre-pattern</text>
+</a>
+<text x="100" y="385" text-anchor="end" class="code">2025</text>
+<circle cx="118" cy="380" r="4.5" fill="var(--pen)"/>
+<a href="#not-turing%3A-the-rest-of-the-coat">
+<text x="136" y="387" style="fill:var(--pen)">cat: the orange gene (not Turing)</text>
+</a>
+</svg>

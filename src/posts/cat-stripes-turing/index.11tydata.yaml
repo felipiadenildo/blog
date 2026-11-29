@@ -1,0 +1,151 @@
+# The references of the post, cited with {% cite "key" %}. Listed in the order of first citation.
+references:
+  - key: img-mackerel
+    text: "Von.grzanka, photo of a mackerel tabby on snow. Wikimedia Commons, CC BY-SA 3.0."
+    url: "https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg"
+  - key: img-wain-cigar
+    text: "Louis Wain (1879), cat with a cigar. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Catwithacigar.jpg"
+  - key: img-turing
+    text: "Elliott &amp; Fry (1951), photo of Alan Turing. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg"
+  - key: img-wain-play
+    text: "Louis Wain (1906), &quot;At the Play. An exciting moment&quot;, Raphael Tuck postcard. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Louis_Wain_Cats_at_the_play.jpg"
+  - key: img-leopard
+    text: "Eric Kilby, photo of a leopard. Wikimedia Commons, CC BY-SA 2.0."
+    url: "https://commons.wikimedia.org/wiki/File:Leopard_Striding_-_Flickr_-_Eric_Kilby.jpg"
+  - key: img-cheetah
+    text: "Thomas Fuhrmann, photo of a cheetah in the Masai Mara. Wikimedia Commons, CC BY-SA 4.0."
+    url: "https://commons.wikimedia.org/wiki/File:Masai_Mara_National_Reserve_07_-_cheetah_(Acinonyx_jubatus).jpg"
+  - key: img-genet
+    text: "Guérin Nicolas, photo of a common genet at Wrocław zoo. Wikimedia Commons, CC BY-SA 3.0."
+    url: "https://commons.wikimedia.org/wiki/File:Genetta_genetta_felina_(Wroclaw_zoo).JPG"
+  - key: img-angelfish
+    text: "Garrett, A., Günther, A. (1873). <i>Fische der Südsee</i>, plate drawn by G. H. Ford. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Andrew_Garrett%27s_Fische_der_S%C3%BCdsee_(1873)_(18191942712).jpg"
+  - key: img-lizard-young
+    text: "Benny Trapp, photo of a young ocellated lizard in Spain. Wikimedia Commons, CC BY 3.0."
+    url: "https://commons.wikimedia.org/wiki/File:Benny_Trapp_Timon_lepidus_Jugendzeichnung_Spanien.jpg"
+  - key: img-lizard-adult
+    text: "Bernatburriel (2024), photo of an ocellated lizard. Wikimedia Commons, CC0."
+    url: "https://commons.wikimedia.org/wiki/File:Timon_lepidus_2024.jpg"
+  - key: img-zebrafish
+    text: "Soulkeeper, photo of a zebrafish. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Danio_rerio_port.jpg"
+  - key: img-shell
+    text: "Jan Delsing, photo of a textile cone shell. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Conus_textile_010.jpg"
+  - key: img-king
+    text: "Olga Ernst, photo of a king cheetah at the De Wildt Cheetah Research Centre, South Africa. Wikimedia Commons, CC BY-SA 4.0."
+    url: "https://commons.wikimedia.org/wiki/File:King_cheetah,_De_Wildt_Cheetah_Research_Centre_(South_Africa).jpg"
+  - key: img-blotched
+    text: "ContraCircuit, photo of a blotched tabby's bullseye. Wikimedia Commons, CC0."
+    url: "https://commons.wikimedia.org/wiki/File:Blotched_tabby_bullseye.jpg"
+  - key: img-ticked
+    text: "Aleksandr Markin, photo of Abyssinian kittens. Wikimedia Commons, CC BY-SA 2.0."
+    url: "https://commons.wikimedia.org/wiki/File:Abyssinian_cat_(8435140773).jpg"
+  - key: img-orange
+    text: "Laitche (2019), photo of two tabby cats in Ōizumi Ryokuchi Park. Wikimedia Commons, CC BY-SA 4.0."
+    url: "https://commons.wikimedia.org/wiki/File:Tabby_cats_of_%C5%8Cizumi_Ryokuchi_Park,_January_2019_-_8816.jpg"
+  - key: img-calico
+    text: "Serena, photo of a calico cat. Wikimedia Commons, CC BY-SA 2.0."
+    url: "https://commons.wikimedia.org/wiki/File:Calico_cat_named_Iris-zenera-04.jpg"
+  - key: img-wain-phrenology
+    text: "Louis Wain (1911), &quot;Phrenology&quot;. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Phrenology_1911.jpg"
+  - key: img-wain-happy
+    text: "Louis Wain (about 1928), &quot;I Am Happy Because Everybody Loves Me&quot;. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:I_Am_Happy_Because_Everybody_Loves_Me_by_Louis_Wain,_c._1928.jpg"
+  - key: img-wain-six
+    text: "Six cat paintings by Louis Wain, arranged from realistic to abstract. Wikimedia Commons, public domain."
+    url: "https://commons.wikimedia.org/wiki/File:Wain_cats_6.jpg"
+  - key: turingwiki
+    text: "Alan Turing. <i>Wikipedia</i>, read on 29 November 2026."
+    url: https://en.wikipedia.org/wiki/Alan_Turing
+  - key: kipling1902
+    text: "Kipling, R. (1902). <i>Just So Stories for Little Children</i>. New York: Doubleday, Page &amp; Co."
+    url: https://archive.org/details/justsostoriesforkipling
+    note: "The fingertips story of the leopard's spots."
+  - key: nakamasu2009
+    text: "Nakamasu, A., Takahashi, G., Kanbe, A., Kondo, S. (2009). Interactions between zebrafish pigment cells responsible for the generation of Turing patterns. <i>PNAS</i> 106, 8429–8434."
+    doi: 10.1073/pnas.0808622106
+    note: "In zebrafish the activator and inhibitor are pigment cells."
+  - key: manukyan2017
+    text: "Manukyan, L., Montandon, S. A., Fofonjka, A., Smirnov, S., Milinkovitch, M. C. (2017). A living mesoscopic cellular automaton made of skin scales. <i>Nature</i> 544, 173–179."
+    doi: 10.1038/nature22031
+    note: "Lizard scales that switch colour by a grid rule."
+  - key: landge2020
+    text: "Landge, A. N., Jordan, B. M., Diego, X., Müller, P. (2020). Pattern formation mechanisms of self-organizing reaction-diffusion systems. <i>Dev. Biol.</i> 460, 2–11."
+    doi: 10.1016/j.ydbio.2019.10.031
+    note: "What multi-molecule networks changed in the theory; open access."
+  - key: turing1952
+    text: "Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Phil. Trans. R. Soc. Lond. B</i> 237, 37–72."
+    doi: 10.1098/rstb.1952.0012
+    note: "The founding paper: two substances that react and spread can turn a uniform tissue into a pattern."
+  - key: gierer1972
+    text: "Gierer, A., Meinhardt, H. (1972). A theory of biological pattern formation. <i>Kybernetik</i> 12, 30–39."
+    doi: 10.1007/BF00289234
+    note: "Local activation and long-range inhibition, the rule most biologists use."
+  - key: pearson1993
+    text: "Pearson, J. E. (1993). Complex patterns in a simple system. <i>Science</i> 261, 189–192."
+    doi: 10.1126/science.261.5118.189
+    note: "The map of Gray-Scott patterns by F and k, the source of the presets."
+  - key: kondo1995
+    text: "Kondo, S., Asai, R. (1995). A reaction–diffusion wave on the skin of the marine angelfish <i>Pomacanthus</i>. <i>Nature</i> 376, 765–768."
+    doi: 10.1038/376765a0
+    note: "Stripes added as the fish grows."
+  - key: meinhardt1995
+    text: "Meinhardt, H. (1995). <i>The Algorithmic Beauty of Sea Shells</i>. Springer."
+    doi: 10.1007/978-3-662-13135-0
+    note: "Shell pigment patterns as reaction-diffusion."
+  - key: sick2006
+    text: "Sick, S., Reinker, S., Timmer, J., Schlake, T. (2006). WNT and DKK determine hair follicle spacing through a reaction-diffusion mechanism. <i>Science</i> 314, 1447–1450."
+    doi: 10.1126/science.1130088
+    note: "Hair follicle spacing in mice, with named molecules."
+  - key: raspopovic2014
+    text: "Raspopovic, J., Marcon, L., Russo, L., Sharpe, J. (2014). Digit patterning is controlled by a Bmp-Sox9-Wnt Turing network modulated by morphogen gradients. <i>Science</i> 345, 566–570."
+    doi: 10.1126/science.1252960
+    note: "Fingers."
+  - key: kondo2010
+    text: "Kondo, S., Miura, T. (2010). Reaction-diffusion model as a framework for understanding biological pattern formation. <i>Science</i> 329, 1616–1620."
+    doi: 10.1126/science.1179047
+    note: "A review of the evidence, and of why the idea took long to be accepted."
+  - key: murray1988
+    text: "Murray, J. D. (1988). How the leopard gets its spots. <i>Scientific American</i> 258(3), 80–87."
+    doi: 10.1038/scientificamerican0388-80
+    note: "Size and shape of the body decide the pattern; written for a general reader."
+  - key: murray1981
+    text: "Murray, J. D. (1981). A pre-pattern formation mechanism for animal coat markings. <i>J. Theor. Biol.</i> 88, 161–199."
+    doi: 10.1016/0022-5193(81)90334-9
+    note: "The technical paper behind the 1988 article."
+  - key: kaelin2012
+    text: "Kaelin, C. B., Xu, X., Hong, L. Z., et al. (2012). Specifying and sustaining pigmentation patterns in domestic and wild cats. <i>Science</i> 337, 1536–1541."
+    doi: 10.1126/science.1220893
+    note: "Taqpep (mackerel and blotched, the king cheetah) and Edn3."
+  - key: kaelin2021
+    text: "Kaelin, C. B., McGowan, K. A., Barsh, G. S. (2021). Developmental genetics of color pattern establishment in cats. <i>Nat. Commun.</i> 12."
+    doi: 10.1038/s41467-021-25348-2
+    note: "Dkk4, ticked coats, and the pre-pattern in fetal skin."
+  - key: toh2025
+    text: "Toh, H., Au Yeung, W. K., Unoki, M., et al. (2025). A deletion at the X-linked ARHGAP36 gene locus is associated with the orange coloration of tortoiseshell and calico cats. <i>Curr. Biol.</i> 35, 2816–2825."
+    doi: 10.1016/j.cub.2025.03.075
+    note: "Orange, found in Japan."
+  - key: kaelin2025
+    text: "Kaelin, C. B., McGowan, K. A., Hutcherson, J. C., Barsh, G. S. (2025). Molecular and genetic characterization of sex-linked orange coat color in the domestic cat. <i>Curr. Biol.</i> 35, 2826–2836."
+    doi: 10.1016/j.cub.2025.04.055
+    note: "Orange, found independently in the United States."
+  - key: young1984
+    text: "Young, D. A. (1984). A local activator-inhibitor model of vertebrate skin patterns. <i>Math. Biosci.</i> 72, 51–58."
+    doi: 10.1016/0025-5564(84)90060-9
+  - key: wain
+    text: "Louis Wain. <i>Wikipedia</i>, read on 29 November 2026."
+    url: https://en.wikipedia.org/wiki/Louis_Wain
+  - key: lyon1961
+    text: "Lyon, M. F. (1961). Gene action in the X-chromosome of the mouse (<i>Mus musculus</i> L.). <i>Nature</i> 190, 372–373."
+    doi: 10.1038/190372a0
+    note: "X inactivation, the reason for calico patches."
+  - key: david2014
+    text: "David, V. A., Menotti-Raymond, M., Wallace, A. C., et al. (2014). Endogenous retrovirus insertion in the KIT oncogene determines White and White spotting in domestic cats. <i>G3</i> 4, 1881–1891."
+    doi: 10.1534/g3.114.013425
+    note: "White spotting."

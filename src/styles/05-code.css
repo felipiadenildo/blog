@@ -1,0 +1,356 @@
+/* Code blocks, terminals, prompts, file trees and the chat figure. */
+
+:not(pre)>code {
+  font: .86em/1 "IBM Plex Mono", monospace;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 .25em;
+}
+
+/* Code */
+.code {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  margin: 0 0 var(--lh);
+  position: relative;
+}
+
+.code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .35rem .9rem;
+  border-bottom: 1px solid var(--line);
+  font: .74rem "IBM Plex Mono", monospace;
+  color: var(--ink-soft);
+}
+
+.code-head a {
+  color: inherit;
+}
+
+.code-head .fig-label {
+  font: 600 .74rem "IBM Plex Mono", monospace;
+  color: var(--pen);
+}
+
+.code-head {
+  flex-wrap: wrap;
+  row-gap: .25rem;
+}
+
+.code-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.code-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .5rem;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.expand {
+  font: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.expand[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper-raised);
+  border-color: var(--ink);
+}
+
+/* Expanded: the block grows left over the contents column and wraps what is still too long. A wrapped line hangs
+   two characters under its own indentation (--ind, set at build time), so it never reads as a new line. */
+.code.wide {
+  position: relative;
+  z-index: 3;
+  margin-left: -15rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+}
+
+.code.wide pre {
+  overflow-x: visible;
+}
+
+.code.over {
+  margin-right: -17.2rem;
+  z-index: 4;
+}
+
+.code.wide .side-note {
+  display: none;
+}
+
+.code.wide .l {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: calc(.9rem + var(--ind, 0ch) + 2ch);
+  text-indent: calc(-1 * (var(--ind, 0ch) + 2ch));
+}
+
+.code pre {
+  margin: 0;
+  padding: .7rem 0;
+  overflow-x: auto;
+  font: .8rem/1.65 "IBM Plex Mono", monospace;
+}
+
+.code pre code {
+  font: inherit;
+}
+
+.code .l {
+  display: block;
+  padding: 0 .9rem;
+  white-space: pre;
+}
+
+.code .hl {
+  background: linear-gradient(transparent 12%, var(--mark) 12%, var(--mark) 88%, transparent 88%);
+}
+
+.code .add {
+  background: var(--add-bg);
+}
+
+.code .del {
+  background: var(--del-bg);
+}
+
+.token.keyword,
+.token.operator.arrow {
+  color: var(--tok-k);
+}
+
+.token.string,
+.token.template-string,
+.token.attr-value {
+  color: var(--tok-s);
+}
+
+.token.function,
+.token.method {
+  color: var(--tok-f);
+}
+
+.token.comment {
+  color: var(--tok-c);
+  font-style: italic;
+}
+
+.token.class-name,
+.token.builtin,
+.token.tag {
+  color: var(--tok-t);
+}
+
+.token.number,
+.token.boolean {
+  color: var(--tok-n);
+}
+
+.token.punctuation {
+  color: var(--tok-p);
+}
+
+.terminal .cmd::before {
+  content: "$ ";
+  color: var(--accent);
+  font-weight: 600;
+  user-select: none;
+}
+
+.terminal .out {
+  color: var(--ink-soft);
+}
+
+.token.property {
+  color: var(--tok-f);
+}
+
+.token.parameter,
+.token.variable {
+  color: var(--tok-t);
+}
+
+.token.operator {
+  color: var(--tok-p);
+}
+
+.token.null {
+  color: var(--tok-n);
+}
+
+.copy {
+  font: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.code .side-note {
+  position: absolute;
+  left: calc(100% + 2.2rem);
+  top: 2.4rem;
+  width: 15rem;
+  margin: 0;
+  font: 500 1.25rem/var(--lh) "Caveat", cursive;
+  color: var(--accent);
+}
+
+@media (max-width: 62rem) {
+  .code .side-note {
+    position: static;
+    width: auto;
+    padding: 0 .9rem .5rem;
+  }
+}
+
+@media (max-width: 78rem) {
+  .code.wide {
+    margin-left: 0;
+    box-shadow: none;
+  }
+}
+
+/* Chat figure: a small AI chat window. The reader's messages are bubbles on the right; the AI's replies are plain
+   text on the left, under a round mark and its name, as in most chat apps; a message box with a send button closes it. */
+.chat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .08);
+  overflow: hidden;
+  font: .9rem/1.55 "IBM Plex Sans", sans-serif;
+  color: #1f1f1f;
+}
+
+.chat-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: .5rem .9rem;
+  border-bottom: 1px solid #efefef;
+  font: 500 .72rem/1.4 "IBM Plex Mono", monospace;
+  color: #6b6b6b;
+  background: #fafafa;
+}
+
+.chat-bar::before {
+  content: "";
+  position: absolute;
+  left: .9rem;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: #e0a39a;
+  box-shadow: .85rem 0 #e6cf8f, 1.7rem 0 #a9cfa0;
+}
+
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  padding: 1rem 1rem .7rem;
+}
+
+.chat p {
+  margin: 0;
+}
+
+.chat .you {
+  align-self: flex-end;
+  max-width: 75%;
+  background: var(--pencil-bg);
+  color: var(--ink);
+  border-radius: 18px 18px 4px 18px;
+  padding: .5rem .9rem;
+}
+
+.chat .ai {
+  align-self: flex-start;
+  max-width: 90%;
+  position: relative;
+  padding-left: 2.1rem;
+}
+
+.chat .ai::before {
+  content: "\2726";
+  position: absolute;
+  left: 0;
+  top: .1rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--pen);
+  color: #fff;
+  font: .72rem/1.4rem "IBM Plex Sans", sans-serif;
+  text-align: center;
+}
+
+.chat .chat-box {
+  position: relative;
+  margin: 0 1rem 1rem;
+  border: 1px solid #dedede;
+  border-radius: 22px;
+  padding: .55rem 3rem .55rem 1rem;
+  color: #9a9a9a;
+  font-size: .85rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+}
+
+.chat .chat-box::after {
+  content: "\2191";
+  position: absolute;
+  right: .4rem;
+  top: 50%;
+  translate: 0 -50%;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font: 700 .9rem/1.7rem "IBM Plex Sans", sans-serif;
+  text-align: center;
+}
+
+/* Prompt card: the prompt of a step, opened from its button in a list, with a copy button. */
+.prompt-btn {
+  font: .72rem "IBM Plex Mono", monospace;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: .5rem;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  vertical-align: .15em;
+}
+
+.prompt-card .prompt-text {
+  max-height: 50vh;
+  overflow: auto;
+  font: .72rem/1.5 "IBM Plex Mono", monospace;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  padding: .4rem .6rem;
+  margin: .5rem 0 .4rem;
+  white-space: pre-wrap;
+}

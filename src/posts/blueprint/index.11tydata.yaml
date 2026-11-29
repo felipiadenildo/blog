@@ -1,0 +1,6 @@
+# The references of the post, cited with {% cite "key" %}. Listed in the order of first citation.
+references:
+  - key: turing1952
+    text: "Turing, A. M. (1952). The chemical basis of morphogenesis. <i>Phil. Trans. R. Soc. Lond. B</i> 237, 37–72."
+    doi: 10.1098/rstb.1952.0012
+    note: "An optional note in the list: what the work brought."

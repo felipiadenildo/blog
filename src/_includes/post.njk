@@ -21,7 +21,7 @@ layout: base.njk
     {% set tp = title.split(": ") %}<h1>{% if tp | length == 2 %}{{ tp[0] }}:<br class="title-break"> {{ tp[1] }}{% else %}{{ title }}{% endif %}</h1>
     <p class="dek">{{ dek }}</p>
     {% if reference %}<p class="meta">Reference · {{ content | readingMinutes }} {{ t.minRead }}{% if not noindex %} · updated <time datetime="{{ (updated or page.date) | isoDate }}">{{ (updated or page.date) | readableDate(lang) }}</time>{% endif %}</p>
-    {% elif not noindex %}<p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate(lang) }}</time> · {{ content | readingMinutes }} {{ t.minRead }} · {% for topic in topics %}<a href="/topics/{{ topic }}/">{{ topic }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if repo %} · <a href="{{ repo }}">{{ t.sourceCode }}</a>{% endif %}</p>
+    {% elif not noindex %}<p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate(lang) }}</time> · {{ content | readingMinutes }} {{ t.minRead }} · {% for topic in topics %}{% if topicList | where("slug", topic) | length %}<a href="/topics/{{ topic }}/">{{ topic }}</a>{% else %}{{ topic }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if repo %} · <a href="{{ repo }}">{{ t.sourceCode }}</a>{% endif %}</p>
     {% else %}<p class="meta">Reference material, kept out of search engines.</p>{% endif %}
     {% if learn %}
     <aside class="sticky" aria-labelledby="before">

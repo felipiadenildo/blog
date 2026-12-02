@@ -5,6 +5,7 @@ short: A CV with AI
 dek: "What goes in a CV, and how to write one with an AI chat without letting it invent anything, shown through a fictional pilot out of a job."
 description: "What a CV should include and how to write a one-page CV in five steps with an AI chat and Overleaf, or an AI assistant, shown through a fictional job seeker."
 date: 2026-11-28
+unlisted: true
 model: guide
 topics: [career, ai]
 repo: https://github.com/felipiadenildo/cv-with-ai
